@@ -1,0 +1,7 @@
+packages:
+  - examples/*
+  - packages/cli
+  - packages/mvc
+  - packages/plugins/*
+  - packages/state
+  - packages/ui

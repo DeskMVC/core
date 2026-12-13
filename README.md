@@ -1,0 +1,94 @@
+# DeskMVC
+
+DeskMVC is a minimal MVC framework for desktop applications built with Electron, TypeScript, and React.
+
+Controllers and models run in Electron’s main process. React views run in the renderer and receive controller responses over IPC.
+
+## Examples
+
+Run `pnpm install` from the repository root, then run `pnpm cli example` and choose an example. You can also run `pnpm dev` inside its folder. For a terminal-only build check, run `pnpm --filter './examples/*' run build`.
+
+| Example | What it demonstrates |
+| --- | --- |
+| [Greeting](examples/greeting) | A model returns a greeting, a controller sends it, and a React view renders it. |
+| [Notes Workspace](examples/notes-workspace) | A Markdown editor loads files from `data/notes/` and saves them through a JSON action. |
+| [Todo DB SQLite](examples/todo-db-sqlite) | A controller and model manage tasks in `data/todo-db.sqlite`. |
+| [Blog](examples/blog) | Home, Posts, and Archives use separate controllers and share Markdown files in `workspace/posts/`. |
+| [UI Workbench](examples/ui-workbench) | Live previews of the UI components, design tokens, and five desktop layouts. |
+| [Layouts](examples/layouts) | A full admin shell with a controller-specific Settings layout and workspace-backed preferences. |
+
+## UI framework
+
+[`@deskmvc/ui`](packages/ui/README.md) provides the dark theme, desktop shell, components, and layout primitives used by all examples. Use the [component registry](packages/ui/registry.json) and [AI generation guide](packages/ui/AI.md) when composing views.
+
+## App structure
+
+An example starts with `app.ts` for window options and package settings. Application code and optional styles live under `app/`.
+
+```text
+app.ts
+app/
+  controllers/
+    index/
+      index.controller.ts
+      index.tsx
+  models/
+  Layout.tsx  # optional
+  styles.css
+```
+
+The [shared Electron launcher](packages/mvc/desktop.ts) reads `app.ts`, discovers controllers, registers IPC, and opens the built renderer. The [shared renderer](packages/mvc/renderer.ts) discovers views and includes `app/styles.css` when present. [Vite](packages/mvc/vite.config.ts) builds the shared [HTML shell](packages/mvc/index.html) into each app’s `dist/index.html`, and the framework supplies the [TypeScript settings](packages/mvc/tsconfig.json).
+
+Set `window.title` in `app.ts` to customize the title. Notes Workspace also sets `window.confirmUnsavedChanges` so Electron prompts when a view blocks closing via `beforeunload`.
+
+## Package settings
+
+Declare overrides for the packages a project uses under `settings` in `app.ts`. Models read those overrides when opening storage. Paths beginning with `:project/` resolve from the project folder.
+
+| Plugin | Default | Example override |
+| --- | --- | --- |
+| [Workspace](packages/plugins/workspace/src/settings.ts) | `:project/workspace` | Notes sets `settings.workspace.rootPath` to `:project/data`. |
+| [SQLite](packages/plugins/db-sqlite/README.md) | `db.sqlite` inside the workspace | Todo sets `settings["db-sqlite"].filePath` to `:project/data/todo-db.sqlite`. |
+
+Keep saved values separate from their definitions. Store secret values in the OS keychain.
+
+## Models
+
+Models handle application data and business logic. They return results that any caller can use. Models can access resources directly through packages such as `@deskmvc/workspace`.
+
+In Greeting, `createGreeting()` in `app/models/greeting.ts` returns a string. The controller puts that string in the view's `message` prop.
+
+## Controllers
+
+Each controller is a default-exported class in a `<name>.controller.ts` file. Methods ending in `Action` handle routes. For example, `reportAction` on the index controller handles `/index/report`. The initial route `/` calls `indexAction` on the index controller. The shared Electron launcher discovers controllers in `app/controllers/<name>/<name>.controller.ts` at startup.
+
+Actions receive `req` and `res`. The request contains `req.params` for query values and `req.body` for data supplied by the caller. Use `res.send(props)` to update a view. An action may send props repeatedly to stream updates.
+
+API actions use `res.json(data)` to return a single JSON response. A view can call an API action with `requestJson(path, body)`. In Notes, the editor calls `requestJson("/index/save", { id, markdown })` and receives the saved note.
+
+## Views
+
+Each view is a default-exported React component in the same folder as its controller. DeskMVC pairs `indexAction` with `index.tsx` and `reportAction` with `report.tsx`. Views receive action data as props. Use local React state for interactions such as editing a form.
+
+The shared renderer discovers views in `app/controllers/<name>/*.tsx`. Call `navigate(path)` to change screens. Navigation is held in memory, and `mountApp` starts at `/`.
+
+To wrap views in a layout, default-export a React component that renders its `children` from a `Layout.tsx` file. For `/posts/edit`, the renderer looks in this order:
+
+1. `app/controllers/posts/Layout.tsx`
+2. `app/controllers/Layout.tsx`
+3. `app/Layout.tsx`
+
+The renderer uses the first match and keeps it mounted while navigating between pages that share it. [Greeting](examples/greeting/app/Layout.tsx) uses an app-level layout to provide a theme and application shell.
+
+## Agent skills
+
+- [DeskMVC examples](.agents/skills/desk-mvc-examples/SKILL.md) covers startup, controller actions, IPC, navigation, and views.
+- [DeskMVC storage](.agents/skills/desk-mvc-storage/SKILL.md) covers workspace paths, Markdown files, and SQLite persistence.
+
+## Agents
+
+Agents perform jobs using instructions, context, tools, and executable logic.
+
+## Tools
+
+Tools are reusable utility functions available throughout the application.

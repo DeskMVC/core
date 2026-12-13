@@ -1,0 +1,4118 @@
+{
+  "version": 1,
+  "package": "@deskmvc/ui",
+  "components": [
+    {
+      "name": "Box",
+      "category": "Layout",
+      "description": "A generic container with token-based padding.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "padding",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "align",
+          "type": "Align | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "default": null
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "between"
+          ],
+          "default": null
+        },
+        {
+          "name": "overflow",
+          "type": "\"auto\" | \"hidden\" | \"visible\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "auto",
+            "hidden",
+            "visible"
+          ],
+          "default": null
+        },
+        {
+          "name": "grow",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.Box padding=\"lg\" gap={p.gap}>{tile(\"Padded box\")}</UI.Box>"
+    },
+    {
+      "name": "Stack",
+      "category": "Layout",
+      "description": "A vertical stack of related content.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "padding",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "align",
+          "type": "Align | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "default": null
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "between"
+          ],
+          "default": null
+        },
+        {
+          "name": "overflow",
+          "type": "\"auto\" | \"hidden\" | \"visible\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "auto",
+            "hidden",
+            "visible"
+          ],
+          "default": null
+        },
+        {
+          "name": "grow",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.Stack gap={p.gap}>{tile(\"First\")}{tile(\"Second\")}</UI.Stack>"
+    },
+    {
+      "name": "Row",
+      "category": "Layout",
+      "description": "A horizontal arrangement with optional wrapping.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "padding",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "align",
+          "type": "Align | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "default": null
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "between"
+          ],
+          "default": null
+        },
+        {
+          "name": "overflow",
+          "type": "\"auto\" | \"hidden\" | \"visible\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "auto",
+            "hidden",
+            "visible"
+          ],
+          "default": null
+        },
+        {
+          "name": "grow",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "wrap",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.Row gap={p.gap} wrap>{tile(\"Left\")}{tile(\"Right\")}</UI.Row>"
+    },
+    {
+      "name": "Column",
+      "category": "Layout",
+      "description": "A vertical layout for a region.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "padding",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "align",
+          "type": "Align | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "default": null
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "between"
+          ],
+          "default": null
+        },
+        {
+          "name": "overflow",
+          "type": "\"auto\" | \"hidden\" | \"visible\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "auto",
+            "hidden",
+            "visible"
+          ],
+          "default": null
+        },
+        {
+          "name": "grow",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.Column gap={p.gap}>{tile(\"Top\")}{tile(\"Bottom\")}</UI.Column>"
+    },
+    {
+      "name": "Grid",
+      "category": "Layout",
+      "description": "An equal-column grid that reduces columns in narrow containers.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "padding",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null
+        },
+        {
+          "name": "align",
+          "type": "Align | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "default": null
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "start",
+            "center",
+            "end",
+            "between"
+          ],
+          "default": null
+        },
+        {
+          "name": "overflow",
+          "type": "\"auto\" | \"hidden\" | \"visible\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "auto",
+            "hidden",
+            "visible"
+          ],
+          "default": null
+        },
+        {
+          "name": "grow",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "columns",
+          "type": "1 | 2 | 3 | 4 | undefined",
+          "required": false,
+          "allowedValues": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "default": "2"
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.Grid gap={p.gap} columns={3}>{tile(\"Pending\")}{tile(\"In review\")}{tile(\"Done\")}</UI.Grid>"
+    },
+    {
+      "name": "ScrollArea",
+      "category": "Layout",
+      "description": "An independently scrollable, keyboard-focusable region.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Scrollable content\""
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.ScrollArea label={p.label}><UI.Stack>{Array.from({ length: 15 }, (_, i) => tile(`Item ${i + 1}`))}</UI.Stack></UI.ScrollArea>"
+    },
+    {
+      "name": "Container",
+      "category": "Layout",
+      "description": "A padded content area with a readable maximum width.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "width",
+          "type": "\"reading\" | \"wide\" | \"full\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "reading",
+            "wide",
+            "full"
+          ],
+          "default": "\"wide\""
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "() => <UI.Container width=\"reading\">{tile(\"Reading width\")}</UI.Container>"
+    },
+    {
+      "name": "Section",
+      "category": "Layout",
+      "description": "A titled section for related content.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "p => <UI.Section title={p.label}><UI.Text>{demoBody}</UI.Text></UI.Section>"
+    },
+    {
+      "name": "Spacer",
+      "category": "Layout",
+      "description": "Flexible space that separates groups in a row or stack.",
+      "properties": [],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "() => <UI.Row>{tile(\"Start\")}<UI.Spacer />{tile(\"End\")}</UI.Row>"
+    },
+    {
+      "name": "Divider",
+      "category": "Layout",
+      "description": "A horizontal or vertical separator.",
+      "properties": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "\"horizontal\""
+        }
+      ],
+      "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
+      "example": "() => <UI.Stack><UI.Text>Above</UI.Text><UI.Divider /><UI.Text>Below</UI.Text></UI.Stack>"
+    },
+    {
+      "name": "SplitPane",
+      "category": "Layout",
+      "description": "A split with a pointer-draggable and keyboard-operated divider.",
+      "properties": [
+        {
+          "name": "first",
+          "type": "ReactNode",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "second",
+          "type": "ReactNode",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "\"horizontal\""
+        },
+        {
+          "name": "initial",
+          "type": "number | undefined",
+          "required": false,
+          "default": "50"
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Resize panes\""
+        },
+        {
+          "name": "value",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onResize",
+          "type": "((percent: number) => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use first and second for the pane content. For controlled sizing pass value and onResize.",
+      "example": "p => <UI.SplitPane label={p.label} first={tile(\"First pane\")} second={tile(\"Second pane\")} />"
+    },
+    {
+      "name": "Theme",
+      "category": "Content",
+      "description": "Sets the dark theme and optional accent for an application subtree.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "accent",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "() => <UI.Theme accent=\"#9ad1b7\"><UI.Box padding=\"md\"><UI.Button variant=\"primary\">Confirm changes</UI.Button></UI.Box></UI.Theme>"
+    },
+    {
+      "name": "Text",
+      "category": "Content",
+      "description": "Standard body or supporting text.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "as",
+          "type": "\"p\" | \"span\" | \"div\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "p",
+            "span",
+            "div"
+          ],
+          "default": "\"p\""
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "\"md\""
+        },
+        {
+          "name": "tone",
+          "type": "Tone | undefined",
+          "required": false,
+          "allowedValues": [
+            "neutral",
+            "muted",
+            "accent",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "\"neutral\""
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Text size={p.size} tone={p.tone}>{p.label}</UI.Text>"
+    },
+    {
+      "name": "Heading",
+      "category": "Content",
+      "description": "A semantic heading with the framework's text hierarchy.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "level",
+          "type": "1 | 2 | 3 | 4 | 5 | 6 | undefined",
+          "required": false,
+          "allowedValues": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "default": "2"
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Heading level={2}>{p.label}</UI.Heading>"
+    },
+    {
+      "name": "Label",
+      "category": "Content",
+      "description": "A visible form label associated with a control.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "htmlFor",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Stack gap=\"xs\"><UI.Label htmlFor=\"preview-label\">{p.label}</UI.Label><UI.Input id=\"preview-label\" /></UI.Stack>"
+    },
+    {
+      "name": "Description",
+      "category": "Content",
+      "description": "A short description beneath a label or group heading.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Description>{p.label}</UI.Description>"
+    },
+    {
+      "name": "Code",
+      "category": "Content",
+      "description": "Inline or block monospace text.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "block",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "false"
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "() => <UI.Code block>{'const workspace = \"DeskMVC\";'}</UI.Code>"
+    },
+    {
+      "name": "Link",
+      "category": "Content",
+      "description": "A link with consistent color and keyboard focus.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Link href=\"#preview\">{p.label}</UI.Link>"
+    },
+    {
+      "name": "Markdown",
+      "category": "Content",
+      "description": "Renders Markdown with React elements and inert raw HTML.",
+      "properties": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Pass Markdown source. HTML in the source stays inert.",
+      "example": "() => <UI.Markdown source={\"## Release notes\\n\\n- **Keyboard** navigation\\n- Inline `code`\"} />"
+    },
+    {
+      "name": "Icon",
+      "category": "Content",
+      "description": "Renders a built-in symbol at the requested size.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\"",
+          "required": true,
+          "allowedValues": [
+            "warning",
+            "add",
+            "close",
+            "search",
+            "menu",
+            "more",
+            "file",
+            "folder",
+            "chevron",
+            "back",
+            "check",
+            "settings",
+            "code",
+            "terminal",
+            "chat",
+            "panel",
+            "grid",
+            "info",
+            "trash",
+            "upload",
+            "download",
+            "refresh",
+            "send",
+            "chart"
+          ],
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "\"md\""
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Icon name=\"settings\" size={p.size} label={p.label} />"
+    },
+    {
+      "name": "Badge",
+      "category": "Content",
+      "description": "A compact status or category marker.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tone",
+          "type": "Tone | undefined",
+          "required": false,
+          "allowedValues": [
+            "neutral",
+            "muted",
+            "accent",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "\"neutral\""
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Badge tone={p.tone}>{p.label}</UI.Badge>"
+    },
+    {
+      "name": "Avatar",
+      "category": "Content",
+      "description": "An avatar with initials as a fallback when an image is unavailable.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "src",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "\"md\""
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Avatar name={p.label} size={p.size} />"
+    },
+    {
+      "name": "Button",
+      "category": "Controls and forms",
+      "description": "A text action with optional progress feedback.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "\"md\""
+        },
+        {
+          "name": "variant",
+          "type": "Variant | undefined",
+          "required": false,
+          "allowedValues": [
+            "danger",
+            "default",
+            "primary",
+            "quiet"
+          ],
+          "default": "\"default\""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "default": "\"button\""
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Button size={p.size} variant={p.variant} disabled={p.disabled} loading={p.loading} onClick={() => p.notify(\"Button pressed\")}>{p.label}</UI.Button>"
+    },
+    {
+      "name": "IconButton",
+      "category": "Controls and forms",
+      "description": "A compact icon-only action with an accessible label.",
+      "properties": [
+        {
+          "name": "icon",
+          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\"",
+          "required": true,
+          "allowedValues": [
+            "warning",
+            "add",
+            "close",
+            "search",
+            "menu",
+            "more",
+            "file",
+            "folder",
+            "chevron",
+            "back",
+            "check",
+            "settings",
+            "code",
+            "terminal",
+            "chat",
+            "panel",
+            "grid",
+            "info",
+            "trash",
+            "upload",
+            "download",
+            "refresh",
+            "send",
+            "chart"
+          ],
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "\"md\""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "selected",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.IconButton icon=\"add\" size={p.size} disabled={p.disabled} label={p.label} onClick={() => p.notify(\"Action selected\")} />"
+    },
+    {
+      "name": "ButtonGroup",
+      "category": "Controls and forms",
+      "description": "Groups related buttons.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Actions\""
+        }
+      ],
+      "composition": "Use Button or IconButton children.",
+      "example": "p => <UI.ButtonGroup label={p.label}><UI.Button>Back</UI.Button><UI.Button variant=\"primary\">Continue</UI.Button></UI.ButtonGroup>"
+    },
+    {
+      "name": "Toggle",
+      "category": "Controls and forms",
+      "description": "A pressable two-state action.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Toggle {...toggle(p)} />"
+    },
+    {
+      "name": "Checkbox",
+      "category": "Controls and forms",
+      "description": "A labeled native checkbox.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Checkbox {...toggle(p)} />"
+    },
+    {
+      "name": "Switch",
+      "category": "Controls and forms",
+      "description": "A labeled on/off switch.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Switch {...toggle(p)} />"
+    },
+    {
+      "name": "RadioGroup",
+      "category": "Controls and forms",
+      "description": "Chooses one option with native radio navigation.",
+      "properties": [
+        {
+          "name": "options",
+          "type": "readonly Option[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.RadioGroup {...choice(p)} />"
+    },
+    {
+      "name": "SegmentedControl",
+      "category": "Controls and forms",
+      "description": "Presents a small set of mutually exclusive options as a segmented control.",
+      "properties": [
+        {
+          "name": "options",
+          "type": "readonly Option[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.SegmentedControl {...choice(p)} />"
+    },
+    {
+      "name": "Select",
+      "category": "Controls and forms",
+      "description": "Chooses one option from a native menu.",
+      "properties": [
+        {
+          "name": "options",
+          "type": "readonly Option[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Select {...choice(p)} />"
+    },
+    {
+      "name": "Combobox",
+      "category": "Controls and forms",
+      "description": "A searchable editable field with suggestions.",
+      "properties": [
+        {
+          "name": "options",
+          "type": "readonly Option[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Combobox {...choice(p)} />"
+    },
+    {
+      "name": "Slider",
+      "category": "Controls and forms",
+      "description": "Changes a numeric value within a range.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "100"
+        },
+        {
+          "name": "step",
+          "type": "number | undefined",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Slider label={p.label} value={Number(p.value) || 0} onChange={value => p.setValue(String(value))} disabled={p.disabled} />"
+    },
+    {
+      "name": "Input",
+      "category": "Controls and forms",
+      "description": "A single-line text input.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "autoComplete",
+          "type": "import(\"react\").HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "pattern",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Input {...input(p)} size={p.size} />"
+    },
+    {
+      "name": "SearchInput",
+      "category": "Controls and forms",
+      "description": "A search input with native clearing behavior.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "autoComplete",
+          "type": "import(\"react\").HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "pattern",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.SearchInput {...input(p)} size={p.size} />"
+    },
+    {
+      "name": "NumberInput",
+      "category": "Controls and forms",
+      "description": "An input for numeric values and native step controls.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "autoComplete",
+          "type": "import(\"react\").HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "pattern",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": null
+        },
+        {
+          "name": "min",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "max",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "step",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.NumberInput {...input(p)} size={p.size} />"
+    },
+    {
+      "name": "PasswordInput",
+      "category": "Controls and forms",
+      "description": "A masked text input with an accessible reveal control.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "autoComplete",
+          "type": "import(\"react\").HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "pattern",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.PasswordInput {...input(p)} size={p.size} />"
+    },
+    {
+      "name": "DateInput",
+      "category": "Controls and forms",
+      "description": "A native date input.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "autoComplete",
+          "type": "import(\"react\").HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "pattern",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": null
+        },
+        {
+          "name": "min",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "max",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "step",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.DateInput {...input(p)} size={p.size} />"
+    },
+    {
+      "name": "FileInput",
+      "category": "Controls and forms",
+      "description": "A native file chooser.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "autoComplete",
+          "type": "import(\"react\").HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "pattern",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": null
+        },
+        {
+          "name": "accept",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "multiple",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.FileInput aria-label={p.label} size={p.size} disabled={p.disabled} onChange={event => p.notify(event.target.files?.[0]?.name ?? \"No file\")} />"
+    },
+    {
+      "name": "Textarea",
+      "category": "Controls and forms",
+      "description": "A multiline text field.",
+      "properties": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "import(\"react\").ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "import(\"react\").KeyboardEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "rows",
+          "type": "number | undefined",
+          "required": false,
+          "default": "4"
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.Textarea aria-label={p.label} value={p.value} disabled={p.disabled} onChange={event => p.setValue(event.target.value)} />"
+    },
+    {
+      "name": "Form",
+      "category": "Controls and forms",
+      "description": "A native form that passes submitted fields as FormData.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onSubmit",
+          "type": "((data: FormData) => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Compose with FormField and a Button with type=submit. Submit returns FormData.",
+      "example": "p => <UI.Form label={p.label} onSubmit={data => p.notify(String(data.get(\"name\") ?? \"\"))}>\n    <UI.FormField label=\"Name\"><UI.Input name=\"name\" required /></UI.FormField><UI.Button type=\"submit\">Save</UI.Button></UI.Form>"
+    },
+    {
+      "name": "FormField",
+      "category": "Controls and forms",
+      "description": "Associates a field with its label, help text, and validation message.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Wrap one control. Input-family controls and Textarea use the label and validation context automatically.",
+      "example": "p => <UI.FormField label={p.label} description=\"Visible in the project list.\" error={p.checked ? \"Enter a name.\" : undefined}><UI.Input /></UI.FormField>"
+    },
+    {
+      "name": "FieldGroup",
+      "category": "Controls and forms",
+      "description": "Groups related fields under an optional legend.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "Space | undefined",
+          "required": false,
+          "allowedValues": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "\"md\""
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.FieldGroup title={p.label} gap={p.gap} disabled={p.disabled}><UI.FormField label=\"Name\"><UI.Input /></UI.FormField>\n    <UI.FormField label=\"Description\"><UI.Textarea /></UI.FormField></UI.FieldGroup>"
+    },
+    {
+      "name": "FieldError",
+      "category": "Controls and forms",
+      "description": "Announces a field validation error.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
+      "example": "p => <UI.FieldError>{p.label}</UI.FieldError>"
+    },
+    {
+      "name": "Sidebar",
+      "category": "Navigation",
+      "description": "A scrollable navigation region with an optional heading.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.Sidebar title={p.label}><UI.NavigationItem icon=\"folder\" selected>Projects</UI.NavigationItem></UI.Sidebar>"
+    },
+    {
+      "name": "NavigationList",
+      "category": "Navigation",
+      "description": "A labeled collection of navigation items.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.NavigationList label={p.label}><UI.NavigationItem selected>Projects</UI.NavigationItem><UI.NavigationItem>Settings</UI.NavigationItem></UI.NavigationList>"
+    },
+    {
+      "name": "NavigationItem",
+      "category": "Navigation",
+      "description": "An action for navigating or selecting a destination.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "selected",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "warning",
+            "add",
+            "close",
+            "search",
+            "menu",
+            "more",
+            "file",
+            "folder",
+            "chevron",
+            "back",
+            "check",
+            "settings",
+            "code",
+            "terminal",
+            "chat",
+            "panel",
+            "grid",
+            "info",
+            "trash",
+            "upload",
+            "download",
+            "refresh",
+            "send",
+            "chart"
+          ],
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.NavigationItem selected={p.checked} disabled={p.disabled} onClick={() => p.setChecked(!p.checked)} icon=\"file\">{p.label}</UI.NavigationItem>"
+    },
+    {
+      "name": "TreeView",
+      "category": "Navigation",
+      "description": "A hierarchy with keyboard-operable disclosure and selectable leaves.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly TreeItem[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Tree\""
+        },
+        {
+          "name": "selected",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Use stable item IDs. Nodes with children render expandable disclosures.",
+      "example": "p => <UI.TreeView items={files} label={p.label} selected={p.value} onSelect={p.setValue} />"
+    },
+    {
+      "name": "Tabs",
+      "category": "Navigation",
+      "description": "An accessible tab strip and optional selected panel.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly TabItem[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Tabs\""
+        }
+      ],
+      "composition": "Supply a stable ID per tab and optionally a React panel as content.",
+      "example": "p => <UI.Tabs label={p.label} value={p.value} onChange={p.setValue}\n    items={options.map(item => ({ id: item.value, label: item.label, content: `${item.label} workspace` }))} />"
+    },
+    {
+      "name": "Breadcrumbs",
+      "category": "Navigation",
+      "description": "Shows the hierarchy leading to the current location.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly { label: string; onClick?: () => void; }[]",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "() => <UI.Breadcrumbs items={[{ label: \"Projects\", onClick: () => {} }, { label: \"Desktop\" }, { label: \"Issues\" }]} />"
+    },
+    {
+      "name": "Menu",
+      "category": "Navigation",
+      "description": "An action menu with directional keyboard navigation.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly MenuItem[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Actions\""
+        },
+        {
+          "name": "onSelect",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.Menu items={items(p)} label={p.label} />"
+    },
+    {
+      "name": "DropdownMenu",
+      "category": "Navigation",
+      "description": "Opens an action menu from a button.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "items",
+          "type": "readonly MenuItem[]",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.DropdownMenu label={p.label} items={items(p)} />"
+    },
+    {
+      "name": "ContextMenu",
+      "category": "Navigation",
+      "description": "Opens actions at the pointer or keyboard context-menu location.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "items",
+          "type": "readonly MenuItem[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Context menu\""
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.ContextMenu label={p.label} items={items(p)}>{tile(\"Open context menu here\")}</UI.ContextMenu>"
+    },
+    {
+      "name": "CommandPalette",
+      "category": "Navigation",
+      "description": "A searchable action launcher with an optional Ctrl/Cmd+K shortcut.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly MenuItem[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "shortcut",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "true"
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <><UI.Button onClick={() => p.setOpen(true)}>Open commands</UI.Button>\n    <UI.CommandPalette items={items(p)} open={p.open} onOpenChange={p.setOpen} /></>"
+    },
+    {
+      "name": "MenuBar",
+      "category": "Navigation",
+      "description": "A group of named desktop menus.",
+      "properties": [
+        {
+          "name": "menus",
+          "type": "readonly { label: string; items: readonly MenuItem[]; }[]",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.MenuBar menus={[{ label: p.label, items: items(p) }]} />"
+    },
+    {
+      "name": "ActivityBar",
+      "category": "Navigation",
+      "description": "A vertical strip of primary workspace actions.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Activity\""
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.ActivityBar label={p.label}><UI.IconButton icon=\"file\" label=\"Files\" /><UI.IconButton icon=\"settings\" label=\"Settings\" /></UI.ActivityBar>"
+    },
+    {
+      "name": "TitleBar",
+      "category": "Navigation",
+      "description": "A top row for the name of a window or workspace.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.TitleBar title={p.label} />"
+    },
+    {
+      "name": "StatusBar",
+      "category": "Navigation",
+      "description": "A compact bottom row for workspace status.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.StatusBar>{p.label}</UI.StatusBar>"
+    },
+    {
+      "name": "CommandButton",
+      "category": "Navigation",
+      "description": "A button that opens the command palette.",
+      "properties": [
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
+      "example": "p => <UI.CommandButton onClick={() => p.notify(\"Commands requested\")} />"
+    },
+    {
+      "name": "Table",
+      "category": "Data",
+      "description": "Presents tabular data with semantic headers.",
+      "properties": [
+        {
+          "name": "columns",
+          "type": "readonly TableColumn<T>[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rows",
+          "type": "readonly T[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Table\""
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.Table columns={columns} rows={rows} rowKey={row => row.id} label={p.label} />"
+    },
+    {
+      "name": "DataGrid",
+      "category": "Data",
+      "description": "A sortable, paginated data table with optional single-row selection.",
+      "properties": [
+        {
+          "name": "columns",
+          "type": "readonly TableColumn<T>[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rows",
+          "type": "readonly T[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Data grid\""
+        },
+        {
+          "name": "pageSize",
+          "type": "number | undefined",
+          "required": false,
+          "default": "15"
+        },
+        {
+          "name": "selected",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "((row: T) => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Set sortValue for sortable columns and provide selected/onSelect for single selection.",
+      "example": "p => <UI.DataGrid columns={columns} rows={rows} rowKey={row => row.id} pageSize={2} label={p.label}\n    selected={p.value} onSelect={row => p.setValue(row.id)} />"
+    },
+    {
+      "name": "List",
+      "category": "Data",
+      "description": "A semantic list with optional numbering.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "ordered",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "false"
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "() => <UI.List><UI.ListItem end={<UI.Badge tone=\"success\">Ready</UI.Badge>}>Build</UI.ListItem><UI.ListItem>Publish</UI.ListItem></UI.List>"
+    },
+    {
+      "name": "ListItem",
+      "category": "Data",
+      "description": "A list row with optional secondary content.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "end",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.List><UI.ListItem end={<UI.Badge>Open</UI.Badge>}>{p.label}</UI.ListItem></UI.List>"
+    },
+    {
+      "name": "DescriptionList",
+      "category": "Data",
+      "description": "Presents labeled values as a definition list.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly { term: string; value: ReactNode; }[]",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "() => <UI.DescriptionList items={[{ term: \"Status\", value: \"Ready\" }, { term: \"Owner\", value: \"Design systems\" }]} />"
+    },
+    {
+      "name": "Card",
+      "category": "Data",
+      "description": "A bordered surface for related content.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.Card title={p.label}><UI.Text>{demoBody}</UI.Text></UI.Card>"
+    },
+    {
+      "name": "Stat",
+      "category": "Data",
+      "description": "A labeled numeric or textual metric.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.Stat label={p.label} value=\"248\" description=\"Up 18 this week\" />"
+    },
+    {
+      "name": "Progress",
+      "category": "Data",
+      "description": "A progress bar with an optional numeric caption.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "100"
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.Progress label={p.label} value={Number(p.value) || 62} />"
+    },
+    {
+      "name": "Timeline",
+      "category": "Data",
+      "description": "An ordered list of dated events.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly { title: string; time: string; description?: string; }[]",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "() => <UI.Timeline items={[{ title: \"Build passed\", time: \"10:32\", description: \"Release artifacts are ready.\" }, { title: \"Review requested\", time: \"10:45\" }]} />"
+    },
+    {
+      "name": "Pagination",
+      "category": "Data",
+      "description": "Previous and next navigation for a bounded page count.",
+      "properties": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "pages",
+          "type": "number",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(page: number) => void",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.Pagination page={Number(p.value) || 1} pages={5} onChange={page => p.setValue(String(page))} />"
+    },
+    {
+      "name": "EmptyState",
+      "category": "Data",
+      "description": "Explains an empty view and offers an optional recovery action.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "warning",
+            "add",
+            "close",
+            "search",
+            "menu",
+            "more",
+            "file",
+            "folder",
+            "chevron",
+            "back",
+            "check",
+            "settings",
+            "code",
+            "terminal",
+            "chat",
+            "panel",
+            "grid",
+            "info",
+            "trash",
+            "upload",
+            "download",
+            "refresh",
+            "send",
+            "chart"
+          ],
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Pass display-ready rows and stable keys. Keep data loading and business logic in the app.",
+      "example": "p => <UI.EmptyState title={p.label} description=\"Create a project to start tracking issues.\" icon=\"folder\" action={<UI.Button>New project</UI.Button>} />"
+    },
+    {
+      "name": "Panel",
+      "category": "Workspace",
+      "description": "A workspace surface with an optional header and footer.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.Panel header={<UI.PanelHeader title={p.label} />}><UI.Box padding=\"md\">{demoBody}</UI.Box></UI.Panel>"
+    },
+    {
+      "name": "PanelHeader",
+      "category": "Workspace",
+      "description": "A panel title with adjacent actions.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.PanelHeader title={p.label} actions={<UI.IconButton icon=\"more\" label=\"More actions\" />} />"
+    },
+    {
+      "name": "Toolbar",
+      "category": "Workspace",
+      "description": "Groups commands and supports arrow-key movement between them.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Toolbar\""
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.Toolbar label={p.label}><UI.IconButton icon=\"add\" label=\"Add\" /><UI.IconButton icon=\"refresh\" label=\"Refresh\" /><UI.Button size=\"sm\">Export</UI.Button></UI.Toolbar>"
+    },
+    {
+      "name": "Inspector",
+      "category": "Workspace",
+      "description": "A titled workspace region for inspecting a selected item.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Inspector\""
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.Inspector title={p.label}><UI.DescriptionList items={[{ term: \"Owner\", value: \"Arden\" }]} /></UI.Inspector>"
+    },
+    {
+      "name": "PropertyEditor",
+      "category": "Workspace",
+      "description": "Renders editable text, boolean, and option properties.",
+      "properties": [
+        {
+          "name": "properties",
+          "type": "readonly Property[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(id: string, value: string | boolean) => void",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.PropertyEditor properties={[{ id: \"name\", label: p.label, type: \"text\", value: p.value },\n    { id: \"enabled\", label: \"Enabled\", type: \"boolean\", value: p.checked }]}\n    onChange={(_id, value) => typeof value === \"boolean\" ? p.setChecked(value) : p.setValue(value)} />"
+    },
+    {
+      "name": "FileExplorer",
+      "category": "Workspace",
+      "description": "A selectable file hierarchy with optional file drop and chooser integration.",
+      "properties": [
+        {
+          "name": "items",
+          "type": "readonly TreeItem[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "selected",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onDropFiles",
+          "type": "((files: File[]) => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.FileExplorer items={files} selected={p.value} onSelect={p.setValue} onDropFiles={files => p.notify(files.map(file => file.name).join(\", \"))} />"
+    },
+    {
+      "name": "CodeEditor",
+      "category": "Workspace",
+      "description": "A controlled plain-text code editor with line numbers and tab indentation.",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Code editor\""
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "false"
+        },
+        {
+          "name": "rows",
+          "type": "number | undefined",
+          "required": false,
+          "default": "14"
+        }
+      ],
+      "composition": "Supply controlled source and onChange for editing. Use Shift+Tab to leave the editor.",
+      "example": "p => <UI.CodeEditor label={p.label} value={p.value} onChange={p.setValue} />"
+    },
+    {
+      "name": "Terminal",
+      "category": "Workspace",
+      "description": "An accessible terminal transcript and command input supplied by its host.",
+      "properties": [
+        {
+          "name": "lines",
+          "type": "readonly string[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onCommand",
+          "type": "((command: string) => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Terminal\""
+        }
+      ],
+      "composition": "Provide a transcript and handle commands in the host. The component does not execute processes.",
+      "example": "p => <UI.Terminal label={p.label} lines={p.value.split(\"\\n\")} onCommand={command => p.setValue(`${p.value}\\n$ ${command}`)} />"
+    },
+    {
+      "name": "LogViewer",
+      "category": "Workspace",
+      "description": "A scrollable log with a level filter.",
+      "properties": [
+        {
+          "name": "entries",
+          "type": "readonly LogEntry[]",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "() => <UI.LogViewer entries={[{ id: \"1\", level: \"info\", message: \"Workspace opened\", time: \"10:02\" }, { id: \"2\", level: \"warning\", message: \"Cache expired\" }]} />"
+    },
+    {
+      "name": "MarkdownEditor",
+      "category": "Workspace",
+      "description": "An editable Markdown source pane beside a live preview.",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.MarkdownEditor value={p.value} onChange={p.setValue} />"
+    },
+    {
+      "name": "Chat",
+      "category": "Workspace",
+      "description": "An accessible chat transcript with an optional composer.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "messages",
+          "type": "readonly Message[]",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Conversation\""
+        }
+      ],
+      "composition": "Provide message data and compose PromptInput as the optional child.",
+      "example": "p => <UI.Chat messages={messages}><UI.PromptInput label={p.label} value={p.value} onChange={p.setValue} onSubmit={() => p.notify(\"Prompt submitted\")} /></UI.Chat>"
+    },
+    {
+      "name": "ChatMessage",
+      "category": "Workspace",
+      "description": "A chat message with a role label and safe Markdown formatting.",
+      "properties": [
+        {
+          "name": "role",
+          "type": "\"user\" | \"assistant\" | \"system\"",
+          "required": true,
+          "allowedValues": [
+            "user",
+            "assistant",
+            "system"
+          ],
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "author",
+          "type": "string | undefined",
+          "required": false,
+          "default": "role"
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.ChatMessage role=\"assistant\" content={p.label} />"
+    },
+    {
+      "name": "PromptInput",
+      "category": "Workspace",
+      "description": "A controlled prompt composer with Ctrl/Cmd+Enter submission.",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onSubmit",
+          "type": "(value: string) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Prompt\""
+        }
+      ],
+      "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
+      "example": "p => <UI.PromptInput label={p.label} value={p.value} onChange={p.setValue} loading={p.loading} disabled={p.disabled}\n    onSubmit={value => { p.notify(value); p.setValue(\"\"); }} />"
+    },
+    {
+      "name": "Dialog",
+      "category": "Feedback",
+      "description": "A modal with native focus management and Escape handling.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <><UI.Button onClick={() => p.setOpen(true)}>Open dialog</UI.Button><UI.Dialog {...overlay(p)}>{demoBody}</UI.Dialog></>"
+    },
+    {
+      "name": "AlertDialog",
+      "category": "Feedback",
+      "description": "A modal confirmation with an explicit cancel and confirm action.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "confirm",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Confirm\""
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <><UI.Button onClick={() => p.setOpen(true)}>Open confirmation</UI.Button>\n    <UI.AlertDialog {...overlay(p)} confirm=\"Delete\" onConfirm={() => p.notify(\"Confirmed\")}>Delete the selected item?</UI.AlertDialog></>"
+    },
+    {
+      "name": "Drawer",
+      "category": "Feedback",
+      "description": "A modal panel attached to the right edge of the window.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <><UI.Button onClick={() => p.setOpen(true)}>Open drawer</UI.Button><UI.Drawer {...overlay(p)}>{demoBody}</UI.Drawer></>"
+    },
+    {
+      "name": "Popover",
+      "category": "Feedback",
+      "description": "A lightweight non-modal surface triggered by a button.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <UI.Popover label={p.label}><UI.Text>{demoBody}</UI.Text></UI.Popover>"
+    },
+    {
+      "name": "Tooltip",
+      "category": "Feedback",
+      "description": "Supplemental text shown when its trigger is hovered or focused.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <UI.Tooltip text={p.label}><UI.Icon name=\"info\" /></UI.Tooltip>"
+    },
+    {
+      "name": "Alert",
+      "category": "Feedback",
+      "description": "Inline feedback attached to the surrounding content.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "neutral",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null
+        },
+        {
+          "name": "onDismiss",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <UI.Alert title={p.label} tone={p.tone === \"accent\" ? \"neutral\" : p.tone}>{demoBody}</UI.Alert>"
+    },
+    {
+      "name": "Toast",
+      "category": "Feedback",
+      "description": "Transient feedback that overlays a corner of the window.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "neutral",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null
+        },
+        {
+          "name": "onDismiss",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "duration",
+          "type": "number | undefined",
+          "required": false,
+          "default": "5000"
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => p.open ? <UI.Toast title={p.label} duration={0} onDismiss={() => p.setOpen(false)}>{demoBody}</UI.Toast>\n    : <UI.Button onClick={() => p.setOpen(true)}>Show toast</UI.Button>"
+    },
+    {
+      "name": "Notification",
+      "category": "Feedback",
+      "description": "Persistent feedback suitable for notification lists.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "neutral",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null
+        },
+        {
+          "name": "onDismiss",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <UI.Notification title={p.label}>{demoBody}</UI.Notification>"
+    },
+    {
+      "name": "Spinner",
+      "category": "Feedback",
+      "description": "Indicates indeterminate loading with an accessible status.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Loading\""
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <UI.Spinner label={p.label} />"
+    },
+    {
+      "name": "Skeleton",
+      "category": "Feedback",
+      "description": "Placeholder lines for loading content.",
+      "properties": [
+        {
+          "name": "lines",
+          "type": "number | undefined",
+          "required": false,
+          "default": "3"
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "() => <UI.Skeleton lines={4} />"
+    },
+    {
+      "name": "ProgressBar",
+      "category": "Feedback",
+      "description": "A labeled determinate or indeterminate progress bar.",
+      "properties": [
+        {
+          "name": "value",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "100"
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Progress\""
+        }
+      ],
+      "composition": "Keep feedback close to its trigger. Manage overlay visibility through open and onOpenChange.",
+      "example": "p => <UI.ProgressBar label={p.label} value={Number(p.value) || 60} />"
+    },
+    {
+      "name": "ApplicationShell",
+      "category": "Shell",
+      "description": "An optional-region desktop shell with resizable, collapsible, persistent panes.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "titleBar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "menuBar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "activityBar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "primarySidebar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "secondarySidebar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tabBar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "toolbar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "bottomPanel",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "statusBar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "layoutKey",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Wrap with Theme. Supply only the regions the app needs and use a unique layoutKey for persistence.",
+      "example": "p => <UI.ApplicationShell titleBar={<UI.TitleBar title={p.label} />} primarySidebar={tile(\"Explorer\")}\n    bottomPanel={tile(\"Output\")} statusBar={<UI.StatusBar>Ready</UI.StatusBar>}><UI.Container>{tile(\"Workspace\")}</UI.Container></UI.ApplicationShell>"
+    }
+  ]
+}
