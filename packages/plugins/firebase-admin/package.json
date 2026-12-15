@@ -1,0 +1,23 @@
+{
+  "name": "@deskmvc/firebase-admin",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/firebase-admin"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  }
+}

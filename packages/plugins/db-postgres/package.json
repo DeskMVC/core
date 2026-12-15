@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/db-postgres",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/db-postgres"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "pg": "^8.0.0",
+    "@types/pg": "^8.0.0"
+  }
+}

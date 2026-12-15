@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/db-oracle",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/db-oracle"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "oracledb": "^26.1.0",
+    "@types/oracledb": "^26.1.0"
+  }
+}
