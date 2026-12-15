@@ -25,7 +25,7 @@ jobs:
           scope: '@deskmvc'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter '@deskmvc/ui' test
+      - run: pnpm test
       - run: pnpm --filter './examples/*' run build
       - name: Publish workspace packages
         run: pnpm --filter './packages/**' --fail-if-no-match -r publish --no-git-checks

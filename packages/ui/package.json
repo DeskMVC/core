@@ -27,7 +27,7 @@
   "scripts": {
     "build": "tsc --noEmit",
     "registry": "node scripts/registry.mjs",
-    "test": "node --test tests/components.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:visual": "playwright test"
   },
   "peerDependencies": {
@@ -39,6 +39,7 @@
     "@types/node": "24.19.4",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "jsdom": "^31.3.0",
     "typescript": "6.0.3"
   },
   "dependencies": {

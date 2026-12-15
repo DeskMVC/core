@@ -10,6 +10,8 @@
     "dev": "pnpm run build && electron .",
     "build": "tsc --noEmit -p src && vite build src",
     "cli": "node packages/cli/src/index.js",
+    "test": "node --experimental-import-meta-resolve --experimental-test-module-mocks --test tests/*.test.mjs packages/ui/tests/*.test.mjs",
+    "test:coverage": "node --experimental-import-meta-resolve --experimental-test-module-mocks --enable-source-maps --experimental-test-coverage --test-coverage-include-all --test-coverage-lines=99 --test-coverage-branches=94 --test-coverage-functions=98 --test-coverage-include=\"packages/*/src/**\" --test-coverage-include=\"packages/plugins/*/src/**\" --test-coverage-include=\"packages/mvc/*.{js,ts,mjs}\" --test tests/*.test.mjs packages/ui/tests/*.test.mjs",
     "publish": "node scripts/publish.mjs"
   },
   "dependencies": {
