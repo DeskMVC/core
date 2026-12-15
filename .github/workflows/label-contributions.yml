@@ -1,0 +1,56 @@
+name: Label contributions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/label-contributions.yml'
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label-contribution:
+    if: >-
+      github.event_name == 'push' ||
+      startsWith(github.event.issue.title, '[Bug report] ') ||
+      startsWith(github.event.issue.title, '[Feature request] ') ||
+      startsWith(github.event.issue.title, '[Idea] ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Initialize or apply contribution labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          ensure_label() {
+            if ! gh api "repos/$GH_REPO/labels/$1" --silent 2>/dev/null; then
+              gh label create "$1" --color "$2" ||
+                gh api "repos/$GH_REPO/labels/$1" --silent
+            fi
+          }
+
+          if [[ "$EVENT_NAME" == push ]]; then
+            ensure_label in-review 1d76db
+            ensure_label bug d73a4a
+            ensure_label enhancement a2eeef
+            ensure_label idea fbca04
+            exit 0
+          fi
+
+          case "$ISSUE_TITLE" in
+            "[Bug report] "*) label=bug; color=d73a4a ;;
+            "[Feature request] "*) label=enhancement; color=a2eeef ;;
+            "[Idea] "*) label=idea; color=fbca04 ;;
+            *) exit 0 ;;
+          esac
+
+          ensure_label in-review 1d76db
+          ensure_label "$label" "$color"
+          gh issue edit "$ISSUE_NUMBER" --add-label "in-review,$label"
