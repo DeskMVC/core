@@ -41,7 +41,13 @@ DeskMVC packages are published to the [DeskMVC organization on GitHub](https://g
 
 Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages`, then run `pnpm add @deskmvc/mvc`. In GitHub Actions, workflows with package access can use their `GITHUB_TOKEN` with `packages: read`. The framework packages ship TypeScript source and require a toolchain that transpiles it from dependencies.
 
-To publish, run **Publish to GitHub Packages** from the repository's Actions tab once the workflow is on the default branch. It runs the UI tests and builds the examples before publishing the framework packages. After the first publish, open each package's settings and change its visibility to **Public**. For later releases, bump the versions of the packages you want to publish and run the workflow again.
+To publish, run **Publish to GitHub Packages** from the repository's Actions tab once the workflow is on the default branch. It runs the unit tests and builds the examples before publishing the framework packages. After the first publish, open each package's settings and change its visibility to **Public**. For later releases, bump the versions of the packages you want to publish and run the workflow again.
+
+## Unit tests
+
+From the repository root, use Node.js 26 and run `pnpm install --frozen-lockfile`, then `pnpm test`. Run `pnpm test:coverage` to measure package source and the MVC launch and build entry points, including files the tests never load. CI enforces minimums of 99% lines, 94% branches, and 98% functions.
+
+The unit tests use jsdom for UI interactions, temporary directories for filesystem and SQLite checks, and test doubles for Electron and external services. Run the separate browser snapshot suite with `pnpm --filter @deskmvc/ui test:visual`.
 
 ## Examples
 
