@@ -1,9 +1,9 @@
 import type { Request, Response } from "@deskmvc/mvc";
-import { openNotes } from "../../models/notes.ts";
+import { listNotes, saveNote } from "../../models/notes.ts";
 
 export default class IndexController {
   async indexAction(_req: Request, res: Response) {
-    res.send({ notes: await (await openNotes()).list() });
+    res.send({ notes: await listNotes() });
   }
 
   async saveAction(req: Request, res: Response) {
@@ -11,6 +11,6 @@ export default class IndexController {
       throw new Error("Expected a note.");
     }
     const id = "id" in req.body ? req.body.id : undefined;
-    res.json({ note: await (await openNotes()).save(id, req.body.markdown) });
+    res.json({ note: await saveNote(id, req.body.markdown) });
   }
 }

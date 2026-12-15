@@ -1,0 +1,27 @@
+{
+  "name": "my-test-app",
+  "private": true,
+  "type": "module",
+  "main": "desktop.mjs",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "node node_modules/@deskmvc/mvc/typecheck.mjs && vite build --config node_modules/@deskmvc/mvc/vite.config.ts",
+    "dev": "npm run build && electron ."
+  },
+  "dependencies": {
+    "@deskmvc/mvc": "0.13.0",
+    "@deskmvc/ui": "0.13.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.6.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.4"
+  }
+}

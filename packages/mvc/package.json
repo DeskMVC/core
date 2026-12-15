@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/mvc",
-  "version": "0.8.0",
+  "version": "0.14.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -12,6 +12,7 @@
   },
   "files": [
     "src",
+    "desktop.js",
     "desktop.ts",
     "index.html",
     "renderer.ts",

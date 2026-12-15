@@ -1,20 +1,16 @@
 import { spawnSync } from "node:child_process";
-import { glob, readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import chalk from "chalk";
 import inquirer from "inquirer";
 import ora from "ora";
+import { listExamples, workspaceExamples } from "../templates.js";
 
 export async function example() {
-  const directory = fileURLToPath(new URL("../../../../examples/", import.meta.url));
+  const directory = workspaceExamples;
   const spinner = ora("Finding examples").start();
-  const choices = [];
+  let choices;
   try {
-    for await (const file of glob("*/package.json", { cwd: directory })) {
-      const manifest = JSON.parse(await readFile(join(directory, file), "utf8"));
-      if (manifest.scripts?.dev) choices.push(dirname(file));
-    }
+    choices = await listExamples(directory);
   } finally {
     spinner.stop();
   }
@@ -25,7 +21,7 @@ export async function example() {
     type: "select",
     name: "selected",
     message: "Choose an example to build and run",
-    choices: choices.sort(),
+    choices,
   }]);
 
   console.log(chalk.cyan(`Running ${selected}`));

@@ -4,6 +4,32 @@ DeskMVC is a minimal MVC framework for desktop applications built with Electron,
 
 Controllers and models run in Electron’s main process. React views run in the renderer and receive controller responses over IPC.
 
+## Create an app
+
+Use Node.js 26 and install the public CLI from npm.
+
+```sh
+npm install --global @deskmvc/cli
+deskmvc new my-project
+```
+
+`deskmvc new` welcomes you and opens a template picker. Press Enter to use the blank starter, or choose an example app. Omit the project name to enter it at the prompt. After creating the project, the CLI runs `npm install` and then `npm run dev` inside the new folder.
+
+In a repository checkout, the picker discovers runnable apps in `examples/` each time it opens. An installed CLI uses the examples bundled with its release. Run `npm install --global @deskmvc/cli@latest` to update the CLI and its bundled examples.
+
+Use `deskmvc new my-project --template greeting` to skip the picker. In a non-interactive terminal, supply a project name. The blank template is used by default. The command stops if the destination already exists. Use `npm run build` to type-check and build the renderer without opening Electron.
+
+## Publish to npm
+
+Enable [two-factor authentication](https://docs.npmjs.com/configuring-two-factor-authentication/) on an npm account with publishing access to the `@deskmvc` organization. Sign in and run the release script from the repository root.
+
+```sh
+npm login --auth-type=web --registry=https://registry.npmjs.org
+npm run publish
+```
+
+The prompt defaults to the next minor version above the highest package version. The script sets all six package versions and the starter's DeskMVC dependencies, packs the workspace packages, and publishes them publicly in dependency order. To resume an interrupted release, enter the same version again. The script skips tarballs that already match npm.
+
 ## GitHub Packages
 
 DeskMVC packages are published to the [DeskMVC organization on GitHub](https://github.com/orgs/DeskMVC/packages). To install them in another project, add this to the project's `.npmrc`:
@@ -13,7 +39,7 @@ DeskMVC packages are published to the [DeskMVC organization on GitHub](https://g
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages`, then run `pnpm add @deskmvc/mvc`. In GitHub Actions, workflows with package access can use their `GITHUB_TOKEN` with `packages: read`. The framework packages ship TypeScript source and require a toolchain that transpiles it from dependencies. The `desk-mvc example` command uses the example apps from this repository. Run `pnpm cli example` from a checkout to try them.
+Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages`, then run `pnpm add @deskmvc/mvc`. In GitHub Actions, workflows with package access can use their `GITHUB_TOKEN` with `packages: read`. The framework packages ship TypeScript source and require a toolchain that transpiles it from dependencies.
 
 To publish, run **Publish to GitHub Packages** from the repository's Actions tab once the workflow is on the default branch. It runs the UI tests and builds the examples before publishing the six framework packages. After the first publish, open each package's settings and change its visibility to **Public**. For later releases, bump the versions of the packages you want to publish and run the workflow again.
 

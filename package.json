@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "pnpm run build && electron .",
     "build": "tsc --noEmit -p src && vite build src",
-    "cli": "node packages/cli/src/index.js"
+    "cli": "node packages/cli/src/index.js",
+    "publish": "node scripts/publish.mjs"
   },
   "dependencies": {
     "@deskmvc/mvc": "workspace:*",

@@ -1,11 +1,12 @@
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { app, BrowserWindow, dialog, ipcMain } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import { discoverControllers, registerDispatch } from "./src/desktop.ts";
 
 type WindowConfig = {
   confirmUnsavedChanges?: boolean;
+  externalLinks?: string[];
 };
 
 async function loadWindowConfig(projectRoot: string): Promise<WindowConfig> {
@@ -32,8 +33,20 @@ async function start() {
 
   registerDispatch(ipcMain, renderer, controllers);
 
+  const externalLinks = new Set((config.externalLinks ?? []).map(href => new URL(href))
+    .filter(url => url.protocol === "https:" || url.protocol === "http:")
+    .map(url => url.href));
+
   function openWindow() {
     const window = new BrowserWindow({ webPreferences: { preload } });
+
+    if (externalLinks.size) {
+      window.webContents.on("will-navigate", event => {
+        if (!externalLinks.has(event.url)) return;
+        event.preventDefault();
+        void shell.openExternal(event.url).catch(error => console.error("Could not open the link.", error));
+      });
+    }
 
     if (config.confirmUnsavedChanges) {
       window.webContents.on("will-prevent-unload", event => {

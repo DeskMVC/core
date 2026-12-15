@@ -2,3 +2,5 @@ node_modules/
 dist/
 workspace/
 !/packages/plugins/workspace/
+/packages/cli/examples/
+tmp/
