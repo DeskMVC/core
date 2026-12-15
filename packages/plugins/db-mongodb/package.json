@@ -1,0 +1,23 @@
+{
+  "name": "@deskmvc/db-mongodb",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/db-mongodb"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "mongodb": "^7.0.0"
+  }
+}

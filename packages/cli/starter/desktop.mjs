@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { registerHooks, stripTypeScriptTypes } from "node:module";
-import { app, shell } from "electron";
+import { app, nativeTheme, shell } from "electron";
 
 // Node's built-in type stripping skips TypeScript inside node_modules.
 registerHooks({
@@ -17,6 +17,8 @@ registerHooks({
 });
 
 const { default: config } = await import("./app.ts");
+if (config?.window?.themeSource === "dark") nativeTheme.themeSource = "dark";
+
 const externalLinks = new Set((config?.window?.externalLinks ?? [])
   .map(href => new URL(href))
   .filter(url => url.protocol === "http:" || url.protocol === "https:")

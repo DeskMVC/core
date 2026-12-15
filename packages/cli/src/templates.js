@@ -37,25 +37,22 @@ export async function copyExample(directory, template, destination) {
   const fromWorkspace = directory === workspaceExamples;
 
   if (fromWorkspace) {
-    const versions = new Map();
-    for await (const file of glob(["packages/*/package.json", "packages/plugins/*/package.json"], { cwd: root })) {
-      const pkg = JSON.parse(await readFile(join(root, file), "utf8"));
-      versions.set(pkg.name, pkg.version);
-    }
+    const starterManifest = await readManifest(starter);
+    // DeskMVC packages are released together. Use the starter's release version,
+    // which may be older than the versions under development in this checkout.
+    const version = starterManifest.dependencies["@deskmvc/mvc"];
 
     for (const dependencies of [manifest.dependencies, manifest.devDependencies]) {
-      for (const [name, version] of Object.entries(dependencies ?? {})) {
-        if (version === "workspace:*") {
-          const published = versions.get(name);
-          if (!published) throw new Error(`No package version found for ${name}.`);
-          dependencies[name] = published;
+      for (const [name, range] of Object.entries(dependencies ?? {})) {
+        if (name.startsWith("@deskmvc/") && range === "workspace:*") {
+          dependencies[name] = starterManifest.dependencies[name] ?? version;
         }
       }
     }
 
     manifest.main = "desktop.mjs";
     manifest.scripts.dev = "npm run build && electron .";
-    manifest.engines = (await readManifest(starter)).engines;
+    manifest.engines = starterManifest.engines;
   }
 
   await cp(join(source, "app"), join(destination, "app"), { recursive: true });

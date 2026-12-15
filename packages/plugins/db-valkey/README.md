@@ -1,0 +1,33 @@
+# Valkey
+
+Valkey is an open-source, in-memory data store that supports data types such as lists, hashes, and streams. Use it for workloads such as caches, counters, and message queues. This plugin returns a connected Valkey client for use in the DeskMVC main process.
+
+[Valkey documentation](https://valkey.io/topics/)
+
+## Install
+
+From your DeskMVC app directory, run:
+
+```sh
+npm install @deskmvc/db-valkey
+```
+
+## Use
+
+Set `VALKEY_URL` to your server URL. For a local server with default settings, use `redis://127.0.0.1:6379`.
+
+```ts
+import { connect } from "@deskmvc/db-valkey";
+
+const url = process.env.VALKEY_URL;
+if (!url) throw new Error("Set VALKEY_URL.");
+
+const client = await connect(url);
+try {
+  console.log(await client.ping());
+} finally {
+  await client.quit();
+}
+```
+
+Reuse the client across operations and call `quit()` when the app shuts down.

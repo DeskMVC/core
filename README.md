@@ -28,7 +28,7 @@ npm login --auth-type=web --registry=https://registry.npmjs.org
 npm run publish
 ```
 
-The prompt defaults to the next minor version above the highest package version. The script sets all six package versions and the starter's DeskMVC dependencies, packs the workspace packages, and publishes them publicly in dependency order. To resume an interrupted release, enter the same version again. The script skips tarballs that already match npm.
+The prompt defaults to the next minor version above the highest package version. The script sets the package versions and the starter's DeskMVC dependencies, packs the workspace packages, and publishes them publicly in dependency order. To resume an interrupted release, enter the same version again. The script skips tarballs that already match npm.
 
 ## GitHub Packages
 
@@ -41,7 +41,7 @@ DeskMVC packages are published to the [DeskMVC organization on GitHub](https://g
 
 Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages`, then run `pnpm add @deskmvc/mvc`. In GitHub Actions, workflows with package access can use their `GITHUB_TOKEN` with `packages: read`. The framework packages ship TypeScript source and require a toolchain that transpiles it from dependencies.
 
-To publish, run **Publish to GitHub Packages** from the repository's Actions tab once the workflow is on the default branch. It runs the UI tests and builds the examples before publishing the six framework packages. After the first publish, open each package's settings and change its visibility to **Public**. For later releases, bump the versions of the packages you want to publish and run the workflow again.
+To publish, run **Publish to GitHub Packages** from the repository's Actions tab once the workflow is on the default branch. It runs the UI tests and builds the examples before publishing the framework packages. After the first publish, open each package's settings and change its visibility to **Public**. For later releases, bump the versions of the packages you want to publish and run the workflow again.
 
 ## Examples
 
@@ -90,6 +90,61 @@ Declare overrides for the packages a project uses under `settings` in `app.ts`. 
 | [SQLite](packages/plugins/db-sqlite/README.md) | `db.sqlite` inside the workspace | Todo sets `settings["db-sqlite"].filePath` to `:project/data/todo-db.sqlite`. |
 
 Keep saved values separate from their definitions. Store secret values in the OS keychain.
+
+### Database connections
+
+Install the plugin for your database and call its `connect` function from a main-process model. Each plugin returns the driver's native pool, client, or connection after startup succeeds. Reuse it across requests and close it when the application shuts down.
+
+| Database | Package | Connection input | Close |
+| --- | --- | --- | --- |
+| MySQL | `@deskmvc/db-mysql` | URI or `mysql2` pool options | `pool.end()` |
+| MariaDB | `@deskmvc/db-mariadb` | URI or MariaDB Connector/Node.js pool config | `pool.end()` |
+| PostgreSQL | `@deskmvc/db-postgres` | URI or `pg` pool config | `pool.end()` |
+| MongoDB | `@deskmvc/db-mongodb` | URI and optional `MongoClientOptions` | `client.close()` |
+| SQL Server | `@deskmvc/db-sqlserver` | Connection string or `mssql` config | `pool.close()` |
+| Redis | `@deskmvc/db-redis` | URI or `ioredis` options | `client.quit()` |
+| Valkey | `@deskmvc/db-valkey` | URI or `iovalkey` options | `client.quit()` |
+| DuckDB | `@deskmvc/db-duckdb` | Optional file path and DuckDB options. Defaults to an in-memory database. | `connection.closeSync()` |
+| Oracle Database | `@deskmvc/db-oracle` | `oracledb` pool attributes, including an Oracle connection string | `pool.close()` |
+
+```ts
+import { connect } from "@deskmvc/db-postgres";
+
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) throw new Error("Set DATABASE_URL before starting the app.");
+
+const pool = await connect(connectionString);
+pool.on("error", error => console.error("PostgreSQL pool error", error));
+
+export async function findCustomer(customerId: number) {
+  const { rows } = await pool.query("SELECT id, name FROM customers WHERE id = $1", [customerId]);
+  return rows[0];
+}
+```
+
+Use driver parameters for SQL values. PostgreSQL and SQL Server pools emit `error` events, so attach an application error listener when keeping a pool open.
+
+### Firebase
+
+Use `@deskmvc/firebase-web` in a desktop app with the Firebase web app configuration. It uses the Firebase JavaScript SDK for Authentication, Firestore, and Realtime Database. Database access is governed by Firebase Security Rules. The SDK supports Node.js and browser environments, with limitations such as popup and redirect authentication being unavailable in the main process.
+
+```ts
+import { connect, firestore } from "@deskmvc/firebase-web";
+
+const firebase = connect(firebaseConfig);
+const profile = await firestore.getDoc(firestore.doc(firebase.firestore, "profiles", userId));
+```
+
+Use `@deskmvc/firebase-admin` in a trusted Node.js backend. It uses the Firebase Admin SDK with Application Default Credentials or an explicitly supplied credential. Keep Admin credentials on the backend and call that backend from the desktop app.
+
+```ts
+import { applicationDefault, connect } from "@deskmvc/firebase-admin";
+
+const firebase = connect({ credential: applicationDefault() });
+const user = await firebase.auth.getUser(userId);
+```
+
+Both packages initialize services on first access. Initialization configures the SDK locally. The first service operation verifies connectivity and permissions. Call `await firebase.close()` when the app instance is no longer needed. Configure `databaseURL` to use Realtime Database.
 
 ## Models
 

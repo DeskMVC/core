@@ -1,0 +1,34 @@
+# SQL Server
+
+SQL Server is Microsoft’s relational database server. It uses Transact-SQL (T-SQL) for queries and stored procedures. This plugin returns a SQL Server connection pool for use in the DeskMVC main process.
+
+[Microsoft SQL Server documentation](https://learn.microsoft.com/en-us/sql/sql-server/)
+
+## Install
+
+From your DeskMVC app directory, run:
+
+```sh
+npm install @deskmvc/db-sqlserver
+```
+
+## Use
+
+Set `SQLSERVER_CONNECTION_STRING` to your database connection string in the environment that launches the app.
+
+```ts
+import { connect } from "@deskmvc/db-sqlserver";
+
+const connectionString = process.env.SQLSERVER_CONNECTION_STRING;
+if (!connectionString) throw new Error("Set SQLSERVER_CONNECTION_STRING.");
+
+const pool = await connect(connectionString);
+try {
+  const result = await pool.request().query("SELECT 1 AS ok");
+  console.log(result.recordset);
+} finally {
+  await pool.close();
+}
+```
+
+For repeated requests, reuse the pool and close it when the app shuts down. Use driver parameters for values supplied by users.

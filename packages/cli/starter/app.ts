@@ -1,6 +1,6 @@
 import { resourceLinks } from "./app/models/greeting.ts";
 
 export default {
-  window: { title: "DeskMVC", externalLinks: Object.values(resourceLinks) },
+  window: { title: "DeskMVC", themeSource: "dark", externalLinks: Object.values(resourceLinks) },
   settings: {},
 };
