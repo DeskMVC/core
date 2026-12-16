@@ -90,6 +90,11 @@ async function publish() {
   const [major, minor] = versionParts(highest);
   const next = `${major}.${minor + 1n}.0`;
   if (!dryRun) {
+    const account = run("npm", ["whoami", `--registry=${registry}`, "--fetch-retries=0"], root, "pipe");
+    if (account.status !== 0) {
+      throw new Error(`Could not authenticate to npmjs.org before publishing.\n${account.stderr.trim()}`);
+    }
+    console.log(`Publishing ${packages.length} packages from packages/ to npmjs.org as ${account.stdout.trim()}.`);
     const prompt = createInterface({ input: process.stdin, output: process.stdout });
     let version;
     try {
