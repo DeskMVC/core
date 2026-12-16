@@ -1,5 +1,5 @@
 import { requestJson } from "@deskmvc/mvc";
-import { Button } from "@deskmvc/ui";
+import { Button, Markdown } from "@deskmvc/ui";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MAX_MESSAGE_LENGTH } from "../../chat-limits.ts";
 import type { Thread, ThreadSummary } from "../../models/threads.ts";
@@ -107,10 +107,10 @@ export default function Chat({
         {!thread && !pending && <p className="empty-chat">Send a message to start a conversation.</p>}
         {thread?.messages.map(({ role, content }, index) => <article key={index} className="message" data-role={role}>
           <h2>{role === "user" ? "You" : "Assistant"}</h2>
-          <p>{content}</p>
+          <Markdown source={content} links={false} />
         </article>)}
         {pending && <>
-          <article className="message" data-role="user"><h2>You</h2><p>{pending}</p></article>
+          <article className="message" data-role="user"><h2>You</h2><Markdown source={pending} links={false} /></article>
           <p className="muted">Waiting for a reply…</p>
         </>}
       </div>

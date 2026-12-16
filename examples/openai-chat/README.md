@@ -1,6 +1,6 @@
 # OpenAI Chat
 
-Chat with a text model and reopen saved conversations from the sidebar. DeskMVC sends messages from the main process through `@deskmvc/openai`. SQLite stores completed exchanges in `data/chat.sqlite` inside the example directory. Only recent messages from the active thread are sent as context.
+Chat with a text model and reopen saved conversations from the sidebar. DeskMVC sends messages from the main process through `@deskmvc/openai`. SQLite stores completed exchanges in `data/chat.sqlite` inside the example directory. Only recent messages from the active thread are sent as context. Messages support Markdown, including lists, tables, and fenced code blocks. Links appear as copyable text.
 
 From the Core checkout:
 

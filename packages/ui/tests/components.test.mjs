@@ -142,6 +142,15 @@ test("chat renders Markdown messages and prompt submission reflects input state"
   assert.match(prompt({ value: "Send this", loading: true }), /<button[^>]*disabled=""[^>]*aria-busy="true"/);
 });
 
+test("Markdown can show nested links as copyable text without navigation", () => {
+  const html = render(UI.Markdown, {
+    source: "- [**Documentation**](https://example.com/docs)",
+    links: false,
+  });
+  assert.match(html, /<strong>Documentation<\/strong> \(https:\/\/example\.com\/docs\)/);
+  assert.doesNotMatch(html, /<a\b|href=/);
+});
+
 test("Markdown renders structured content with semantic tags and safe links", () => {
   const source = [
     "_emphasis_ ~~old~~ `inline` \\*  ", "next line", "", "---", "",

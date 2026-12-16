@@ -36,9 +36,9 @@ export function Link({ href, children }: Content & { href: string }) {
   return <a className="ui-link" href={safeHref(href)}>{children}</a>;
 }
 
-function renderMarkdown(tokens: Tokens.Generic[]): ReactNode {
+function renderMarkdown(tokens: Tokens.Generic[], links: boolean): ReactNode {
   return tokens.map((token, index) => {
-    const children = token.tokens ? renderMarkdown(token.tokens) : token.text;
+    const children = token.tokens ? renderMarkdown(token.tokens, links) : token.text;
     switch (token.type) {
       case "space": return null;
       case "text": case "escape": return children;
@@ -51,18 +51,20 @@ function renderMarkdown(tokens: Tokens.Generic[]): ReactNode {
       case "hr": return <hr key={index} />;
       case "codespan": return <Code key={index}>{token.text}</Code>;
       case "code": return <Code key={index} block>{token.text}</Code>;
-      case "link": return <Link key={index} href={token.href}>{children}</Link>;
+      case "link": return links
+        ? <Link key={index} href={token.href}>{children}</Link>
+        : <span key={index}>{children}{token.href !== token.text && token.href ? ` (${token.href})` : null}</span>;
       case "blockquote": return <blockquote key={index}>{children}</blockquote>;
       case "list": {
         const Tag = token.ordered ? "ol" : "ul";
         return <Tag key={index} start={token.ordered ? token.start : undefined}>
-          {token.items.map((item: Tokens.ListItem, i: number) => <li key={i}>{renderMarkdown(item.tokens)}</li>)}
+          {token.items.map((item: Tokens.ListItem, i: number) => <li key={i}>{renderMarkdown(item.tokens, links)}</li>)}
         </Tag>;
       }
       case "table": {
         const cells = (row: Tokens.TableCell[], head = false) => row.map((cell, i) => {
           const Tag = head ? "th" : "td";
-          return <Tag key={i}>{renderMarkdown(cell.tokens)}</Tag>;
+          return <Tag key={i}>{renderMarkdown(cell.tokens, links)}</Tag>;
         });
         return <div key={index} className="ui-table-scroll"><table><thead><tr>{cells(token.header, true)}</tr></thead>
           <tbody>{token.rows.map((row: Tokens.TableCell[], i: number) => <tr key={i}>{cells(row)}</tr>)}</tbody></table></div>;
@@ -73,8 +75,8 @@ function renderMarkdown(tokens: Tokens.Generic[]): ReactNode {
 }
 
 /** Renders Markdown with React elements and inert raw HTML. */
-export function Markdown({ source }: { source: string }) {
-  return <div className="ui-markdown">{renderMarkdown(lexer(source))}</div>;
+export function Markdown({ source, links = true }: { source: string; links?: boolean }) {
+  return <div className="ui-markdown">{renderMarkdown(lexer(source), links)}</div>;
 }
 
 const icons = {
