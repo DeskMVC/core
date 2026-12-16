@@ -152,6 +152,10 @@ const user = await firebase.auth.getUser(userId);
 
 Both packages initialize services on first access. Initialization configures the SDK locally. The first service operation verifies connectivity and permissions. Call `await firebase.close()` when the app instance is no longer needed. Configure `databaseURL` to use Realtime Database.
 
+### GitHub
+
+Use `@deskmvc/github` from a main-process model to read a GitHub repository's commit history, pull requests, and issues. See the [GitHub plugin documentation](packages/plugins/github/README.md) for setup and pagination.
+
 ## Models
 
 Models handle application data and business logic. They return results that any caller can use. Models can access resources directly through packages such as `@deskmvc/workspace`.

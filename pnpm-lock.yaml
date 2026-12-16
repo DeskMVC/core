@@ -382,6 +382,8 @@ importers:
         specifier: ^13.5.1
         version: 13.5.1(@types/react@19.3.0)(react@19.3.0)
 
+  packages/plugins/github: {}
+
   packages/plugins/workspace: {}
 
   packages/state:
