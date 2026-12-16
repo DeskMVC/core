@@ -60,6 +60,7 @@ Run `pnpm install` from the repository root, then run `pnpm cli example` and cho
 | [Todo DB SQLite](examples/todo-db-sqlite) | A controller and model manage tasks in `data/todo-db.sqlite`. |
 | [Blog](examples/blog) | Home, Posts, and Archives use separate controllers and share Markdown files in `workspace/posts/`. |
 | [UI Workbench](examples/ui-workbench) | Live previews of the UI components, design tokens, and five desktop layouts. |
+| [Chart Gallery](examples/chart-gallery) | Line, bar, doughnut, and pie charts with an interactive weekly range. |
 | [Layouts](examples/layouts) | A full admin shell with a controller-specific Settings layout and workspace-backed preferences. |
 
 ## UI framework

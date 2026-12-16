@@ -64,6 +64,21 @@ function ChartView<T extends SupportedChart>({
     maintainAspectRatio: false,
     ...options,
   } as ChartOptions<T>;
+
+  if (type === "line" || type === "bar") {
+    const cartesian = chartOptions as NonNullable<ChartOptions<"line" | "bar">>;
+    const scales = cartesian.scales ?? {};
+    cartesian.scales = Object.fromEntries(
+      [...new Set(["x", "y", ...Object.keys(scales)])].map(axis => {
+        const scale = scales[axis];
+        return [axis, {
+          ...scale,
+          ticks: { color: theme.color, ...scale?.ticks },
+          grid: { color: theme.borderColor, ...scale?.grid },
+        }];
+      }),
+    );
+  }
   const hasDescription = description != null && description !== false;
   return createElement("div", { className },
     createElement("div", { ref: container, style: { position: "relative", minWidth: 0, height } },

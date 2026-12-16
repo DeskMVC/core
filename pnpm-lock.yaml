@@ -77,6 +77,46 @@ importers:
         specifier: 8.3.4
         version: 8.3.4(@types/node@24.19.4)(jiti@2.7.0)
 
+  examples/chart-gallery:
+    dependencies:
+      '@deskmvc/mvc':
+        specifier: workspace:*
+        version: link:../../packages/mvc
+      '@deskmvc/state':
+        specifier: workspace:*
+        version: link:../../packages/state
+      '@deskmvc/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@deskmvc/ui-charts':
+        specifier: workspace:*
+        version: link:../../packages/plugins/ui-charts
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+    devDependencies:
+      '@types/node':
+        specifier: 24.19.4
+        version: 24.19.4
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      electron:
+        specifier: 45.6.0
+        version: 45.6.0
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vite:
+        specifier: 8.3.4
+        version: 8.3.4(@types/node@24.19.4)(jiti@2.7.0)
+
   examples/greeting:
     dependencies:
       '@deskmvc/mvc':
