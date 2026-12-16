@@ -30,6 +30,8 @@ npm run publish
 
 The prompt defaults to the next minor version above the highest package version. The script sets the package versions and the starter's DeskMVC dependencies, packs the workspace packages, and publishes them publicly in dependency order. To resume an interrupted release, enter the same version again. The script skips tarballs that already match npm.
 
+Use `node scripts/publish.mjs --dry-run` to pack and verify the current versions without publishing. This release includes the library, CLI, and plugin packages under `packages/`. The workspace root and standalone example apps are private.
+
 ## GitHub Packages
 
 DeskMVC packages are published to the [DeskMVC organization on GitHub](https://github.com/orgs/DeskMVC/packages). To install them in another project, add this to the project's `.npmrc`:

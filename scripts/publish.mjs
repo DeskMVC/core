@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
@@ -9,32 +9,53 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const registry = "https://registry.npmjs.org";
 const npmOptions = [`--registry=${registry}`, `--@deskmvc:registry=${registry}`];
-const directories = [
-  "state",
-  "mvc",
-  "plugins/workspace",
-  "plugins/db-sqlite",
-  "plugins/db-mysql",
-  "plugins/db-postgres",
-  "plugins/db-mongodb",
-  "plugins/db-sqlserver",
-  "plugins/db-mariadb",
-  "plugins/db-redis",
-  "plugins/db-valkey",
-  "plugins/db-duckdb",
-  "plugins/db-oracle",
-  "plugins/firebase-web",
-  "plugins/firebase-admin",
-  "plugins/github",
-  "plugins/openai",
-  "plugins/ui-charts",
-  "ui",
-  "cli",
-];
+const dryRun = process.argv.includes("--dry-run");
 
 async function readManifest(directory) {
   const path = join(directory, "package.json");
   return { directory, path, data: JSON.parse(await readFile(path, "utf8")) };
+}
+
+async function findPackages(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const manifests = await Promise.all(entries.filter(entry => entry.isDirectory()).map(async entry => {
+    try {
+      return await readManifest(join(directory, entry.name));
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      return undefined;
+    }
+  }));
+  return manifests.filter(Boolean);
+}
+
+async function releasePackages() {
+  const directory = join(root, "packages");
+  const packages = [...await findPackages(directory), ...await findPackages(join(directory, "plugins"))];
+  const remaining = new Map(packages.map(pkg => [pkg.data.name, pkg]));
+  if (remaining.size !== packages.length) throw new Error("Release package names must be unique.");
+  for (const { data } of packages) {
+    if (!data.name?.startsWith("@deskmvc/") || data.name === "@deskmvc/app" || data.private) {
+      throw new Error(`Refusing to release ${data.name ?? "an unnamed package"}.`);
+    }
+  }
+
+  // The CLI bundles examples that install the rest of the release.
+  const cli = remaining.get("@deskmvc/cli");
+  remaining.delete("@deskmvc/cli");
+  const ordered = [];
+  while (remaining.size) {
+    const ready = [...remaining.values()].filter(({ data }) =>
+      Object.keys({ ...data.dependencies, ...data.optionalDependencies, ...data.peerDependencies })
+        .every(name => !remaining.has(name)));
+    if (!ready.length) throw new Error("Release packages have a circular dependency.");
+    for (const pkg of ready) {
+      ordered.push(pkg);
+      remaining.delete(pkg.data.name);
+    }
+  }
+  if (cli) ordered.push(cli);
+  return ordered;
 }
 
 function versionParts(version) {
@@ -63,26 +84,25 @@ function run(command, args, cwd = root, stdio = "inherit") {
 }
 
 async function publish() {
-  const packages = await Promise.all(directories.map(directory =>
-    readManifest(join(root, "packages", directory)),
-  ));
+  const packages = await releasePackages();
   const starter = await readManifest(join(root, "packages", "cli", "starter"));
   const highest = packages.map(pkg => pkg.data.version).sort(compareVersions).at(-1);
   const [major, minor] = versionParts(highest);
   const next = `${major}.${minor + 1n}.0`;
-  const prompt = createInterface({ input: process.stdin, output: process.stdout });
-  let version;
-  try {
-    version = (await prompt.question(`Version to publish publicly to npmjs.com [${next}]: `)).trim() || next;
-  } finally {
-    prompt.close();
-  }
-  if (compareVersions(version, highest) < 0) {
-    throw new Error(`Version must be at least ${highest}.`);
-  }
-
-  const artifacts = await mkdtemp(join(tmpdir(), "deskmvc-publish-"));
-  try {
+  if (!dryRun) {
+    const account = run("npm", ["whoami", `--registry=${registry}`, "--fetch-retries=0"], root, "pipe");
+    if (account.status !== 0) {
+      throw new Error(`Could not authenticate to npmjs.org before publishing.\n${account.stderr.trim()}`);
+    }
+    console.log(`Publishing ${packages.length} packages from packages/ to npmjs.org as ${account.stdout.trim()}.`);
+    const prompt = createInterface({ input: process.stdin, output: process.stdout });
+    let version;
+    try {
+      version = (await prompt.question(`Version to publish publicly to npmjs.com [${next}]: `)).trim() || next;
+    } finally {
+      prompt.close();
+    }
+    if (compareVersions(version, highest) < 0) throw new Error(`Version must be at least ${highest}.`);
     for (const pkg of packages) {
       pkg.data.version = version;
       await writeFile(pkg.path, JSON.stringify(pkg.data, null, 2) + "\n");
@@ -90,16 +110,31 @@ async function publish() {
     starter.data.dependencies["@deskmvc/mvc"] = version;
     starter.data.dependencies["@deskmvc/ui"] = version;
     await writeFile(starter.path, JSON.stringify(starter.data, null, 2) + "\n");
+  }
 
-    for (const pkg of packages) {
-      const result = run("pnpm", ["pack", "--pack-destination", artifacts], pkg.directory);
-      if (result.status !== 0) throw new Error(`Could not pack ${pkg.data.name}.`);
-    }
+  const artifacts = await mkdtemp(join(tmpdir(), "deskmvc-publish-"));
+  try {
+    const packed = packages.map(({ directory, data: { name, version } }) => {
+      const result = run("pnpm", ["--dir", directory, "pack", "--pack-destination", artifacts]);
+      if (result.status !== 0) throw new Error(`Could not pack ${name}.`);
 
-    for (const pkg of packages) {
-      const { name } = pkg.data;
       const tarball = join(artifacts, `${name.slice(1).replace("/", "-")}-${version}.tgz`);
       const target = `${name}@${version}`;
+      const contents = run("tar", ["-xOzf", tarball, "package/package.json"], root, "pipe");
+      if (contents.status !== 0) throw new Error(`Could not verify the archive for ${target}.`);
+      const manifest = JSON.parse(contents.stdout);
+      if (manifest.name !== name || manifest.version !== version || manifest.private) {
+        throw new Error(`Refusing to publish an unexpected or private archive for ${target}.`);
+      }
+      return { tarball, target };
+    });
+
+    if (dryRun) {
+      console.log(`Verified ${packed.length} packages for public npm publishing. No packages were published.`);
+      return;
+    }
+
+    for (const { tarball, target } of packed) {
       // A retry can reuse a version if the tarball already on npm is identical.
       const existing = run("npm", ["view", target, "dist.integrity", "--json",
         "--fetch-retries=0", ...npmOptions], root, "pipe");
