@@ -61,6 +61,7 @@ Run `pnpm install` from the repository root, then run `pnpm cli example` and cho
 | [Blog](examples/blog) | Home, Posts, and Archives use separate controllers and share Markdown files in `workspace/posts/`. |
 | [UI Workbench](examples/ui-workbench) | Live previews of the UI components, design tokens, and five desktop layouts. |
 | [Chart Gallery](examples/chart-gallery) | Line, bar, doughnut, and pie charts with an interactive weekly range. |
+| [OpenAI Chat](examples/openai-chat) | A chat app that uses the OpenAI plugin and saves threads in SQLite. |
 | [Layouts](examples/layouts) | A full admin shell with a controller-specific Settings layout and workspace-backed preferences. |
 
 ## UI framework

@@ -74,3 +74,5 @@ The React view can call `requestJson("/index/summarize", { text })`. Pass SDK re
 The keychain flow is for a developer's or user's own API key. For a shared application credential, call a backend you control and have that backend call OpenAI. Keep API keys out of renderer code, view props, IPC responses, logs, and packaged configuration. Use the public operations your app needs and set input limits in the controller. When possible, return selected results and generic error messages to views.
 
 See [OpenAI authentication guidance](https://developers.openai.com/api/reference/overview/#authentication) and the [SDK reference](https://developers.openai.com/api/reference/typescript) for configuration and request options.
+
+For a runnable MVC application with persistent conversations, see the [OpenAI Chat example](../../../examples/openai-chat/README.md).
