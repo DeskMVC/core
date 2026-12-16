@@ -1,6 +1,6 @@
 import { requestJson } from "@deskmvc/mvc";
-import { AlertDialog, Button, Dialog, DropdownMenu, Markdown } from "@deskmvc/ui";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AlertDialog, Button, Dialog, DropdownMenu, Markdown, PromptInput, Select } from "@deskmvc/ui";
+import { useEffect, useRef, useState } from "react";
 import { MAX_MESSAGE_LENGTH } from "../../chat-limits.ts";
 import type { Effort, ModelOption } from "../../models/options.ts";
 import type { Thread, ThreadSummary } from "../../models/threads.ts";
@@ -112,9 +112,8 @@ export default function Chat({
     }
   }
 
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const text = draft.trim();
+  async function send(value: string) {
+    const text = value.trim();
     if (inFlight.current || !text) return;
     inFlight.current = true;
     setBusy(true);
@@ -166,32 +165,6 @@ export default function Chat({
     </aside>
 
     <main className="chat-main">
-      <header className="chat-header">
-        <h1>{thread?.title ?? "OpenAI Chat"}</h1>
-        <div className="chat-options">
-          <div>
-            <label htmlFor="chat-model">Model</label>
-            <select id="chat-model" className="ui-input" value={model} disabled={busy} onChange={event => {
-              const selected = models.find(option => option.id === event.currentTarget.value);
-              if (!selected) return;
-              setModel(selected.id);
-              if (!selected.efforts.includes(effort)) setEffort("default");
-            }}>
-              {models.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="chat-effort">Reasoning effort</label>
-            <select id="chat-effort" className="ui-input" value={effort} disabled={busy || modelEfforts.length === 1} onChange={event => {
-              const selected = modelEfforts.find(option => option === event.currentTarget.value);
-              if (selected) setEffort(selected);
-            }}>
-              {modelEfforts.map(option => <option key={option} value={option}>{effortLabels[option]}</option>)}
-            </select>
-          </div>
-        </div>
-      </header>
-
       <div ref={timeline} className="chat-timeline" role="log" aria-label="Conversation">
         {!thread && !pending && <p className="empty-chat">Send a message to start a conversation.</p>}
         {thread?.messages.map(({ role, content }, index) => <article key={index} className="message" data-role={role}>
@@ -204,25 +177,38 @@ export default function Chat({
         </>}
       </div>
 
-      <form className="composer" onSubmit={send} aria-label="Send a message">
+      <footer className="composer">
         {error && <p role="alert" className="chat-error">{error}</p>}
-        <div className="composer-row">
-          <textarea
-            ref={composer} aria-label="Message" placeholder="Write a message…" value={draft}
-            maxLength={MAX_MESSAGE_LENGTH} rows={2} readOnly={busy} className="ui-input"
-            onChange={event => setDraft(event.currentTarget.value)}
-            onKeyDown={event => {
-              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                event.preventDefault();
-                event.currentTarget.form?.requestSubmit();
-              }
-            }}
-          />
-          <Button variant="primary" type="submit" loading={Boolean(pending)} disabled={busy || !draft.trim()}>
-            Send
-          </Button>
-        </div>
-      </form>
+        <PromptInput
+          inputRef={composer}
+          label="Message"
+          placeholder="Write a message…"
+          value={draft}
+          onChange={setDraft}
+          onSubmit={send}
+          maxLength={MAX_MESSAGE_LENGTH}
+          readOnly={busy}
+          loading={Boolean(pending)}
+          toolbar={
+            <div className="chat-options">
+              <Select label="Model" value={model} disabled={busy}
+                options={models.map(option => ({ value: option.id, label: option.label }))}
+                onChange={value => {
+                  const selected = models.find(option => option.id === value);
+                  if (!selected) return;
+                  setModel(selected.id);
+                  if (!selected.efforts.includes(effort)) setEffort("default");
+                }} />
+              <Select label="Reasoning effort" value={effort} disabled={busy || modelEfforts.length === 1}
+                options={modelEfforts.map(value => ({ value, label: effortLabels[value] }))}
+                onChange={value => {
+                  const selected = modelEfforts.find(option => option === value);
+                  if (selected) setEffort(selected);
+                }} />
+            </div>
+          }
+        />
+      </footer>
     </main>
 
     {summarizing && <p className="summary-status" role="status">Summarizing thread…</p>}

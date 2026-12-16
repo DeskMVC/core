@@ -62,6 +62,7 @@ The CSS rules are scoped to `Theme`. The host owns its document-level margins an
 - Pass `open` and `onOpenChange` to modal dialogs and the command palette. The palette opens with Ctrl/Cmd+K when its shortcut is enabled.
 - Use `CodeEditor` for line-numbered plain-text editing. Tab inserts indentation and Shift+Tab moves focus out. `MarkdownEditor` adds a side-by-side preview.
 - `Terminal`, `FileExplorer`, and `Chat` consume host data and expose callbacks. The app decides how to execute a command, read or open a file, or send a message. The components work without Electron APIs.
+- Use `PromptInput` for a controlled message composer. It starts at two rows by default and expands as text wraps or new lines are added. Set `rows` to change its starting height, and pass actions through `toolbar` to place them beside Send. Enter submits, and Shift+Enter inserts a new line.
 
 ## Workbench and checks
 

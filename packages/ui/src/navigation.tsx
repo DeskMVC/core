@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { Icon, type IconName } from "./content";
 import { Button, SearchInput } from "./controls";
 import { Dialog } from "./feedback";
+import { bottomClearance, opensUp } from "./popup-position.ts";
 
 type Children = { children?: ReactNode };
 /** A scrollable navigation region with an optional heading. */
@@ -113,7 +114,11 @@ export function DropdownMenu({ label, items, icon, disabled }: {
       aria-label={icon ? label : undefined} title={icon ? label : undefined}>
       {icon ? <Icon name={icon} /> : label}
     </button>
-    <div ref={menu} className="ui-flyout" id={id} popover="auto" onToggle={event => {
+    <div ref={menu} className="ui-flyout" id={id} popover="auto" onBeforeToggle={event => {
+      if (event.newState === "open" && trigger.current) {
+        event.currentTarget.toggleAttribute("data-open-up", opensUp(trigger.current));
+      }
+    }} onToggle={event => {
       setOpen(event.newState === "open");
       if (event.newState === "open") menu.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
     }}>
@@ -128,9 +133,14 @@ export function ContextMenu({ children, items, label = "Context menu" }: Childre
   function open(x: number, y: number) {
     const element = menu.current;
     if (!element) return;
+    const viewportHeight = element.ownerDocument.defaultView!.innerHeight;
     element.style.left = `clamp(0px, ${x}px, calc(100vw - min(220px, 100vw)))`;
-    element.style.top = `clamp(0px, ${y}px, calc(100vh - 8rem))`;
     element.showPopover();
+    const height = element.offsetHeight;
+    const below = viewportHeight - y;
+    const openAbove = y > below && (below <= bottomClearance || below < height);
+    const top = openAbove ? y - height : Math.min(y, viewportHeight - height);
+    element.style.top = `${Math.max(0, top)}px`;
     element.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
   }
   return <div ref={trigger} tabIndex={0} className="ui-context" aria-label={label}

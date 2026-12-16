@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Avatar, Code, Heading, Markdown } from "./content";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { Avatar, Code, Heading, Icon, Markdown } from "./content";
 import { Button, Checkbox, FileInput, FormField, Input, Select, Textarea, type Option } from "./controls";
 import { SplitPane } from "./layout";
 import { Sidebar, TreeView, type TreeItem } from "./navigation";
@@ -143,15 +143,33 @@ export function ChatMessage({ role, content, author = role }: Omit<Message, "id"
   return <article className="ui-message" data-role={role}><header><Avatar name={author} size="sm" />
     <strong>{author}</strong></header><Markdown source={content} /></article>;
 }
-/** A controlled prompt composer with Ctrl/Cmd+Enter submission. */
-export function PromptInput({ value, onChange, onSubmit, loading, disabled, label = "Prompt" }: {
+/** An expanding prompt composer with an optional toolbar. Enter sends and Shift+Enter inserts a newline. */
+export function PromptInput({
+  value, onChange, onSubmit, loading, disabled, readOnly, label = "Prompt", rows = 2, placeholder,
+  toolbar, maxLength, inputRef,
+}: {
   value: string; onChange: (value: string) => void; onSubmit: (value: string) => void;
-  loading?: boolean; disabled?: boolean; label?: string;
+  loading?: boolean; disabled?: boolean; readOnly?: boolean; label?: string; rows?: number;
+  placeholder?: string; toolbar?: ReactNode; maxLength?: number; inputRef?: Ref<HTMLTextAreaElement>;
 }) {
-  function submit() { if (!disabled && !loading && value.trim()) onSubmit(value); }
-  return <form className="ui-prompt" onSubmit={event => { event.preventDefault(); submit(); }}>
-    <Textarea aria-label={label} rows={3} value={value} disabled={disabled} onChange={event => onChange(event.target.value)}
-      onKeyDown={event => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); submit(); } }} />
-    <Button type="submit" variant="primary" loading={loading} disabled={disabled || !value.trim()}>Send</Button>
+  const blocked = disabled || readOnly || !value.trim();
+  function submit() { if (!blocked && !loading) onSubmit(value); }
+  return <form className="ui-prompt" style={{ "--ui-prompt-rows": rows } as CSSProperties}
+    onSubmit={event => { event.preventDefault(); submit(); }}>
+    <Textarea ref={inputRef} aria-label={label} rows={rows} placeholder={placeholder} value={value}
+      maxLength={maxLength} disabled={disabled} readOnly={readOnly}
+      onChange={event => onChange(event.target.value)} onKeyDown={event => {
+        if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+          event.preventDefault();
+          submit();
+        }
+      }} />
+    <div className="ui-prompt-actions">
+      {toolbar != null && <Toolbar label="Prompt actions">{toolbar}</Toolbar>}
+      <button className="ui-button ui-icon-button" data-variant="primary" type="submit"
+        aria-label="Send" title="Send" disabled={blocked || loading} aria-busy={loading || undefined}>
+        {loading ? <span className="ui-spinner" aria-hidden="true" /> : <Icon name="send" />}
+      </button>
+    </div>
   </form>;
 }
