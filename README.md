@@ -156,6 +156,10 @@ Both packages initialize services on first access. Initialization configures the
 
 Use `@deskmvc/github` from a main-process model to read a GitHub repository's commit history, pull requests, and issues. See the [GitHub plugin documentation](packages/plugins/github/README.md) for setup and pagination.
 
+### React Charts
+
+Use `@deskmvc/ui-charts` in your React renderer for responsive Chart.js components. See the [charts plugin documentation](packages/plugins/ui-charts/README.md) for typed data, theme defaults, and accessibility examples.
+
 ## Models
 
 Models handle application data and business logic. They return results that any caller can use. Models can access resources directly through packages such as `@deskmvc/workspace`.

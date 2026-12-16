@@ -26,6 +26,7 @@ const directories = [
   "plugins/firebase-web",
   "plugins/firebase-admin",
   "plugins/github",
+  "plugins/ui-charts",
   "ui",
   "cli",
 ];
