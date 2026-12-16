@@ -80,7 +80,7 @@ export function Markdown({ source, links = true }: { source: string; links?: boo
 }
 
 const icons = {
-  add: "+", close: "×", search: "⌕", menu: "☰", more: "⋯", file: "▤", folder: "▸",
+  add: "+", close: "×", search: "⌕", menu: "☰", more: "⋯", "more-vertical": "⋮", file: "▤", folder: "▸",
   chevron: "›", back: "‹", check: "✓", settings: "⚙", code: "‹/›", terminal: "›_",
   chat: "☏", panel: "▣", grid: "▦", info: "ⓘ", warning: "△", trash: "⌫",
   upload: "↑", download: "↓", refresh: "↻", send: "➤", chart: "▥",

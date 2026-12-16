@@ -26,7 +26,10 @@ body { margin: 0; }
 
 .thread-list { display: grid; gap: 3px; list-style: none; padding: 0; margin: 0; }
 
-.thread-list button {
+.thread-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: var(--ui-radius); }
+.thread-row:hover { background: var(--ui-hover); }
+.thread-row:has(.thread-select[aria-current]) { background: var(--ui-raised); }
+.thread-select {
   width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -39,8 +42,26 @@ body { margin: 0; }
   color: var(--ui-muted);
 }
 
-.thread-list button:hover { background: var(--ui-hover); }
-.thread-list button[aria-current] { background: var(--ui-raised); color: var(--ui-text); }
+.thread-select[aria-current] { color: var(--ui-text); }
+.thread-actions { opacity: 0; }
+.thread-row:hover .thread-actions, .thread-row:focus-within .thread-actions,
+.thread-actions:has(button[aria-expanded="true"]) { opacity: 1; }
+.ui-theme .thread-actions .ui-icon-button { border: 0; background: transparent; }
+.ui-theme .thread-actions .ui-icon-button:hover { background: var(--ui-hover); color: var(--ui-text); }
+
+.summary-status {
+  position: fixed;
+  inset-inline-end: var(--ui-space-lg);
+  inset-block-end: 90px;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border-radius: var(--ui-radius);
+  background: var(--ui-raised);
+}
+.thread-summary { display: grid; gap: var(--ui-space-sm); overflow-wrap: anywhere; }
+
+@media (hover: none) {
+  .thread-actions { opacity: 1; }
+}
 
 .chat-main {
   display: grid;
@@ -100,5 +121,8 @@ body { margin: 0; }
   .chat-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .chat-sidebar { max-height: 30dvh; border-inline-end: 0; border-bottom: 1px solid var(--ui-border); }
   .thread-list { display: flex; flex-wrap: wrap; }
-  .thread-list button { max-width: 180px; }
+  .thread-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.thread-row:hover { background: var(--ui-hover); }
+.thread-row:has(.thread-select[aria-current]) { background: var(--ui-raised); }
+.thread-select { max-width: 180px; }
 }

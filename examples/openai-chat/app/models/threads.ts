@@ -15,6 +15,7 @@ export async function openChatStore(projectRoot: string) {
   const db = await openProjectDatabase(projectRoot, config.settings["db-sqlite"]);
   try {
     db.schema.exec(`
+      PRAGMA foreign_keys = ON;
       CREATE TABLE IF NOT EXISTS threads (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
@@ -75,7 +76,11 @@ export async function openChatStore(projectRoot: string) {
     }
   }
 
-  return { listThreads, readThread, saveExchange, close: db.close };
+  function deleteThread(id: number) {
+    db.delete("threads", { id });
+  }
+
+  return { listThreads, readThread, saveExchange, deleteThread, close: db.close };
 }
 
 const root = fileURLToPath(new URL("../../", import.meta.url));

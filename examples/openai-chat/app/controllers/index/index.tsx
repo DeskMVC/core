@@ -1,5 +1,5 @@
 import { requestJson } from "@deskmvc/mvc";
-import { Button, Markdown } from "@deskmvc/ui";
+import { AlertDialog, Button, Dialog, DropdownMenu, Markdown } from "@deskmvc/ui";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MAX_MESSAGE_LENGTH } from "../../chat-limits.ts";
 import type { Effort, ModelOption } from "../../models/options.ts";
@@ -24,6 +24,9 @@ export default function Chat({
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState("");
   const [busy, setBusy] = useState(false);
+  const [summarizing, setSummarizing] = useState(false);
+  const [summary, setSummary] = useState<{ title: string; text: string }>();
+  const [deleteTarget, setDeleteTarget] = useState<ThreadSummary>();
   const [error, setError] = useState(initialError);
   const inFlight = useRef(false);
   const composer = useRef<HTMLTextAreaElement>(null);
@@ -62,6 +65,53 @@ export default function Chat({
     }
   }
 
+  async function summarize(item: ThreadSummary) {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    setSummarizing(true);
+    setError("");
+    try {
+      const result = await requestJson<{ summary: string } | { error: string }>("/index/summarize", {
+        threadId: item.id, model, effort,
+      });
+      if ("error" in result) setError(result.error);
+      else setSummary({ title: item.title, text: result.summary });
+    } catch {
+      setError("Could not summarize the thread.");
+    } finally {
+      inFlight.current = false;
+      setSummarizing(false);
+      setBusy(false);
+    }
+  }
+
+  async function removeThread(item: ThreadSummary) {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await requestJson<{ threads: ThreadSummary[] } | { error: string }>("/index/deleteThread", {
+        threadId: item.id,
+      });
+      if ("error" in result) setError(result.error);
+      else {
+        setThreads(result.threads);
+        if (thread?.id === item.id) {
+          setThread(undefined);
+          setDraft("");
+        }
+      }
+    } catch {
+      setError("Could not delete the thread.");
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+      composer.current?.focus();
+    }
+  }
+
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = draft.trim();
@@ -96,11 +146,20 @@ export default function Chat({
       </div>
       {threads.length ? <nav aria-label="Saved threads">
         <ul className="thread-list">
-          {threads.map(item => <li key={item.id}>
-            <button type="button" disabled={busy} aria-current={thread?.id === item.id ? "true" : undefined}
+          {threads.map(item => <li key={item.id} className="thread-row">
+            <button className="thread-select" type="button" disabled={busy}
+              aria-current={thread?.id === item.id ? "true" : undefined}
               onClick={() => void openThread(item.id)}>
               {item.title}
             </button>
+            <div className="thread-actions">
+              <DropdownMenu label={`Actions for ${item.title}`} icon="more-vertical" disabled={busy}
+                items={[
+                  { id: "summarize", label: "Summarize", onSelect: () => void summarize(item) },
+                  { id: "delete", label: "Delete", onSelect: () => setDeleteTarget(item) },
+                ]}
+              />
+            </div>
           </li>)}
         </ul>
       </nav> : <p className="muted">No saved threads</p>}
@@ -165,5 +224,18 @@ export default function Chat({
         </div>
       </form>
     </main>
+
+    {summarizing && <p className="summary-status" role="status">Summarizing thread…</p>}
+    <Dialog title="Thread summary" open={Boolean(summary)} onOpenChange={open => { if (!open) setSummary(undefined); }}>
+      {summary && <div className="thread-summary">
+        <h3>{summary.title}</h3>
+        <Markdown source={summary.text} links={false} />
+      </div>}
+    </Dialog>
+    <AlertDialog title="Delete thread?" open={Boolean(deleteTarget)} confirm="Delete"
+      onOpenChange={open => { if (!open) setDeleteTarget(undefined); }}
+      onConfirm={() => { if (deleteTarget) void removeThread(deleteTarget); }}>
+      {deleteTarget && <p>Delete “{deleteTarget.title}” and its saved messages?</p>}
+    </AlertDialog>
   </div>;
 }

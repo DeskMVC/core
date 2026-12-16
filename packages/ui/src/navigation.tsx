@@ -100,13 +100,19 @@ export function Menu({ items, label = "Actions", onSelect }: {
   </div>;
 }
 /** Opens an action menu from a button. */
-export function DropdownMenu({ label, items }: { label: string; items: readonly MenuItem[] }) {
+export function DropdownMenu({ label, items, icon, disabled }: {
+  label: string; items: readonly MenuItem[]; icon?: IconName; disabled?: boolean;
+}) {
   const id = useId();
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return <div className="ui-dropdown">
-    <button className="ui-button" ref={trigger} type="button" popoverTarget={id} aria-haspopup="menu" aria-expanded={open}>{label}</button>
+    <button className={icon ? "ui-icon-button" : "ui-button"} ref={trigger} type="button"
+      disabled={disabled} popoverTarget={id} aria-haspopup="menu" aria-expanded={open}
+      aria-label={icon ? label : undefined} title={icon ? label : undefined}>
+      {icon ? <Icon name={icon} /> : label}
+    </button>
     <div ref={menu} className="ui-flyout" id={id} popover="auto" onToggle={event => {
       setOpen(event.newState === "open");
       if (event.newState === "open") menu.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();

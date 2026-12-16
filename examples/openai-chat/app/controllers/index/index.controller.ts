@@ -1,12 +1,20 @@
 import type { Request, Response } from "@deskmvc/mvc";
 import { SecretCancelledError } from "@deskmvc/mvc/secrets";
 import { MAX_MESSAGE_LENGTH } from "../../chat-limits.ts";
-import { sendMessage } from "../../models/chat.ts";
+import { sendMessage, summarizeThread } from "../../models/chat.ts";
 import { defaultModel, models } from "../../models/options.ts";
 import { chatStore, ThreadChangedError } from "../../models/threads.ts";
 
 function isThreadId(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
+type ModelSelection = { model?: unknown; effort?: unknown };
+
+function resolveSelection(selection: ModelSelection | null | undefined) {
+  const model = models.find(option => option.id === selection?.model);
+  const effort = model?.efforts.find(option => option === selection?.effort);
+  if (model && effort) return { model: model.id, effort };
 }
 
 export default class IndexController {
@@ -34,8 +42,43 @@ export default class IndexController {
     }
   }
 
+  async summarizeAction(req: Request, res: Response) {
+    const body = req.body as (ModelSelection & { threadId?: unknown }) | null | undefined;
+    const id = body?.threadId;
+    const selection = resolveSelection(body);
+    if (!isThreadId(id) || !selection) {
+      res.json({ error: "Select a saved thread, model, and reasoning effort." });
+      return;
+    }
+
+    try {
+      const result = await summarizeThread(id, selection.model, selection.effort);
+      res.json(result);
+    } catch (error) {
+      res.json({ error: error instanceof SecretCancelledError
+        ? "API key entry was cancelled."
+        : "Could not summarize the thread. Check your API key, model access, and connection." });
+    }
+  }
+
+  async deleteThreadAction(req: Request, res: Response) {
+    const body = req.body as { threadId?: unknown } | null | undefined;
+    if (!isThreadId(body?.threadId)) {
+      res.json({ error: "Select a saved thread." });
+      return;
+    }
+
+    try {
+      const store = await chatStore();
+      store.deleteThread(body.threadId);
+      res.json({ threads: store.listThreads() });
+    } catch {
+      res.json({ error: "Could not delete the saved thread." });
+    }
+  }
+
   async sendAction(req: Request, res: Response) {
-    const body = req.body as { threadId?: unknown; text?: unknown; model?: unknown; effort?: unknown } | null | undefined;
+    const body = req.body as (ModelSelection & { threadId?: unknown; text?: unknown }) | null | undefined;
     const threadId = body?.threadId;
     const text = typeof body?.text === "string" ? body.text.trim() : "";
     if (threadId !== null && !isThreadId(threadId)) {
@@ -47,15 +90,14 @@ export default class IndexController {
       return;
     }
 
-    const model = models.find(option => option.id === body?.model);
-    const effort = model?.efforts.find(option => option === body?.effort);
-    if (!model || !effort) {
+    const selection = resolveSelection(body);
+    if (!selection) {
       res.json({ error: "Select a supported model and reasoning effort." });
       return;
     }
 
     try {
-      const result = await sendMessage(threadId, text, model.id, effort);
+      const result = await sendMessage(threadId, text, selection.model, selection.effort);
       if (result.thread) res.json({ thread: result.thread, threads: result.threads });
       else res.json({ error: result.error });
     } catch (error) {
