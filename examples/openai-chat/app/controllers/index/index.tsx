@@ -2,14 +2,23 @@ import { requestJson } from "@deskmvc/mvc";
 import { Button, Markdown } from "@deskmvc/ui";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MAX_MESSAGE_LENGTH } from "../../chat-limits.ts";
+import type { Effort, ModelOption } from "../../models/options.ts";
 import type { Thread, ThreadSummary } from "../../models/threads.ts";
 
 type LoadResult = { thread: Thread } | { error: string };
 type SendResult = { thread: Thread; threads: ThreadSummary[] } | { error: string };
 
+const effortLabels: Record<Effort, string> = {
+  default: "Model default", none: "None", low: "Low", medium: "Medium",
+  high: "High", xhigh: "Extra high", max: "Maximum",
+};
+
 export default function Chat({
-  threads: initialThreads, model, initialError = "",
-}: { threads: ThreadSummary[]; model: string; initialError?: string }) {
+  threads: initialThreads, defaultModel, models, initialError = "",
+}: { threads: ThreadSummary[]; defaultModel: string; models: ModelOption[]; initialError?: string }) {
+  const [model, setModel] = useState(defaultModel);
+  const [effort, setEffort] = useState<Effort>("default");
+  const modelEfforts = models.find(option => option.id === model)?.efforts ?? [];
   const [threads, setThreads] = useState(initialThreads);
   const [thread, setThread] = useState<Thread>();
   const [draft, setDraft] = useState("");
@@ -62,7 +71,7 @@ export default function Chat({
     setPending(text);
     setError("");
     try {
-      const result = await requestJson<SendResult>("/index/send", { threadId: thread?.id ?? null, text });
+      const result = await requestJson<SendResult>("/index/send", { threadId: thread?.id ?? null, text, model, effort });
       if ("error" in result) setError(result.error);
       else {
         setThread(result.thread);
@@ -100,7 +109,28 @@ export default function Chat({
     <main className="chat-main">
       <header className="chat-header">
         <h1>{thread?.title ?? "OpenAI Chat"}</h1>
-        <p className="muted">{model}</p>
+        <div className="chat-options">
+          <div>
+            <label htmlFor="chat-model">Model</label>
+            <select id="chat-model" className="ui-input" value={model} disabled={busy} onChange={event => {
+              const selected = models.find(option => option.id === event.currentTarget.value);
+              if (!selected) return;
+              setModel(selected.id);
+              if (!selected.efforts.includes(effort)) setEffort("default");
+            }}>
+              {models.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="chat-effort">Reasoning effort</label>
+            <select id="chat-effort" className="ui-input" value={effort} disabled={busy || modelEfforts.length === 1} onChange={event => {
+              const selected = modelEfforts.find(option => option === event.currentTarget.value);
+              if (selected) setEffort(selected);
+            }}>
+              {modelEfforts.map(option => <option key={option} value={option}>{effortLabels[option]}</option>)}
+            </select>
+          </div>
+        </div>
       </header>
 
       <div ref={timeline} className="chat-timeline" role="log" aria-label="Conversation">

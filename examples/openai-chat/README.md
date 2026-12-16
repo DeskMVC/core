@@ -9,7 +9,7 @@ pnpm install
 pnpm --filter @deskmvc/openai-chat dev
 ```
 
-You can also select `openai-chat` from `pnpm cli example`. The app uses `gpt-6.3-astra` by default. Set `OPENAI_TEXT_MODEL` before launch to use another text model available to your OpenAI project.
+You can also select `openai-chat` from `pnpm cli example`. The app starts with GPT-6 Luna (`gpt-6-luna`). Use the **Model** and **Reasoning effort** selectors to change the next request. **Model default** uses the API's default effort, and the effort menu only shows values supported by the selected model. Set `OPENAI_TEXT_MODEL` before launch to override the initial model; a custom model uses its API default effort.
 
 On the first send, the plugin uses `OPENAI_API_KEY` from the environment if set. Otherwise it opens DeskMVC's masked prompt and saves your personal API key to the system keychain. API calls are billed to the project associated with the key. The key is separate from the SQLite database.
 

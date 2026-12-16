@@ -1,7 +1,8 @@
 import type { Request, Response } from "@deskmvc/mvc";
 import { SecretCancelledError } from "@deskmvc/mvc/secrets";
 import { MAX_MESSAGE_LENGTH } from "../../chat-limits.ts";
-import { sendMessage, textModel } from "../../models/chat.ts";
+import { sendMessage } from "../../models/chat.ts";
+import { defaultModel, models } from "../../models/options.ts";
 import { chatStore, ThreadChangedError } from "../../models/threads.ts";
 
 function isThreadId(value: unknown): value is number {
@@ -12,9 +13,9 @@ export default class IndexController {
   async indexAction(_req: Request, res: Response) {
     try {
       const store = await chatStore();
-      res.send({ threads: store.listThreads(), model: textModel });
+      res.send({ threads: store.listThreads(), defaultModel, models });
     } catch {
-      res.send({ threads: [], model: textModel, initialError: "Could not open the chat database." });
+      res.send({ threads: [], defaultModel, models, initialError: "Could not open the chat database." });
     }
   }
 
@@ -34,7 +35,7 @@ export default class IndexController {
   }
 
   async sendAction(req: Request, res: Response) {
-    const body = req.body as { threadId?: unknown; text?: unknown } | null | undefined;
+    const body = req.body as { threadId?: unknown; text?: unknown; model?: unknown; effort?: unknown } | null | undefined;
     const threadId = body?.threadId;
     const text = typeof body?.text === "string" ? body.text.trim() : "";
     if (threadId !== null && !isThreadId(threadId)) {
@@ -46,8 +47,15 @@ export default class IndexController {
       return;
     }
 
+    const model = models.find(option => option.id === body?.model);
+    const effort = model?.efforts.find(option => option === body?.effort);
+    if (!model || !effort) {
+      res.json({ error: "Select a supported model and reasoning effort." });
+      return;
+    }
+
     try {
-      const result = await sendMessage(threadId, text);
+      const result = await sendMessage(threadId, text, model.id, effort);
       if (result.thread) res.json({ thread: result.thread, threads: result.threads });
       else res.json({ error: result.error });
     } catch (error) {
