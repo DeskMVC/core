@@ -171,6 +171,10 @@ Use `@deskmvc/github` from a main-process model to read a GitHub repository's co
 
 Use `@deskmvc/ui-charts` in your React renderer for responsive Chart.js components. See the [charts plugin documentation](packages/plugins/ui-charts/README.md) for typed data, theme defaults, and accessibility examples.
 
+### OpenAI
+
+Use `@deskmvc/openai` in a main-process model for typed text generation and embeddings. See the [OpenAI plugin documentation](packages/plugins/openai/README.md) for keychain setup, controller integration, and credential handling in distributed apps.
+
 ## Models
 
 Models handle application data and business logic. They return results that any caller can use. Models can access resources directly through packages such as `@deskmvc/workspace`.

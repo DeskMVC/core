@@ -1,0 +1,35 @@
+{
+  "name": "@deskmvc/openai",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/openai"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "@deskmvc/mvc": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@deskmvc/mvc": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deskmvc/mvc": "workspace:*"
+  },
+  "description": "OpenAI text generation and embeddings from DeskMVC main-process models.",
+  "dependencies": {
+    "openai": "^7.75.0"
+  }
+}
