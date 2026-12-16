@@ -14,15 +14,20 @@ npm install @deskmvc/firebase-admin
 
 ## Use
 
-Configure Application Default Credentials in the environment running the code and set `FIREBASE_PROJECT_ID` to the target project.
+In a trusted desktop app, call `getSecret` from a controller action or its model. On first use, enter the service account’s `private_key` from its JSON file, keeping the literal `\n` sequences and omitting the surrounding quotes. DeskMVC saves it in the system keychain.
 
 ```ts
-import { applicationDefault, connect } from "@deskmvc/firebase-admin";
+import { cert, connect } from "@deskmvc/firebase-admin";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const projectId = process.env.FIREBASE_PROJECT_ID;
-if (!projectId) throw new Error("Set FIREBASE_PROJECT_ID.");
-
-const firebase = connect({ credential: applicationDefault(), projectId });
+const privateKey = (await getSecret("firebase-private-key")).replaceAll("\\n", "\n");
+const firebase = connect({
+  credential: cert({
+    projectId: "your-project-id",
+    clientEmail: "your-service-account@your-project-id.iam.gserviceaccount.com",
+    privateKey,
+  }),
+});
 try {
   const snapshot = await firebase.firestore.collection("notes").limit(5).get();
   console.log(snapshot.docs.map(doc => ({ id: doc.id, data: doc.data() })));
@@ -32,3 +37,5 @@ try {
 ```
 
 The connection also exposes `auth` and `realtimeDatabase`. Supply the Firebase `databaseURL` when using Realtime Database.
+
+On a backend with Application Default Credentials configured, use `connect({ credential: applicationDefault() })`. For a distributed desktop app, use the Firebase client SDK for end-user sign-in.

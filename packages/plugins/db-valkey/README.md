@@ -14,15 +14,13 @@ npm install @deskmvc/db-valkey
 
 ## Use
 
-Set `VALKEY_URL` to your server URL. For a local server with default settings, use `redis://127.0.0.1:6379`.
+Call `getSecret` from a desktop controller action or its model. On first use, enter a Valkey connection URI in the masked prompt, including credentials if required. DeskMVC saves it in the system keychain. For a local server with default settings, use `redis://127.0.0.1:6379`.
 
 ```ts
 import { connect } from "@deskmvc/db-valkey";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const url = process.env.VALKEY_URL;
-if (!url) throw new Error("Set VALKEY_URL.");
-
-const client = await connect(url);
+const client = await connect(await getSecret("valkey-url"));
 try {
   console.log(await client.ping());
 } finally {

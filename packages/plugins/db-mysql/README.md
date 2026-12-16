@@ -14,15 +14,13 @@ npm install @deskmvc/db-mysql
 
 ## Use
 
-Set `MYSQL_URL` to your database connection string in the environment that launches the app.
+Call `getSecret` from a desktop controller action or its model. On first use, enter a MySQL connection URI in the masked prompt, including credentials if required. DeskMVC saves it in the system keychain.
 
 ```ts
 import { connect } from "@deskmvc/db-mysql";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const connectionString = process.env.MYSQL_URL;
-if (!connectionString) throw new Error("Set MYSQL_URL.");
-
-const pool = await connect(connectionString);
+const pool = await connect(await getSecret("mysql-url"));
 try {
   const [rows] = await pool.query("SELECT 1 AS ok");
   console.log(rows);

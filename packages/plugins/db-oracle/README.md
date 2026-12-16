@@ -14,15 +14,17 @@ npm install @deskmvc/db-oracle
 
 ## Use
 
-Set `ORACLE_USER`, `ORACLE_PASSWORD`, and `ORACLE_CONNECT_STRING` in the environment that launches the app.
+Call `getSecret` from a desktop controller action or its model. Configure the database user and service name in your app. On first use, enter the Oracle password in the masked prompt to save it in the system keychain.
 
 ```ts
 import { connect } from "@deskmvc/db-oracle";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const { ORACLE_USER: user, ORACLE_PASSWORD: password, ORACLE_CONNECT_STRING: connectString } = process.env;
-if (!user || !password || !connectString) throw new Error("Set the Oracle connection variables.");
-
-const pool = await connect({ user, password, connectString });
+const pool = await connect({
+  user: "app_user",
+  connectString: "db.example.com:1521/myservice",
+  password: await getSecret("oracle-password"),
+});
 try {
   const connection = await pool.getConnection();
   try {

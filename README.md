@@ -87,6 +87,20 @@ The [shared Electron launcher](packages/mvc/desktop.ts) reads `app.ts`, discover
 
 Set `window.title` in `app.ts` to customize the title. Notes Workspace also sets `window.confirmUnsavedChanges` so Electron prompts when a view blocks closing via `beforeunload`.
 
+### Secrets
+
+Call `getSecret` from a desktop controller action or a model it calls:
+
+```ts
+import { getSecret } from "@deskmvc/mvc/secrets";
+
+const token = await getSecret("api-token");
+```
+
+DeskMVC reads the secret from macOS Keychain, Windows Credential Manager, or a Linux Secret Service keyring. For a missing secret, it opens a masked prompt and resumes the action after saving. Closing or cancelling the prompt rejects with `SecretCancelledError`, which is exported from the same module. Use the value in main-process code and keep it out of view props, JSON responses, and logs.
+
+Development apps use a keychain namespace tied to the checkout path. Packaged apps use their Electron user-data path. Linux requires a running Secret Service provider.
+
 ## Package settings
 
 Declare overrides for the packages a project uses under `settings` in `app.ts`. Models read those overrides when opening storage. Paths beginning with `:project/` resolve from the project folder.
@@ -116,20 +130,16 @@ Install the plugin for your database and call its `connect` function from a main
 
 ```ts
 import { connect } from "@deskmvc/db-postgres";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) throw new Error("Set DATABASE_URL before starting the app.");
-
-const pool = await connect(connectionString);
-pool.on("error", error => console.error("PostgreSQL pool error", error));
-
-export async function findCustomer(customerId: number) {
-  const { rows } = await pool.query("SELECT id, name FROM customers WHERE id = $1", [customerId]);
-  return rows[0];
+export async function openCustomerDatabase() {
+  const pool = await connect(await getSecret("postgres-url"));
+  pool.on("error", () => console.error("PostgreSQL pool error"));
+  return pool;
 }
 ```
 
-Use driver parameters for SQL values. PostgreSQL and SQL Server pools emit `error` events, so attach an application error listener when keeping a pool open.
+Call `getSecret` from a desktop controller action or its model to read the database connection details from the system keychain. Use driver parameters for SQL values. PostgreSQL and SQL Server pools emit `error` events, so attach an application error listener when keeping a pool open.
 
 ### Firebase
 
@@ -155,7 +165,7 @@ Both packages initialize services on first access. Initialization configures the
 
 ### GitHub
 
-Use `@deskmvc/github` from a main-process model to read a GitHub repository's commit history, pull requests, and issues. See the [GitHub plugin documentation](packages/plugins/github/README.md) for setup and pagination.
+Use `@deskmvc/github` from a main-process model to read a GitHub repository's commit history, pull requests, and issues. Pass the owner and repository to `connect`. The first request looks up the GitHub token in the system keychain and prompts if it is missing. See the [GitHub plugin documentation](packages/plugins/github/README.md) for setup and pagination.
 
 ### React Charts
 

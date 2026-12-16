@@ -14,15 +14,13 @@ npm install @deskmvc/db-mariadb
 
 ## Use
 
-Set `MARIADB_URL` to your database connection string in the environment that launches the app.
+Call `getSecret` from a desktop controller action or its model. On first use, enter a MariaDB connection URI in the masked prompt, including credentials if required. DeskMVC saves it in the system keychain.
 
 ```ts
 import { connect } from "@deskmvc/db-mariadb";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const connectionString = process.env.MARIADB_URL;
-if (!connectionString) throw new Error("Set MARIADB_URL.");
-
-const pool = await connect(connectionString);
+const pool = await connect(await getSecret("mariadb-url"));
 try {
   const rows = await pool.query("SELECT 1 AS ok");
   console.log(rows);
