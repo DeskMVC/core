@@ -1,7 +1,7 @@
 import { glob } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import type { IpcMain } from "electron";
+import type { IpcMain, WebContents } from "electron";
 import { dispatch, type ActionResult, type Controller } from "./dispatch.ts";
 
 export async function discoverControllers(projectRoot: string) {
@@ -25,6 +25,8 @@ export function registerDispatch(
   ipcMain: IpcMain,
   renderer: string,
   controllers: Record<string, Controller>,
+  runAction: (sender: WebContents, action: () => Promise<boolean>) => Promise<boolean> =
+    (_sender, action) => action(),
 ) {
   const rendererURL = pathToFileURL(renderer).href;
 
@@ -37,10 +39,10 @@ export function registerDispatch(
 
     let latest: { revision: number; result: ActionResult } | undefined;
     let revision = 0;
-    const found = await dispatch(controllers, route, body, result => {
+    const found = await runAction(event.sender, () => dispatch(controllers, route, body, result => {
       latest = { revision: ++revision, result };
       if (result.kind === "view" && !frame.detached) frame.send("desk-mvc:props", id, latest);
-    });
+    }));
     if (found && !latest) throw new Error("Controller action did not send a response.");
     return latest;
   });

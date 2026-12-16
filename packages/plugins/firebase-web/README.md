@@ -34,3 +34,18 @@ export async function listNotes() {
 ```
 
 Initialize once and reuse the connection across views. Call `await firebase.close()` when disposing it. If your rules require authentication, sign in before reading Firestore. Supply `databaseURL` in the client config for Realtime Database.
+
+## Keychain-backed sign-in
+
+If your app intentionally remembers an account password, call this from a desktop controller action or its model. Initialize the Firebase connection in the main process for this flow and use the same connection for authenticated requests. The Firebase web app configuration remains public client configuration.
+
+```ts
+import { auth } from "@deskmvc/firebase-web";
+import { getSecret } from "@deskmvc/mvc/secrets";
+
+await auth.signInWithEmailAndPassword(
+  firebase.auth,
+  email,
+  await getSecret(`firebase-password:${email}`),
+);
+```

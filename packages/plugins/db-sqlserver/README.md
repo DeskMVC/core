@@ -14,15 +14,13 @@ npm install @deskmvc/db-sqlserver
 
 ## Use
 
-Set `SQLSERVER_CONNECTION_STRING` to your database connection string in the environment that launches the app.
+Call `getSecret` from a desktop controller action or its model. On first use, enter a SQL Server connection string in the masked prompt, including credentials if required. DeskMVC saves it in the system keychain.
 
 ```ts
 import { connect } from "@deskmvc/db-sqlserver";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const connectionString = process.env.SQLSERVER_CONNECTION_STRING;
-if (!connectionString) throw new Error("Set SQLSERVER_CONNECTION_STRING.");
-
-const pool = await connect(connectionString);
+const pool = await connect(await getSecret("sqlserver-connection-string"));
 try {
   const result = await pool.request().query("SELECT 1 AS ok");
   console.log(result.recordset);

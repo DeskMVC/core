@@ -14,15 +14,13 @@ npm install @deskmvc/db-mongodb
 
 ## Use
 
-Set `MONGODB_URI` to your MongoDB connection URI.
+Call `getSecret` from a desktop controller action or its model. On first use, enter a MongoDB connection URI in the masked prompt, including credentials if required. DeskMVC saves it in the system keychain.
 
 ```ts
 import { connect } from "@deskmvc/db-mongodb";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const uri = process.env.MONGODB_URI;
-if (!uri) throw new Error("Set MONGODB_URI.");
-
-const client = await connect(uri);
+const client = await connect(await getSecret("mongodb-uri"));
 try {
   const notes = await client.db("my_app").collection("notes").find({}).limit(10).toArray();
   console.log(notes);

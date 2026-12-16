@@ -1,8 +1,11 @@
+import { createHash } from "node:crypto";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import { discoverControllers, registerDispatch } from "./src/desktop.ts";
+import { promptForSecret } from "./src/secret-prompt.ts";
+import { createSecretScope } from "./src/secrets.ts";
 
 type WindowConfig = {
   confirmUnsavedChanges?: boolean;
@@ -31,7 +34,13 @@ async function start() {
     loadWindowConfig(projectRoot),
   ]);
 
-  registerDispatch(ipcMain, renderer, controllers);
+  const withSecrets = createSecretScope(() => {
+    const appIdentity = app.isPackaged ? app.getPath("userData") : projectRoot;
+    const namespace = createHash("sha256").update(appIdentity).digest("hex");
+    return `DeskMVC/${app.getName()}/${namespace}`;
+  });
+  registerDispatch(ipcMain, renderer, controllers, (sender, action) =>
+    withSecrets((key, save) => promptForSecret(sender, key, save), action));
 
   const externalLinks = new Set((config.externalLinks ?? []).map(href => new URL(href))
     .filter(url => url.protocol === "https:" || url.protocol === "http:")

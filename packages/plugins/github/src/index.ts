@@ -2,6 +2,7 @@ export interface GitHubOptions {
   owner: string;
   repo: string;
   token?: string;
+  anonymous?: boolean;
 }
 
 export interface PageOptions {
@@ -81,15 +82,14 @@ function nextPageNumber(link: string | null): number | undefined {
   }
 }
 
-export function connect({ owner, repo, token }: GitHubOptions) {
+export function connect({ owner, repo, token, anonymous = false }: GitHubOptions) {
   validateRepositorySegment("owner", owner);
   validateRepositorySegment("name", repo);
   const basePath = `/repos/${owner}/${repo}`;
-  const headers = new Headers({
+  const defaults = {
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
-  });
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  };
 
   async function list<T>(
     endpoint: "commits" | "pulls" | "issues",
@@ -101,6 +101,16 @@ export function connect({ owner, repo, token }: GitHubOptions) {
     }
     if (!Number.isInteger(perPage) || perPage < 1 || perPage > 100) {
       throw new RangeError("perPage must be an integer between 1 and 100");
+    }
+    const headers = new Headers(defaults);
+    if (!anonymous) {
+      signal?.throwIfAborted();
+      let credential = token;
+      if (credential === undefined) {
+        const { getSecret } = await import("@deskmvc/mvc/secrets");
+        credential = await getSecret("github-token");
+      }
+      if (credential) headers.set("Authorization", `Bearer ${credential}`);
     }
     const url = new URL(`${basePath}/${endpoint}`, apiOrigin);
     url.search = new URLSearchParams({ ...filters, page: String(page), per_page: String(perPage) }).toString();

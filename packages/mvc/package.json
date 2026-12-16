@@ -24,6 +24,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./desktop": "./src/desktop.ts",
+    "./secrets": "./src/secrets.ts",
     "./preload": "./src/preload.cjs"
   },
   "peerDependencies": {
@@ -31,6 +32,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@deskmvc/state": "workspace:*"
+    "@deskmvc/state": "workspace:*",
+    "@napi-rs/keyring": "2.1.3"
   }
 }
