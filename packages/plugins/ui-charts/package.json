@@ -1,0 +1,31 @@
+{
+  "name": "@deskmvc/ui-charts",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/ui-charts"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "description": "Responsive Chart.js components for DeskMVC React renderers.",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.3",
+    "react-chartjs-2": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}
