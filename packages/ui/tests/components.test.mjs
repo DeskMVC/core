@@ -137,9 +137,23 @@ test("chat renders Markdown messages and prompt submission reflects input state"
   assert.match(chat, /<strong>Ready<\/strong>/);
 
   const prompt = props => render(UI.PromptInput, { onChange: () => {}, onSubmit: () => {}, ...props });
+  assert.match(prompt({ value: "" }), /rows="2"/);
+  const withToolbar = prompt({ value: "Send this", rows: 5, toolbar: "Prompt tools" });
+  assert.match(withToolbar, /rows="5"/);
+  assert.match(withToolbar, /role="toolbar" aria-label="Prompt actions">Prompt tools<\/div><button[^>]*type="submit"/);
+  assert.match(withToolbar, /<button[^>]*aria-label="Send"[^>]*><span[^>]*aria-hidden="true"[^>]*>➤<\/span><\/button>/);
   assert.match(prompt({ value: "  " }), /<button[^>]*disabled=""/);
   assert.doesNotMatch(prompt({ value: "Send this" }), /<button[^>]*disabled=""/);
   assert.match(prompt({ value: "Send this", loading: true }), /<button[^>]*disabled=""[^>]*aria-busy="true"/);
+});
+
+test("Markdown can show nested links as copyable text without navigation", () => {
+  const html = render(UI.Markdown, {
+    source: "- [**Documentation**](https://example.com/docs)",
+    links: false,
+  });
+  assert.match(html, /<strong>Documentation<\/strong> \(https:\/\/example\.com\/docs\)/);
+  assert.doesNotMatch(html, /<a\b|href=/);
 });
 
 test("Markdown renders structured content with semantic tags and safe links", () => {

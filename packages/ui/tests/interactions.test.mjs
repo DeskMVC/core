@@ -288,6 +288,9 @@ test("menu surfaces move focus into the menu and return it on selection", (t) =>
   assert.equal(emit(context, "contextmenu", { clientX: 50, clientY: 90 }, window.MouseEvent), false);
   assert.match(menu.style.left, /50px/);
   assert.equal(menu.showPopover.mock.callCount(), 2);
+  Object.defineProperty(menu, "offsetHeight", { value: 90 });
+  emit(context, "contextmenu", { clientX: 50, clientY: window.innerHeight - 35 }, window.MouseEvent);
+  assert.equal(menu.style.top, `${window.innerHeight - 125}px`);
   click(menu.querySelector("button"));
   assert.ok(document.activeElement === context, "Expected focus on context");
   assert.equal(hide.mock.callCount(), 2);
@@ -476,14 +479,15 @@ test("terminal, logs, and prompt handle input and apply their action guards", (t
   assert.equal(log.textContent, "Failed");
 
   const prompt = view.one("textarea");
-  assert.equal(key(prompt, "Enter", { ctrlKey: true }), false);
+  assert.equal(key(prompt, "Enter"), false);
   assert.equal(submit.mock.callCount(), 0);
   enter(prompt, "Run a report");
-  assert.equal(key(prompt, "Enter"), true);
-  key(prompt, "Enter", { metaKey: true });
+  assert.equal(key(prompt, "Enter", { shiftKey: true }), true);
+  assert.equal(key(prompt, "Enter", { isComposing: true }), true);
+  assert.equal(key(prompt, "Enter"), false);
   emit(view.one(".ui-prompt"), "submit");
   assert.deepEqual(submit.mock.calls.map(call => call.arguments), [["Run a report"], ["Run a report"]]);
-  for (const props of [{ loading: true }, { disabled: true }]) {
+  for (const props of [{ loading: true }, { disabled: true }, { readOnly: true }]) {
     view.render(h(UI.PromptInput, { ...props, value: "Blocked", onSubmit: assert.fail, onChange() {} }));
     emit(view.one(".ui-prompt"), "submit");
   }

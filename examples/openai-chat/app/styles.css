@@ -1,0 +1,126 @@
+@import "@deskmvc/ui/styles.css";
+
+body { margin: 0; }
+
+.chat-shell {
+  display: grid;
+  grid-template-columns: clamp(160px, 25vw, 252px) minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.chat-sidebar {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--ui-space-md);
+  border-inline-end: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  margin-bottom: var(--ui-space-md);
+}
+
+.thread-list { display: grid; gap: 3px; list-style: none; padding: 0; margin: 0; }
+
+.thread-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: var(--ui-radius); }
+.thread-row:hover { background: var(--ui-hover); }
+.thread-row:has(.thread-select[aria-current]) { background: var(--ui-raised); }
+.thread-select {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 6px 8px;
+  text-align: start;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-muted);
+}
+
+.thread-select[aria-current] { color: var(--ui-text); }
+.thread-actions { opacity: 0; }
+.thread-row:hover .thread-actions, .thread-row:focus-within .thread-actions,
+.thread-actions:has(button[aria-expanded="true"]) { opacity: 1; }
+.ui-theme .thread-actions .ui-icon-button { border: 0; background: transparent; }
+.ui-theme .thread-actions .ui-icon-button:hover { background: var(--ui-hover); color: var(--ui-text); }
+
+.summary-status {
+  position: fixed;
+  inset-inline-end: var(--ui-space-lg);
+  inset-block-end: 90px;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border-radius: var(--ui-radius);
+  background: var(--ui-raised);
+}
+.thread-summary { display: grid; gap: var(--ui-space-sm); overflow-wrap: anywhere; }
+
+@media (hover: none) {
+  .thread-actions { opacity: 1; }
+}
+
+.chat-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.composer { padding: var(--ui-space-md) clamp(14px, 3vw, 36px); }
+.chat-options { display: flex; align-items: center; gap: var(--ui-space-xs); min-inline-size: 0; }
+.ui-theme .chat-options > select.ui-input {
+  inline-size: auto;
+  min-inline-size: 0;
+  field-sizing: content;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+}
+.ui-theme .chat-options > select.ui-input:enabled:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+.muted, .empty-chat { color: var(--ui-muted); }
+
+.chat-timeline {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-lg) clamp(14px, 3vw, 36px);
+}
+
+.message {
+  width: fit-content;
+  max-width: min(720px, 92%);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.message[data-role="user"] { align-self: end; background: var(--ui-raised); }
+.message h2 { font-size: 12px; color: var(--ui-muted); margin-bottom: 4px; }
+.message .ui-markdown { gap: var(--ui-space-sm); overflow-wrap: anywhere; }
+.message[data-role="user"] .ui-markdown p { white-space: pre-wrap; }
+.message .ui-markdown pre { max-width: 100%; overflow: auto; margin: 0; }
+.message .ui-markdown pre code { overflow-wrap: normal; }
+.message .ui-markdown table { border-collapse: collapse; text-align: start; }
+.message .ui-markdown :where(th, td) { border-bottom: 1px solid var(--ui-border); padding: 4px 8px; }
+
+.composer { border-top: 1px solid var(--ui-border); }
+.chat-error { margin-bottom: var(--ui-space-sm); color: var(--ui-danger); }
+
+@media (max-width: 560px) {
+  .chat-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .chat-sidebar { max-height: 30dvh; border-inline-end: 0; border-bottom: 1px solid var(--ui-border); }
+  .thread-list { display: flex; flex-wrap: wrap; }
+  .thread-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.thread-row:hover { background: var(--ui-hover); }
+.thread-row:has(.thread-select[aria-current]) { background: var(--ui-raised); }
+.thread-select { max-width: 180px; }
+}

@@ -23,6 +23,63 @@ async function preview(page, name) {
   await expect(page.getByRole("heading", { level: 1, name, exact: true })).toBeVisible();
 }
 
+test("the prompt expands for wrapped and multiline text and keeps its footer usable", async ({ page }) => {
+  await preview(page, "PromptInput");
+  const composer = page.locator(".ui-prompt");
+  const input = composer.getByRole("textbox");
+  const toolbar = composer.getByRole("toolbar", { name: "Prompt actions" });
+  const send = composer.getByRole("button", { name: "Send" });
+  await expect(input).toHaveAttribute("rows", "2");
+  const restingBorder = await composer.evaluate(element => getComputedStyle(element).borderColor);
+  await input.clear();
+  await input.focus();
+  await expect(input).toHaveCSS("outline-style", "none");
+  await expect(composer).toHaveCSS("border-color", restingBorder);
+  const initialHeight = await input.evaluate(element => element.offsetHeight);
+  await input.fill("A long message wraps across the available width. ".repeat(12));
+  await expect.poll(() => input.evaluate(element => element.offsetHeight)).toBeGreaterThan(initialHeight);
+  await input.fill("A new line\n".repeat(80));
+  await expect.poll(() => input.evaluate(element => element.scrollHeight - element.clientHeight)).toBeGreaterThan(0);
+  await expect(send).toBeInViewport();
+  const toolbarBox = await toolbar.boundingBox();
+  const sendBox = await send.boundingBox();
+  expect(toolbarBox.x + toolbarBox.width).toBeLessThanOrEqual(sendBox.x);
+  await input.clear();
+  await expect.poll(() => input.evaluate(element => element.offsetHeight)).toBe(initialHeight);
+  await toolbar.getByRole("button", { name: "Insert context" }).click();
+  await expect(input).toHaveValue("Context: ");
+  await send.click();
+  await expect(input).toHaveValue("");
+});
+
+test("select pickers and dropdown menus open toward the available space", async ({ page }) => {
+  for (const name of ["Select", "DropdownMenu"]) {
+    await preview(page, name);
+    const trigger = name === "Select"
+      ? page.getByRole("combobox", { name, exact: true })
+      : page.getByRole("button", { name, exact: true }).last();
+    const firstItem = name === "Select"
+      ? trigger.locator("option").first()
+      : page.getByRole("menuitem", { name: "Copy link" });
+    for (const edge of ["top", "bottom"]) {
+      await trigger.evaluate((element, edge) => {
+        element.style.setProperty("position", "fixed");
+        element.style.setProperty("inset", edge === "top" ? "80px auto auto 300px" : "auto auto 45px 300px");
+      }, edge);
+      await trigger.click();
+      const surface = name === "Select" ? trigger : page.locator(".ui-flyout:popover-open");
+      if (edge === "bottom") await expect(surface).toHaveAttribute("data-open-up", "");
+      else await expect(surface).not.toHaveAttribute("data-open-up", "");
+      const box = await trigger.boundingBox();
+      await expect.poll(async () => {
+        const item = await firstItem.boundingBox();
+        return item !== null && item.height > 0 && (edge === "bottom" ? item.y + item.height <= box.y : item.y >= box.y + box.height);
+      }).toBe(true);
+      await page.keyboard.press("Escape");
+    }
+  }
+});
+
 test("all registered components can open their preview without runtime errors", async ({ page }) => {
   test.setTimeout(60_000);
   const errors = [];

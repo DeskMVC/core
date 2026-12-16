@@ -134,6 +134,9 @@ export const previews = {
   Chat: p => <UI.Chat messages={messages}><UI.PromptInput label={p.label} value={p.value} onChange={p.setValue} onSubmit={() => p.notify("Prompt submitted")} /></UI.Chat>,
   ChatMessage: p => <UI.ChatMessage role="assistant" content={p.label} />,
   PromptInput: p => <UI.PromptInput label={p.label} value={p.value} onChange={p.setValue} loading={p.loading} disabled={p.disabled}
+    placeholder="Write a message…"
+    toolbar={<UI.IconButton icon="add" label="Insert context" disabled={p.disabled}
+      onClick={() => p.setValue(p.value ? `${p.value}\nContext: ` : "Context: ")} />}
     onSubmit={value => { p.notify(value); p.setValue(""); }} />,
   Dialog: p => <><UI.Button onClick={() => p.setOpen(true)}>Open dialog</UI.Button><UI.Dialog {...overlay(p)}>{demoBody}</UI.Dialog></>,
   AlertDialog: p => <><UI.Button onClick={() => p.setOpen(true)}>Open confirmation</UI.Button>

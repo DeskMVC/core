@@ -1,6 +1,7 @@
-import { createContext, useContext, useId, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes, type FormEvent } from "react";
+import { createContext, useContext, useId, useState, type InputHTMLAttributes, type ReactNode, type Ref, type SyntheticEvent, type TextareaHTMLAttributes, type FormEvent } from "react";
 import { Icon, type IconName } from "./content";
 import type { Size, Space } from "./layout";
+import { opensUp } from "./popup-position.ts";
 
 type Children = { children?: ReactNode };
 const Field = createContext<{ id: string; describedBy: string | undefined; invalid: boolean } | null>(null);
@@ -65,8 +66,13 @@ export function SegmentedControl(props: Choice) { return <Radios {...props} segm
 /** Chooses one option from a native menu. */
 export function Select({ label, options, value, onChange, disabled }: Choice) {
   const field = useContext(Field);
+  function position(event: SyntheticEvent<HTMLSelectElement>) {
+    const select = event.currentTarget;
+    select.toggleAttribute("data-open-up", opensUp(select));
+  }
   return <select className="ui-input" aria-label={field ? undefined : label} id={field?.id}
     aria-describedby={field?.describedBy} aria-invalid={field?.invalid || undefined} value={value} disabled={disabled}
+    onFocus={position} onPointerDown={position} onKeyDown={position}
     onChange={event => onChange(event.target.value)}>
     {options.map(option => <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}
   </select>;
@@ -125,7 +131,7 @@ export function FileInput(props: Omit<TextInput, "value" | "defaultValue"> & Fil
 export function Textarea({ id, rows = 4, ...props }:
   Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, "aria-label" | "aria-describedby" | "autoFocus" |
     "defaultValue" | "disabled" | "id" | "maxLength" | "minLength" | "name" | "onChange" | "onKeyDown" |
-    "placeholder" | "readOnly" | "required" | "rows" | "value">) {
+    "placeholder" | "readOnly" | "required" | "rows" | "value"> & { ref?: Ref<HTMLTextAreaElement> }) {
   const field = useContext(Field);
   return <textarea className="ui-input" rows={rows} id={id ?? field?.id}
     aria-describedby={field?.describedBy} aria-invalid={field?.invalid || undefined} {...props} />;

@@ -2445,6 +2445,12 @@
           "type": "number | undefined",
           "required": false,
           "default": "4"
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "default": null
         }
       ],
       "composition": "Use a visible label, FormField, or an accessible name. Pass values and change handlers for controlled controls.",
@@ -3626,7 +3632,7 @@
     {
       "name": "PromptInput",
       "category": "Workspace",
-      "description": "A controlled prompt composer with Ctrl/Cmd+Enter submission.",
+      "description": "An expanding prompt composer with an optional toolbar. Enter sends and Shift+Enter inserts a newline.",
       "properties": [
         {
           "name": "value",
@@ -3667,14 +3673,54 @@
           "default": null
         },
         {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
           "name": "label",
           "type": "string | undefined",
           "required": false,
           "default": "\"Prompt\""
+        },
+        {
+          "name": "rows",
+          "type": "number | undefined",
+          "required": false,
+          "default": "2"
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "toolbar",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "inputRef",
+          "type": "Ref<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "default": null
         }
       ],
       "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
-      "example": "p => <UI.PromptInput label={p.label} value={p.value} onChange={p.setValue} loading={p.loading} disabled={p.disabled}\n    onSubmit={value => { p.notify(value); p.setValue(\"\"); }} />"
+      "example": "p => <UI.PromptInput label={p.label} value={p.value} onChange={p.setValue} loading={p.loading} disabled={p.disabled}\n    placeholder=\"Write a message…\"\n    toolbar={<UI.IconButton icon=\"add\" label=\"Insert context\" disabled={p.disabled}\n      onClick={() => p.setValue(p.value ? `${p.value}\\nContext: ` : \"Context: \")} />}\n    onSubmit={value => { p.notify(value); p.setValue(\"\"); }} />"
     },
     {
       "name": "Dialog",
