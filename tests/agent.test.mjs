@@ -4,7 +4,7 @@ import teamIndex from "../packages/agent/team.json" with { type: "json" };
 import { createAgentHarness, getAgent, teamAgents } from "../packages/agent/src/index.ts";
 
 test("routes each team agent to its own packaged skill and preserves input boundaries", async () => {
-  const ids = ["lovelace", "torvalds", "hopper", "knuth", "turing", "dijkstra"];
+  const ids = ["lovelace", "torvalds", "hopper", "knuth", "turing", "dijkstra", "engelbart"];
   assert.deepEqual(teamAgents.map(agent => agent.id), ids);
   assert.deepEqual(teamAgents, teamIndex);
 

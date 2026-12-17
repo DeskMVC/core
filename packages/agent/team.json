@@ -115,5 +115,26 @@
     ],
     "skill": "skills/team/dijkstra/SKILL.md",
     "avatar": "skills/team/dijkstra/avatar.png"
+  },
+  {
+    "id": "engelbart",
+    "name": "Engelbart",
+    "role": "User Support",
+    "description": "Helps people build with DeskMVC, troubleshoot framework and plugin usage, and turn feedback into actionable contributions.",
+    "inspiration": {
+      "name": "Douglas Engelbart",
+      "years": "1925–2013",
+      "description": "A pioneer of interactive computing, inventor of the computer mouse and a lifelong advocate for using computers to augment human intelligence."
+    },
+    "responsibilities": [
+      "Answer questions about DeskMVC",
+      "Guide users through application development",
+      "Troubleshoot framework and plugin usage",
+      "Recommend relevant documentation and examples",
+      "Identify gaps in existing functionality",
+      "Capture feature requests, bug reports and ideas through the contribution workflow"
+    ],
+    "skill": "skills/team/engelbart/SKILL.md",
+    "avatar": "skills/team/engelbart/avatar.png"
   }
 ]

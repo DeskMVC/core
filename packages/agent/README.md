@@ -10,6 +10,9 @@ Use `@deskmvc/agent` to route a DeskMVC task to a specialist. The package’s [t
 | `knuth` | Documentation | Turn implementation details into a guide with a verified example. |
 | `turing` | Security Engineering | Review IPC boundaries, secrets handling, or dependency risks. |
 | `dijkstra` | Contribution Review | Check a feature proposal for overlap and recommend an implementation path. |
+| `engelbart` | User Support | Help a user build an app, troubleshoot a plugin, or draft a contribution. |
+
+Engelbart is the user-facing support agent in the DeskMVC website chat.
 
 ## Install
 
