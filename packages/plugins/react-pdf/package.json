@@ -1,0 +1,28 @@
+{
+  "name": "@deskmvc/react-pdf",
+  "version": "0.16.0",
+  "description": "In testing. Display PDF documents within application views.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/react-pdf"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "react-pdf": "11.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

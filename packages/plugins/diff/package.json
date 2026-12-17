@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/diff",
+  "version": "0.16.0",
+  "description": "In testing. Compare text, files and structured data.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/diff"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "diff": "9.0.0",
+    "jsondiffpatch": "0.7.7"
+  }
+}

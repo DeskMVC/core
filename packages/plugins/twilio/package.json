@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/twilio",
+  "version": "0.16.0",
+  "description": "In testing. Integrate SMS, voice and supported messaging services.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/twilio"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "twilio": "6.4.1"
+  }
+}

@@ -1,24 +1,31 @@
 # OpenAI
 
-Use `@deskmvc/openai` from a DeskMVC main-process model to generate text and embeddings with the official OpenAI TypeScript SDK. The plugin uses DeskMVC's secret prompt when a local key is needed.
+OpenAI's hosted models can summarize text and produce embeddings, which are numeric representations used to compare text by similarity. A DeskMVC app could summarize a long note for a preview and index its contents for related-note search. Call the plugin from a main-process model so credentials stay out of the renderer.
+
+## Why use it
+
+A note app can produce a short summary for a preview and store an embedding for related-note search. The summary can be shown as a draft for review. Requests send the selected content to the configured hosted service.
+
+## Install
 
 ```sh
 npm install @deskmvc/openai
 ```
 
-## Basic usage
+## Usage
 
-Call `connect()` from a controller action or a model it calls. If no explicit authentication or `OPENAI_API_KEY` is available, DeskMVC reads `openai-api-key` from the system keychain or shows a masked prompt. Keep the client and credentials in the main process.
+Call these functions from a controller action. The DeskMVC secrets manager retrieves `openai-api-key` from the system keychain or prompts for it on first use. Keep the client and credentials in the main process.
 
 ```ts
 // app/models/ai.ts
 import { connect } from "@deskmvc/openai";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
 export async function summarize(text: string) {
   const model = process.env.OPENAI_TEXT_MODEL;
   if (!model) throw new Error("Set OPENAI_TEXT_MODEL to a model available in your project.");
 
-  const client = await connect({ timeout: 20_000, maxRetries: 1 });
+  const client = await connect({ apiKey: await getSecret("openai-api-key"), timeout: 20_000, maxRetries: 1 });
   const response = await client.responses.create({
     model,
     instructions: "Summarize the supplied text in one sentence.",
@@ -29,7 +36,7 @@ export async function summarize(text: string) {
 }
 
 export async function embed(text: string) {
-  const client = await connect();
+  const client = await connect({ apiKey: await getSecret("openai-api-key") });
   const response = await client.embeddings.create({
     model: "text-embedding-3-small",
     input: text,
@@ -38,6 +45,8 @@ export async function embed(text: string) {
   return response.data[0]?.embedding ?? [];
 }
 ```
+
+Given an article or note as input, `summarize` returns generated text for a preview. `embed` returns a numeric vector that your app can store for similarity search.
 
 A controller action can pass validated input to the model and return the generated text to the renderer:
 

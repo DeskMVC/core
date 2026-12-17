@@ -1,0 +1,26 @@
+{
+  "name": "@deskmvc/graphql",
+  "version": "0.16.0",
+  "description": "In testing. Connect to GraphQL APIs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/graphql"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "graphql": "16.11.0",
+    "graphql-request": "7.4.0",
+    "graphql-ws": "6.5.0"
+  }
+}

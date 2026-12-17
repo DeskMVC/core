@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/stripe",
+  "version": "0.16.0",
+  "description": "In testing. Integrate payments, subscriptions and customer management.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/stripe"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "stripe": "23.3.0"
+  }
+}

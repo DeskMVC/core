@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/local-search",
+  "version": "0.16.0",
+  "description": "In testing. Index local notes or records in memory and find matches by text.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/local-search"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "minisearch": "7.2.0"
+  }
+}

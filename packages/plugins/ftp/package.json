@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/ftp",
+  "version": "0.16.0",
+  "description": "In testing. Transfer files using FTP and FTPS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/ftp"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "basic-ftp": "6.2.6"
+  }
+}

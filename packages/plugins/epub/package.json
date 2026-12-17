@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/epub",
+  "version": "0.16.0",
+  "description": "In testing. Read and generate electronic books.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/epub"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "epubjs": "0.3.93",
+    "epub-gen-memory": "1.1.2"
+  }
+}

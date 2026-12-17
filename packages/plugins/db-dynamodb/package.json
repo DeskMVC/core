@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/db-dynamodb",
+  "version": "0.16.0",
+  "description": "In testing. Connect to Amazon DynamoDB.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/db-dynamodb"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1192.0",
+    "@aws-sdk/lib-dynamodb": "3.1192.0"
+  }
+}

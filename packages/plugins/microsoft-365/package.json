@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/microsoft-365",
+  "version": "0.16.0",
+  "description": "In testing. Access Microsoft 365 services through Microsoft Graph.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/microsoft-365"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@microsoft/microsoft-graph-client": "3.1.0",
+    "@azure/msal-node": "7.2.4"
+  }
+}

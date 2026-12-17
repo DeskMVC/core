@@ -1,0 +1,32 @@
+{
+  "name": "@deskmvc/react-calendar",
+  "version": "0.16.0",
+  "description": "In testing. Render interactive calendars and event schedules.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/react-calendar"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@fullcalendar/react": "6.1.22",
+    "@fullcalendar/daygrid": "6.1.22",
+    "@fullcalendar/timegrid": "6.1.22",
+    "@fullcalendar/interaction": "6.1.22",
+    "@fullcalendar/core": "6.1.22"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

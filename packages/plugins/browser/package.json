@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/browser",
+  "version": "0.16.0",
+  "description": "In testing. Automate browser interactions and web workflows.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/browser"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

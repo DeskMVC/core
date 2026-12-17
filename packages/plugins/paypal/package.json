@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/paypal",
+  "version": "0.16.0",
+  "description": "In testing. Integrate PayPal orders and payments.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/paypal"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@paypal/paypal-server-sdk": "2.5.0"
+  }
+}

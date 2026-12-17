@@ -1,0 +1,28 @@
+{
+  "name": "@deskmvc/email",
+  "version": "0.16.0",
+  "description": "In testing. Send, receive and parse email messages.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/email"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.7",
+    "imapflow": "2.15.0",
+    "mailparser": "3.15.5",
+    "@types/nodemailer": "8.0.2",
+    "@types/mailparser": "3.10.0"
+  }
+}

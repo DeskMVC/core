@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/huggingface",
+  "version": "0.16.0",
+  "description": "In testing. Access hosted inference models and model repositories.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/huggingface"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@huggingface/inference": "4.14.3",
+    "@huggingface/hub": "2.18.1"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/rabbitmq",
+  "version": "0.16.0",
+  "description": "In testing. Publish and consume messages through RabbitMQ.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/rabbitmq"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "amqplib": "2.4.4",
+    "@types/amqplib": "2.2.1"
+  }
+}

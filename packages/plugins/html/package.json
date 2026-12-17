@@ -1,0 +1,28 @@
+{
+  "name": "@deskmvc/html",
+  "version": "0.16.0",
+  "description": "In testing. Parse, sanitize, transform and extract HTML content.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/html"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "jsdom": "31.3.0",
+    "sanitize-html": "2.19.0",
+    "@types/sanitize-html": "2.16.2",
+    "@types/jsdom": "^28.0.0"
+  }
+}

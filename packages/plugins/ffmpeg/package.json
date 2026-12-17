@@ -1,0 +1,27 @@
+{
+  "name": "@deskmvc/ffmpeg",
+  "version": "0.16.0",
+  "description": "In testing. Transcode, trim and process audio and video files.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/ffmpeg"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "ffprobe-static": "3.1.0",
+    "execa": "10.2.1",
+    "@types/ffprobe-static": "2.0.3"
+  }
+}

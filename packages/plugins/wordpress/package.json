@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/wordpress",
+  "version": "0.16.0",
+  "description": "In testing. Manage WordPress content, media and site resources.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/wordpress"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "wpapi": "1.2.2",
+    "@types/wpapi": "1.1.4"
+  }
+}

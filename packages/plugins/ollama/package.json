@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/ollama",
+  "version": "0.16.0",
+  "description": "In testing. Run inference using locally hosted language models.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/ollama"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "ollama": "0.6.4"
+  }
+}

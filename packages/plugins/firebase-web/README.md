@@ -2,6 +2,10 @@
 
 Firebase provides managed services for sign-in and shared app data. Use the Firebase Web SDK in a DeskMVC renderer to sign users in with Firebase Authentication or work with Cloud Firestore and Realtime Database under your project's Security Rules.
 
+## Why use it
+
+A team notes app can show the same authorized records across devices and use Firebase Authentication for sign-in. Security Rules on the Firebase project determine what a signed-in user can read or write.
+
 [Firebase Web SDK documentation](https://firebase.google.com/docs/web/setup)
 
 ## Install
@@ -12,7 +16,9 @@ From your DeskMVC app directory, run:
 npm install @deskmvc/firebase-web
 ```
 
-## Use
+## Usage
+
+Use the DeskMVC secrets manager from a main-process controller action for private credentials. Use the public web configuration in the renderer.
 
 Copy the web app configuration from your Firebase project. Use the public client configuration here and enforce access through Firebase Authentication and Security Rules.
 
@@ -32,6 +38,8 @@ export async function listNotes() {
   return snapshot.docs.map(doc => ({ id: doc.id, data: doc.data() }));
 }
 ```
+
+Call `listNotes()` after sign-in if your Security Rules require it. It returns up to five note records and their document IDs for the renderer to display.
 
 Initialize once and reuse the connection across views. Call `await firebase.close()` when disposing it. If your rules require authentication, sign in before reading Firestore. Supply `databaseURL` in the client config for Realtime Database.
 

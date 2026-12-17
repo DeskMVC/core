@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/ocr",
+  "version": "0.16.0",
+  "description": "In testing. Extract text from images and scanned documents.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/ocr"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "tesseract.js": "7.0.0"
+  }
+}

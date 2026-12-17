@@ -1,0 +1,27 @@
+{
+  "name": "@deskmvc/pdf",
+  "version": "0.16.0",
+  "description": "In testing. Read, render, generate and manipulate PDF documents.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/pdf"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pdfkit": "0.21.0",
+    "@types/pdfkit": "0.17.7"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/google-cloud-storage",
+  "version": "0.16.0",
+  "description": "In testing. Manage files and objects in Google Cloud Storage.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/google-cloud-storage"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "9.1.0"
+  }
+}

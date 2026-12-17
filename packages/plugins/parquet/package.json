@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/parquet",
+  "version": "0.16.0",
+  "description": "In testing. Read and write Parquet datasets without requiring a database.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/parquet"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "hyparquet": "1.35.2",
+    "hyparquet-writer": "0.18.9"
+  }
+}

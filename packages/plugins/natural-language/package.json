@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/natural-language",
+  "version": "0.16.0",
+  "description": "In testing. Perform traditional natural language analysis.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/natural-language"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "natural": "8.2.6",
+    "compromise": "14.21.0"
+  }
+}
