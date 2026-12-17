@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/excel",
+  "version": "0.16.0",
+  "description": "Read, create, and edit Excel .xlsx workbooks from a DeskMVC main-process model.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/excel"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0"
+  }
+}

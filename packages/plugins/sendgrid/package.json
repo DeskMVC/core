@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/sendgrid",
+  "version": "0.16.0",
+  "description": "In testing. Send transactional and templated email.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/sendgrid"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sendgrid/mail": "8.1.6"
+  }
+}

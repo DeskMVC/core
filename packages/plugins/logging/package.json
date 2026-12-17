@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/logging",
+  "version": "0.16.0",
+  "description": "In testing. Manage structured application logs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/logging"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "pino": "10.4.0",
+    "pino-roll": "4.0.0"
+  }
+}

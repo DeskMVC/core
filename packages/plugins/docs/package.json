@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/docs",
+  "version": "0.16.0",
+  "description": "Read text from Word .docx files, create formatted documents, and fill Word templates.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/docs"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "docx": "9.16.2",
+    "mammoth": "1.13.1"
+  }
+}

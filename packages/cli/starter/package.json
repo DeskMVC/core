@@ -11,8 +11,8 @@
     "dev": "npm run build && electron ."
   },
   "dependencies": {
-    "@deskmvc/mvc": "0.15.0",
-    "@deskmvc/ui": "0.15.0",
+    "@deskmvc/mvc": "0.16.0",
+    "@deskmvc/ui": "0.16.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

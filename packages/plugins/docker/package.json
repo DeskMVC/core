@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/docker",
+  "version": "0.16.0",
+  "description": "In testing. Manage Docker containers, images and volumes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/docker"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "dockerode": "5.0.1",
+    "@types/dockerode": "4.0.2"
+  }
+}

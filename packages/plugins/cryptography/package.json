@@ -1,0 +1,21 @@
+{
+  "name": "@deskmvc/cryptography",
+  "version": "0.16.0",
+  "description": "In testing. Provide standard encryption, hashing and signing operations.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/cryptography"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

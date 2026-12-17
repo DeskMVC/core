@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/quickbooks",
+  "version": "0.16.0",
+  "description": "In testing. Access accounting records and financial transactions.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/quickbooks"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "node-quickbooks": "2.0.50",
+    "intuit-oauth": "4.2.5"
+  }
+}

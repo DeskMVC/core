@@ -1,0 +1,2710 @@
+
+[
+  {
+    "slug": "db-duckdb",
+    "name": "DuckDB",
+    "icon": "duckdb",
+    "category": "Databases",
+    "description": "Use SQL to query local CSV and Parquet files, build reports, and save tables in an embedded database inside your DeskMVC app.",
+    "tags": ["SQL", "Embedded", "Analytics", "OLAP", "Parquet"],
+    "libraries": ["@duckdb/node-api"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 9, "total": 9, "percent": 100},
+      "branches": {"covered": 5, "total": 5, "percent": 100},
+      "functions": {"covered": 1, "total": 1, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-sqlite",
+    "name": "Workspace SQLite",
+    "icon": "sqlite",
+    "category": "Databases",
+    "description": "Embedded relational database stored in a local workspace.",
+    "tags": ["SQL", "Embedded", "Offline", "Local storage"],
+    "libraries": ["node:sqlite"],
+    "status": "public",
+    "featured": true,
+    "testCount": 3,
+    "coverage": {
+      "lines": {"covered": 107, "total": 107, "percent": 100},
+      "branches": {"covered": 44, "total": 44, "percent": 100},
+      "functions": {"covered": 21, "total": 21, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-postgres",
+    "name": "PostgreSQL",
+    "icon": "postgresql",
+    "category": "Databases",
+    "description": "Connect to PostgreSQL databases.",
+    "tags": ["SQL", "Relational", "JSONB", "Transactions"],
+    "libraries": ["pg"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 14, "total": 14, "percent": 100},
+      "branches": {"covered": 7, "total": 7, "percent": 100},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-mysql",
+    "name": "MySQL",
+    "icon": "mysql",
+    "category": "Databases",
+    "description": "Connect to MySQL databases.",
+    "tags": ["SQL", "Relational", "Connection pool"],
+    "libraries": ["mysql2"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 14, "total": 14, "percent": 100},
+      "branches": {"covered": 7, "total": 7, "percent": 100},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-mariadb",
+    "name": "MariaDB",
+    "icon": "mariadb",
+    "category": "Databases",
+    "description": "Connect to MariaDB databases.",
+    "tags": ["SQL", "Relational", "Connection pool"],
+    "libraries": ["mariadb"],
+    "status": "public",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 14, "total": 14, "percent": 100},
+      "branches": {"covered": 7, "total": 7, "percent": 100},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-mongodb",
+    "name": "MongoDB",
+    "icon": "mongodb",
+    "category": "Databases",
+    "description": "Connect to MongoDB document databases.",
+    "tags": ["NoSQL", "Documents", "BSON"],
+    "libraries": ["mongodb"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 12, "total": 12, "percent": 100},
+      "branches": {"covered": 4, "total": 4, "percent": 100},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-oracle",
+    "name": "Oracle Database",
+    "icon": "dbeaver",
+    "category": "Databases",
+    "description": "Connect to Oracle databases.",
+    "tags": ["SQL", "PL/SQL", "Enterprise", "Relational"],
+    "libraries": ["oracledb"],
+    "status": "public",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 14, "total": 14, "percent": 100},
+      "branches": {"covered": 4, "total": 4, "percent": 100},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-mssql",
+    "name": "SQL Server",
+    "icon": "dbeaver",
+    "category": "Databases",
+    "description": "Connect to Microsoft SQL Server databases.",
+    "tags": ["SQL", "T-SQL", "Enterprise", "Relational"],
+    "libraries": ["mssql"],
+    "status": "public",
+    "featured": false,
+    "package": "@deskmvc/db-sqlserver",
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 12, "total": 12, "percent": 100},
+      "branches": {"covered": 4, "total": 4, "percent": 100},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-redis",
+    "name": "Redis",
+    "icon": "redis",
+    "category": "Databases",
+    "description": "In-memory data storage, caching and messaging.",
+    "tags": ["In-memory", "Caching", "Key-value", "Pub/Sub"],
+    "libraries": ["ioredis"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 20, "total": 20, "percent": 100},
+      "branches": {"covered": 8, "total": 9, "percent": 88.89},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-valkey",
+    "name": "Valkey",
+    "icon": "redis",
+    "category": "Databases",
+    "description": "Open-source in-memory data storage.",
+    "tags": ["In-memory", "Caching", "Key-value", "Messaging"],
+    "libraries": ["iovalkey"],
+    "status": "public",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 20, "total": 20, "percent": 100},
+      "branches": {"covered": 8, "total": 9, "percent": 88.89},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "db-elasticsearch",
+    "name": "Elasticsearch",
+    "icon": "elasticsearch",
+    "category": "Databases",
+    "description": "In testing. Search, index and analyze structured and unstructured data.",
+    "tags": ["Search", "Indexing", "Analytics", "Full-text"],
+    "libraries": ["@elastic/elasticsearch"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-opensearch",
+    "name": "OpenSearch",
+    "icon": "opensearch",
+    "category": "Databases",
+    "description": "In testing. Connect to OpenSearch search and analytics clusters.",
+    "tags": ["Search", "Analytics", "Indexing", "Vector search"],
+    "libraries": ["@opensearch-project/opensearch"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-clickhouse",
+    "name": "ClickHouse",
+    "icon": "clickhouse",
+    "category": "Databases",
+    "description": "In testing. Connect to column-oriented analytical databases.",
+    "tags": ["SQL", "Analytics", "Columnar", "OLAP"],
+    "libraries": ["@clickhouse/client"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-neo4j",
+    "name": "Neo4j",
+    "icon": "neo4j",
+    "category": "Databases",
+    "description": "In testing. Query and manage graph databases.",
+    "tags": ["Graph", "Cypher", "Relationships", "Knowledge graphs"],
+    "libraries": ["neo4j-driver"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-dynamodb",
+    "name": "DynamoDB",
+    "icon": "dbeaver",
+    "category": "Databases",
+    "description": "In testing. Connect to Amazon DynamoDB.",
+    "tags": ["AWS", "NoSQL", "Key-value", "Serverless"],
+    "libraries": ["@aws-sdk/client-dynamodb", "@aws-sdk/lib-dynamodb"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 8, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-lancedb",
+    "name": "LanceDB",
+    "icon": "apachearrow",
+    "category": "Databases",
+    "description": "In testing. Local and remote vector storage and similarity search.",
+    "tags": ["Vector", "Embedded", "AI", "Similarity search"],
+    "libraries": ["@lancedb/lancedb"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-qdrant",
+    "name": "Qdrant",
+    "icon": "qdrant",
+    "category": "Databases",
+    "description": "In testing. Vector database connectivity and semantic search.",
+    "tags": ["Vector", "Embeddings", "Semantic search", "RAG"],
+    "libraries": ["@qdrant/js-client-rest"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-pinecone",
+    "name": "Pinecone",
+    "icon": "onnx",
+    "category": "Databases",
+    "description": "In testing. Managed vector database connectivity.",
+    "tags": ["Vector", "Embeddings", "Cloud", "RAG"],
+    "libraries": ["@pinecone-database/pinecone"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "db-influxdb",
+    "name": "InfluxDB",
+    "icon": "influxdb",
+    "category": "Databases",
+    "description": "In testing. Store and query time-series data.",
+    "tags": ["Time series", "Metrics", "IoT", "Analytics"],
+    "libraries": ["@influxdata/influxdb-client"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "firebase-admin",
+    "name": "Firebase Admin",
+    "icon": "firebase",
+    "category": "Cloud Services",
+    "description": "Privileged Firebase backend integration for trusted environments.",
+    "tags": ["Firestore", "Authentication", "Google Cloud", "Admin SDK"],
+    "libraries": ["firebase-admin"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 27, "total": 27, "percent": 100},
+      "branches": {"covered": 6, "total": 6, "percent": 100},
+      "functions": {"covered": 5, "total": 5, "percent": 100}
+    }
+  },
+  {
+    "slug": "firebase-web",
+    "name": "Firebase Web",
+    "icon": "firebase",
+    "category": "Cloud Services",
+    "description": "Client-side Firebase services and authentication.",
+    "tags": ["Firestore", "Authentication", "Realtime", "Web SDK"],
+    "libraries": ["firebase"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 28, "total": 28, "percent": 100},
+      "branches": {"covered": 6, "total": 6, "percent": 100},
+      "functions": {"covered": 5, "total": 5, "percent": 100}
+    }
+  },
+  {
+    "slug": "supabase",
+    "name": "Supabase",
+    "icon": "supabase",
+    "category": "Cloud Services",
+    "description": "In testing. Connect to Supabase database, storage and authentication services.",
+    "tags": ["PostgreSQL", "Authentication", "Storage", "Realtime"],
+    "libraries": ["@supabase/supabase-js"],
+    "status": "testing",
+    "featured": true,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "s3",
+    "name": "Amazon S3",
+    "icon": "files",
+    "category": "Cloud Services",
+    "description": "In testing. Manage objects in S3-compatible storage services.",
+    "tags": ["AWS", "Object storage", "Files", "Cloudflare R2", "MinIO"],
+    "libraries": ["@aws-sdk/client-s3", "@aws-sdk/lib-storage"],
+    "status": "testing",
+    "featured": true,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 7, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "google-cloud-storage",
+    "name": "Google Cloud Storage",
+    "icon": "googlecloudstorage",
+    "category": "Cloud Services",
+    "description": "In testing. Manage files and objects in Google Cloud Storage.",
+    "tags": ["Google Cloud", "Object storage", "Files"],
+    "libraries": ["@google-cloud/storage"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "azure-storage",
+    "name": "Azure Storage",
+    "icon": "files",
+    "category": "Cloud Services",
+    "description": "In testing. Manage Azure Blob Storage and file containers.",
+    "tags": ["Azure", "Object storage", "Files", "Enterprise"],
+    "libraries": ["@azure/storage-blob"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "cloudflare",
+    "name": "Cloudflare",
+    "icon": "cloudflare",
+    "category": "Cloud Services",
+    "description": "In testing. Manage Cloudflare services and resources.",
+    "tags": ["DNS", "CDN", "Workers", "Infrastructure"],
+    "libraries": ["cloudflare"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "aws-lambda",
+    "name": "AWS Lambda",
+    "icon": "terraform",
+    "category": "Cloud Services",
+    "description": "In testing. Invoke and manage serverless functions.",
+    "tags": ["AWS", "Serverless", "Functions", "Compute"],
+    "libraries": ["@aws-sdk/client-lambda"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "openai",
+    "name": "OpenAI",
+    "icon": "modelcontextprotocol",
+    "category": "Artificial Intelligence",
+    "description": "Integrate OpenAI models and AI services.",
+    "tags": ["LLM", "Chat", "Embeddings", "Generation", "Streaming"],
+    "libraries": ["openai"],
+    "status": "public",
+    "featured": true,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 22, "total": 22, "percent": 100},
+      "branches": {"covered": 11, "total": 11, "percent": 100},
+      "functions": {"covered": 1, "total": 1, "percent": 100}
+    }
+  },
+  {
+    "slug": "anthropic",
+    "name": "Anthropic",
+    "icon": "anthropic",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Integrate Claude language models.",
+    "tags": ["LLM", "Claude", "Chat", "Reasoning", "Streaming"],
+    "libraries": ["@anthropic-ai/sdk"],
+    "status": "testing",
+    "featured": true,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "gemini",
+    "name": "Google Gemini",
+    "icon": "googlegemini",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Integrate Google Gemini models.",
+    "tags": ["LLM", "Multimodal", "Google", "Generation"],
+    "libraries": ["@google/genai"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "ollama",
+    "name": "Ollama",
+    "icon": "ollama",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Run inference using locally hosted language models.",
+    "tags": ["LLM", "Local AI", "Offline", "Embeddings", "Privacy"],
+    "libraries": ["ollama"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "huggingface",
+    "name": "Hugging Face",
+    "icon": "huggingface",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Access hosted inference models and model repositories.",
+    "tags": ["Inference", "Models", "Machine learning", "Embeddings"],
+    "libraries": ["@huggingface/inference", "@huggingface/hub"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "transformers",
+    "name": "Transformers",
+    "icon": "huggingface",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Run transformer models locally in JavaScript.",
+    "tags": ["Local AI", "ONNX", "Embeddings", "Classification", "Offline"],
+    "libraries": ["@huggingface/transformers"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "llama-cpp",
+    "name": "Llama.cpp",
+    "icon": "meta",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Run local language models directly within desktop applications.",
+    "tags": ["Local AI", "GGUF", "LLM", "GPU", "Offline"],
+    "libraries": ["node-llama-cpp"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "mistral",
+    "name": "Mistral AI",
+    "icon": "mistralai",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Integrate Mistral language models.",
+    "tags": ["LLM", "Chat", "Embeddings", "Generation"],
+    "libraries": ["@mistralai/mistralai"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "groq",
+    "name": "Groq",
+    "icon": "onnx",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Access hosted language model inference.",
+    "tags": ["LLM", "Inference", "Chat", "Streaming"],
+    "libraries": ["groq-sdk"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "bedrock",
+    "name": "Amazon Bedrock",
+    "icon": "terraform",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Access foundation models through AWS.",
+    "tags": ["AWS", "LLM", "Enterprise", "Inference"],
+    "libraries": ["@aws-sdk/client-bedrock-runtime"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 5, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "replicate",
+    "name": "Replicate",
+    "icon": "replicate",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Run hosted machine learning and generative models.",
+    "tags": ["Inference", "Image generation", "Video generation", "Models"],
+    "libraries": ["replicate"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "mcp",
+    "name": "Model Context Protocol",
+    "icon": "modelcontextprotocol",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Connect to MCP servers and expose application tools.",
+    "tags": ["MCP", "Agents", "Tools", "Resources", "Interoperability"],
+    "libraries": ["@modelcontextprotocol/sdk"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "ocr",
+    "name": "Optical Character Recognition",
+    "icon": "opencv",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Extract text from images and scanned documents.",
+    "tags": ["OCR", "Documents", "Images", "Text extraction", "Offline"],
+    "libraries": ["tesseract.js"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "onnx",
+    "name": "ONNX Runtime",
+    "icon": "onnx",
+    "category": "Artificial Intelligence",
+    "description": "In testing. Execute ONNX machine learning models locally.",
+    "tags": ["Inference", "Machine learning", "Local AI", "ONNX"],
+    "libraries": ["onnxruntime-node"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "excel",
+    "name": "Excel",
+    "icon": "libreofficecalc",
+    "category": "Documents",
+    "description": "Create, read, and update Excel .xlsx workbooks from the Electron main process.",
+    "tags": ["XLSX", "XLS", "CSV", "TSV", "Spreadsheets", "Tabular data"],
+    "libraries": ["exceljs"],
+    "status": "public",
+    "featured": true,
+    "testCount": 3,
+    "coverage": {
+      "lines": {"covered": 29, "total": 29, "percent": 100},
+      "branches": {"covered": 7, "total": 7, "percent": 100},
+      "functions": {"covered": 3, "total": 3, "percent": 100}
+    }
+  },
+  {
+    "slug": "word",
+    "name": "Word",
+    "icon": "libreofficewriter",
+    "category": "Documents",
+    "description": "Extract text from Word .docx files, create formatted documents, and fill reusable templates.",
+    "tags": ["DOCX", "Word processing", "Reports", "Templates"],
+    "libraries": ["docx", "mammoth"],
+    "status": "public",
+    "featured": true,
+    "package": "@deskmvc/docs",
+    "testCount": 2,
+    "coverage": {
+      "lines": {"covered": 41, "total": 41, "percent": 100},
+      "branches": {"covered": 9, "total": 9, "percent": 100},
+      "functions": {"covered": 5, "total": 5, "percent": 100}
+    },
+    "statusNote": "Uses the existing @deskmvc/docs package for Word documents."
+  },
+  {
+    "slug": "pdf",
+    "name": "PDF",
+    "icon": "files",
+    "category": "Documents",
+    "description": "In testing. Read, render, generate and manipulate PDF documents.",
+    "tags": ["PDF", "Reports", "Text extraction", "Printing", "Forms"],
+    "libraries": ["pdf-lib", "pdfjs-dist", "pdfkit"],
+    "status": "testing",
+    "featured": true,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "powerpoint",
+    "name": "PowerPoint",
+    "icon": "libreofficeimpress",
+    "category": "Documents",
+    "description": "In testing. Generate PowerPoint presentations.",
+    "tags": ["PPTX", "Presentations", "Slides", "Reports"],
+    "libraries": ["pptxgenjs"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "markdown",
+    "name": "Markdown",
+    "icon": "markdown",
+    "category": "Documents",
+    "description": "In testing. Parse, transform and render Markdown documents.",
+    "tags": ["Markdown", "HTML", "Documentation", "Content"],
+    "libraries": ["remark", "remark-gfm", "rehype", "react-markdown"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 4, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "html",
+    "name": "HTML",
+    "icon": "html5",
+    "category": "Documents",
+    "description": "In testing. Parse, sanitize, transform and extract HTML content.",
+    "tags": ["HTML", "DOM", "Parsing", "Content extraction"],
+    "libraries": ["cheerio", "jsdom", "sanitize-html"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "xml",
+    "name": "XML",
+    "icon": "xml",
+    "category": "Documents",
+    "description": "In testing. Parse and generate XML documents.",
+    "tags": ["XML", "RSS", "SOAP", "Data interchange"],
+    "libraries": ["fast-xml-parser"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "epub",
+    "name": "EPUB",
+    "icon": "bookstack",
+    "category": "Documents",
+    "description": "In testing. Read and generate electronic books.",
+    "tags": ["EPUB", "Books", "Publishing", "Reading"],
+    "libraries": ["epubjs", "epub-gen-memory"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 5, "total": 5, "percent": 100},
+      "branches": {"covered": 1, "total": 3, "percent": 33.33},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "templates",
+    "name": "Templates",
+    "icon": "handlebarsdotjs",
+    "category": "Documents",
+    "description": "In testing. Generate documents and text from reusable templates.",
+    "tags": ["Templates", "HTML", "Reports", "Text generation"],
+    "libraries": ["handlebars", "nunjucks"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "image",
+    "name": "Image Processing",
+    "icon": "sharp",
+    "category": "Media",
+    "description": "In testing. Resize, crop, composite and convert images.",
+    "tags": ["PNG", "JPEG", "WebP", "AVIF", "TIFF", "SVG"],
+    "libraries": ["sharp"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "image-metadata",
+    "name": "Image Metadata",
+    "icon": "sharp",
+    "category": "Media",
+    "description": "In testing. Extract and manage photographic metadata.",
+    "tags": ["EXIF", "GPS", "Photography", "Metadata"],
+    "libraries": ["exifr", "exiftool-vendored"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "ffmpeg",
+    "name": "Audio and Video",
+    "icon": "ffmpeg",
+    "category": "Media",
+    "description": "In testing. Transcode, trim and process audio and video files.",
+    "tags": ["FFmpeg", "MP4", "MP3", "Video", "Audio", "Transcoding"],
+    "libraries": ["ffmpeg-static", "ffprobe-static", "execa"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 18, "total": 18, "percent": 100},
+      "branches": {"covered": 3, "total": 9, "percent": 33.33},
+      "functions": {"covered": 2, "total": 2, "percent": 100}
+    }
+  },
+  {
+    "slug": "audio-metadata",
+    "name": "Audio Metadata",
+    "icon": "musicbrainz",
+    "category": "Media",
+    "description": "In testing. Read audio tags, duration and embedded artwork.",
+    "tags": ["MP3", "FLAC", "WAV", "ID3", "Music"],
+    "libraries": ["music-metadata"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "barcode",
+    "name": "Barcodes and QR Codes",
+    "icon": "files",
+    "category": "Media",
+    "description": "In testing. Generate and decode barcodes and QR codes.",
+    "tags": ["QR", "Barcode", "Scanning", "Inventory", "Labels"],
+    "libraries": ["qrcode", "bwip-js", "@zxing/library"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 3, "total": 3, "percent": 100},
+      "branches": {"covered": 1, "total": 1, "percent": 100},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "canvas",
+    "name": "Canvas",
+    "icon": "canvas",
+    "category": "Media",
+    "description": "In testing. Generate graphics and render images programmatically.",
+    "tags": ["Canvas", "Graphics", "Drawing", "Rendering"],
+    "libraries": ["@napi-rs/canvas"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "workspace",
+    "name": "Workspace",
+    "icon": "files",
+    "category": "Local Storage",
+    "description": "Manage application files within local workspaces.",
+    "tags": ["Filesystem", "Files", "Directories", "Offline", "Local storage"],
+    "libraries": ["node:fs"],
+    "status": "public",
+    "featured": true,
+    "testCount": 6,
+    "coverage": {
+      "lines": {"covered": 173, "total": 173, "percent": 100},
+      "branches": {"covered": 81, "total": 81, "percent": 100},
+      "functions": {"covered": 26, "total": 26, "percent": 100}
+    }
+  },
+  {
+    "slug": "archive",
+    "name": "Archives",
+    "icon": "7zip",
+    "category": "Local Storage",
+    "description": "In testing. Create and extract compressed file archives.",
+    "tags": ["ZIP", "TAR", "GZIP", "Compression", "Backup"],
+    "libraries": ["fflate", "tar", "node:zlib"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "file-watcher",
+    "name": "File Watcher",
+    "icon": "nodedotjs",
+    "category": "Local Storage",
+    "description": "In testing. Monitor files and directories for changes.",
+    "tags": ["Filesystem", "Events", "Monitoring", "Automation"],
+    "libraries": ["chokidar"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "file-search",
+    "name": "File Search",
+    "icon": "files",
+    "category": "Local Storage",
+    "description": "In testing. Find files using glob patterns and filesystem traversal.",
+    "tags": ["Search", "Filesystem", "Glob", "Discovery"],
+    "libraries": ["fast-glob"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "local-search",
+    "name": "Local Search",
+    "icon": "files",
+    "category": "Local Storage",
+    "description": "In testing. Index local notes or records in memory and find matches by text.",
+    "tags": ["Search", "Full-text", "Indexing", "Offline"],
+    "libraries": ["minisearch"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "icon": "github",
+    "category": "Developer Tools",
+    "description": "Read commits, issues, and pull requests from GitHub repositories.",
+    "tags": ["GitHub", "Repositories", "Issues", "Pull requests", "REST API"],
+    "libraries": ["fetch"],
+    "status": "public",
+    "featured": true,
+    "testCount": 3,
+    "coverage": {
+      "lines": {"covered": 141, "total": 143, "percent": 98.6},
+      "branches": {"covered": 28, "total": 30, "percent": 93.33},
+      "functions": {"covered": 10, "total": 10, "percent": 100}
+    }
+  },
+  {
+    "slug": "git",
+    "name": "Git",
+    "icon": "git",
+    "category": "Developer Tools",
+    "description": "In testing. Manage local and remote Git repositories.",
+    "tags": ["Git", "Version control", "Repositories", "Commits", "Branches"],
+    "libraries": ["simple-git"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "gitlab",
+    "name": "GitLab",
+    "icon": "gitlab",
+    "category": "Developer Tools",
+    "description": "In testing. Manage GitLab projects, issues and pipelines.",
+    "tags": ["GitLab", "Repositories", "CI/CD", "Issues"],
+    "libraries": ["@gitbeaker/rest"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "icon": "docker",
+    "category": "Developer Tools",
+    "description": "In testing. Manage Docker containers, images and volumes.",
+    "tags": ["Containers", "Docker", "DevOps", "Infrastructure"],
+    "libraries": ["dockerode"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "kubernetes",
+    "name": "Kubernetes",
+    "icon": "kubernetes",
+    "category": "Developer Tools",
+    "description": "In testing. Inspect and manage Kubernetes resources.",
+    "tags": ["Kubernetes", "Containers", "DevOps", "Orchestration"],
+    "libraries": ["@kubernetes/client-node"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "terminal",
+    "name": "Terminal",
+    "icon": "gnubash",
+    "category": "Developer Tools",
+    "description": "In testing. Run a native pseudo-terminal in the main process and display its output in a React renderer.",
+    "tags": ["Shell", "PTY", "Terminal", "CLI"],
+    "libraries": ["node-pty", "@xterm/xterm", "@xterm/addon-fit"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "process",
+    "name": "Process Management",
+    "icon": "nodedotjs",
+    "category": "Developer Tools",
+    "description": "In testing. Execute and manage external commands and processes.",
+    "tags": ["CLI", "Processes", "Execution", "Automation"],
+    "libraries": ["execa"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "npm",
+    "name": "NPM",
+    "icon": "npm",
+    "category": "Developer Tools",
+    "description": "In testing. Discover packages and manage package metadata.",
+    "tags": ["NPM", "Packages", "Dependencies", "Registry"],
+    "libraries": ["pacote", "npm-registry-fetch"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "typescript",
+    "name": "TypeScript",
+    "icon": "typescript",
+    "category": "Developer Tools",
+    "description": "In testing. Parse, analyze and transform TypeScript source code.",
+    "tags": ["TypeScript", "AST", "Code generation", "Static analysis"],
+    "libraries": ["typescript", "ts-morph"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "formatter",
+    "name": "Code Formatting",
+    "icon": "prettier",
+    "category": "Developer Tools",
+    "description": "In testing. Format source code and structured documents.",
+    "tags": ["Prettier", "Formatting", "Code", "JavaScript", "TypeScript"],
+    "libraries": ["prettier"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "diff",
+    "name": "Diff",
+    "icon": "git",
+    "category": "Developer Tools",
+    "description": "In testing. Compare text, files and structured data.",
+    "tags": ["Diff", "Patch", "Comparison", "Version control"],
+    "libraries": ["diff", "jsondiffpatch"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "browser",
+    "name": "Browser Automation",
+    "icon": "googlechrome",
+    "category": "Automation",
+    "description": "In testing. Automate browser interactions and web workflows.",
+    "tags": ["Playwright", "Browser", "Testing", "Screenshots", "Automation"],
+    "libraries": ["playwright"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "scheduler",
+    "name": "Scheduler",
+    "icon": "nodedotjs",
+    "category": "Automation",
+    "description": "In testing. Schedule recurring and delayed application tasks.",
+    "tags": ["Cron", "Scheduling", "Background jobs", "Automation"],
+    "libraries": ["node-cron"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "queue",
+    "name": "Task Queue",
+    "icon": "nodedotjs",
+    "category": "Automation",
+    "description": "In testing. Manage concurrent tasks, retries and rate limits.",
+    "tags": ["Queue", "Concurrency", "Rate limiting", "Background jobs"],
+    "libraries": ["p-queue", "p-retry"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "distributed-queue",
+    "name": "Distributed Queue",
+    "icon": "redis",
+    "category": "Automation",
+    "description": "In testing. Manage persistent distributed background jobs.",
+    "tags": ["Redis", "Workers", "Jobs", "Distributed", "Queue"],
+    "libraries": ["bullmq"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "ssh",
+    "name": "SSH and SFTP",
+    "icon": "gnubash",
+    "category": "Networking",
+    "description": "In testing. Connect to remote servers and transfer files securely.",
+    "tags": ["SSH", "SFTP", "Remote execution", "File transfer"],
+    "libraries": ["ssh2"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "ftp",
+    "name": "FTP",
+    "icon": "filezilla",
+    "category": "Networking",
+    "description": "In testing. Transfer files using FTP and FTPS.",
+    "tags": ["FTP", "FTPS", "Files", "Remote storage"],
+    "libraries": ["basic-ftp"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "webdav",
+    "name": "WebDAV",
+    "icon": "nextcloud",
+    "category": "Networking",
+    "description": "In testing. Manage files on WebDAV-compatible servers.",
+    "tags": ["WebDAV", "Files", "Remote storage", "Nextcloud"],
+    "libraries": ["webdav"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "websocket",
+    "name": "WebSocket",
+    "icon": "socketdotio",
+    "category": "Networking",
+    "description": "In testing. Create real-time bidirectional network connections.",
+    "tags": ["WebSocket", "Realtime", "Streaming", "Networking"],
+    "libraries": ["ws"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "socketio",
+    "name": "Socket.IO",
+    "icon": "socketdotio",
+    "category": "Networking",
+    "description": "In testing. Connect to Socket.IO real-time services.",
+    "tags": ["Realtime", "Events", "WebSocket", "Messaging"],
+    "libraries": ["socket.io-client", "socket.io"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "mqtt",
+    "name": "MQTT",
+    "icon": "mqtt",
+    "category": "Networking",
+    "description": "In testing. Publish and subscribe to MQTT messages.",
+    "tags": ["IoT", "MQTT", "Pub/Sub", "Telemetry"],
+    "libraries": ["mqtt"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "graphql",
+    "name": "GraphQL",
+    "icon": "graphql",
+    "category": "Networking",
+    "description": "In testing. Connect to GraphQL APIs.",
+    "tags": ["GraphQL", "API", "Queries", "Mutations", "Subscriptions"],
+    "libraries": ["graphql", "graphql-request", "graphql-ws"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "grpc",
+    "name": "gRPC",
+    "icon": "google",
+    "category": "Networking",
+    "description": "In testing. Connect to gRPC services.",
+    "tags": ["gRPC", "Protobuf", "RPC", "Microservices"],
+    "libraries": ["@grpc/grpc-js", "@grpc/proto-loader"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "rabbitmq",
+    "name": "RabbitMQ",
+    "icon": "rabbitmq",
+    "category": "Networking",
+    "description": "In testing. Publish and consume messages through RabbitMQ.",
+    "tags": ["AMQP", "Messaging", "Queues", "Events"],
+    "libraries": ["amqplib"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "kafka",
+    "name": "Apache Kafka",
+    "icon": "apachekafka",
+    "category": "Networking",
+    "description": "In testing. Produce and consume Kafka event streams.",
+    "tags": ["Kafka", "Streaming", "Events", "Messaging"],
+    "libraries": ["kafkajs"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "nats",
+    "name": "NATS",
+    "icon": "natsdotio",
+    "category": "Networking",
+    "description": "In testing. Connect to NATS messaging services.",
+    "tags": ["Messaging", "Pub/Sub", "JetStream", "Events"],
+    "libraries": ["@nats-io/transport-node", "@nats-io/jetstream"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "email",
+    "name": "Email",
+    "icon": "thunderbird",
+    "category": "Communications",
+    "description": "In testing. Send, receive and parse email messages.",
+    "tags": ["SMTP", "IMAP", "Email", "MIME", "Attachments"],
+    "libraries": ["nodemailer", "imapflow", "mailparser"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "icon": "chatbot",
+    "category": "Communications",
+    "description": "In testing. Work with Slack messages, channels and users.",
+    "tags": ["Slack", "Messaging", "Collaboration", "Bots"],
+    "libraries": ["@slack/web-api"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "discord",
+    "name": "Discord",
+    "icon": "discord",
+    "category": "Communications",
+    "description": "In testing. Integrate Discord bots and community services.",
+    "tags": ["Discord", "Messaging", "Bots", "Communities"],
+    "libraries": ["discord.js"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "telegram",
+    "name": "Telegram",
+    "icon": "telegram",
+    "category": "Communications",
+    "description": "In testing. Integrate Telegram messaging and bots.",
+    "tags": ["Telegram", "Messaging", "Bots", "Notifications"],
+    "libraries": ["grammy"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "twilio",
+    "name": "Twilio",
+    "icon": "chatbot",
+    "category": "Communications",
+    "description": "In testing. Integrate SMS, voice and supported messaging services.",
+    "tags": ["SMS", "Voice", "WhatsApp", "Notifications"],
+    "libraries": ["twilio"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "sendgrid",
+    "name": "SendGrid",
+    "icon": "maildotru",
+    "category": "Communications",
+    "description": "In testing. Send transactional and templated email.",
+    "tags": ["Email", "Transactional", "Templates", "Notifications"],
+    "libraries": ["@sendgrid/mail"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "resend",
+    "name": "Resend",
+    "icon": "resend",
+    "category": "Communications",
+    "description": "In testing. Send transactional email through Resend.",
+    "tags": ["Email", "Transactional", "API", "Notifications"],
+    "libraries": ["resend"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "google-workspace",
+    "name": "Google Workspace",
+    "icon": "googledrive",
+    "category": "Business Services",
+    "description": "In testing. Integrate Google Drive, Gmail, Calendar, Docs and Sheets.",
+    "tags": ["Google", "Drive", "Gmail", "Calendar", "Docs", "Sheets"],
+    "libraries": ["googleapis"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "microsoft-365",
+    "name": "Microsoft 365",
+    "icon": "libreoffice",
+    "category": "Business Services",
+    "description": "In testing. Access Microsoft 365 services through Microsoft Graph.",
+    "tags": ["Outlook", "OneDrive", "SharePoint", "Teams", "Microsoft Graph"],
+    "libraries": ["@microsoft/microsoft-graph-client", "@azure/msal-node"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "dropbox",
+    "name": "Dropbox",
+    "icon": "dropbox",
+    "category": "Business Services",
+    "description": "In testing. Manage Dropbox files and folders.",
+    "tags": ["Files", "Cloud storage", "Synchronization"],
+    "libraries": ["dropbox"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "notion",
+    "name": "Notion",
+    "icon": "notion",
+    "category": "Business Services",
+    "description": "In testing. Manage Notion pages and databases.",
+    "tags": ["Documents", "Knowledge base", "Productivity", "Databases"],
+    "libraries": ["@notionhq/client"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "airtable",
+    "name": "Airtable",
+    "icon": "airtable",
+    "category": "Business Services",
+    "description": "In testing. Access and manage Airtable records.",
+    "tags": ["Tables", "Records", "No-code", "Productivity"],
+    "libraries": ["airtable"],
+    "status": "testing",
+    "featured": true,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "stripe",
+    "name": "Stripe",
+    "icon": "stripe",
+    "category": "Business Services",
+    "description": "In testing. Integrate payments, subscriptions and customer management.",
+    "tags": ["Payments", "Billing", "Subscriptions", "Commerce"],
+    "libraries": ["stripe"],
+    "status": "testing",
+    "featured": true,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "paypal",
+    "name": "PayPal",
+    "icon": "paypal",
+    "category": "Business Services",
+    "description": "In testing. Integrate PayPal orders and payments.",
+    "tags": ["Payments", "Commerce", "Checkout"],
+    "libraries": ["@paypal/paypal-server-sdk"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "shopify",
+    "name": "Shopify",
+    "icon": "shopify",
+    "category": "Business Services",
+    "description": "In testing. Manage Shopify products, customers and orders.",
+    "tags": ["Commerce", "Inventory", "Orders", "Products"],
+    "libraries": ["@shopify/shopify-api"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "wordpress",
+    "name": "WordPress",
+    "icon": "wordpress",
+    "category": "Business Services",
+    "description": "In testing. Manage WordPress content, media and site resources.",
+    "tags": ["CMS", "Publishing", "Content", "REST API"],
+    "libraries": ["wpapi"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "woocommerce",
+    "name": "WooCommerce",
+    "icon": "woocommerce",
+    "category": "Business Services",
+    "description": "In testing. Manage WooCommerce products, customers and orders.",
+    "tags": ["WordPress", "Commerce", "Inventory", "Orders"],
+    "libraries": ["@woocommerce/woocommerce-rest-api"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "salesforce",
+    "name": "Salesforce",
+    "icon": "openapiinitiative",
+    "category": "Business Services",
+    "description": "In testing. Access Salesforce records and CRM services.",
+    "tags": ["CRM", "Sales", "Enterprise", "SOQL"],
+    "libraries": ["jsforce"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "hubspot",
+    "name": "HubSpot",
+    "icon": "hubspot",
+    "category": "Business Services",
+    "description": "In testing. Manage CRM contacts, companies and deals.",
+    "tags": ["CRM", "Sales", "Marketing", "Contacts"],
+    "libraries": ["@hubspot/api-client"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "quickbooks",
+    "name": "QuickBooks",
+    "icon": "quickbooks",
+    "category": "Business Services",
+    "description": "In testing. Access accounting records and financial transactions.",
+    "tags": ["Accounting", "Invoices", "Finance", "Bookkeeping"],
+    "libraries": ["node-quickbooks", "intuit-oauth"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "xero",
+    "name": "Xero",
+    "icon": "xero",
+    "category": "Business Services",
+    "description": "In testing. Manage accounting records and invoices.",
+    "tags": ["Accounting", "Invoices", "Finance", "Bookkeeping"],
+    "libraries": ["xero-node"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "jira",
+    "name": "Jira",
+    "icon": "jira",
+    "category": "Business Services",
+    "description": "In testing. Manage Jira issues and projects.",
+    "tags": ["Project management", "Issues", "Agile", "Atlassian"],
+    "libraries": ["jira.js"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "linear",
+    "name": "Linear",
+    "icon": "linear",
+    "category": "Business Services",
+    "description": "In testing. Manage Linear issues, projects and teams.",
+    "tags": ["Issues", "Projects", "Productivity", "Engineering"],
+    "libraries": ["@linear/sdk"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "asana",
+    "name": "Asana",
+    "icon": "asana",
+    "category": "Business Services",
+    "description": "In testing. Manage tasks, projects and workflows.",
+    "tags": ["Tasks", "Projects", "Productivity", "Collaboration"],
+    "libraries": ["asana"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-charts",
+    "name": "React Charts",
+    "icon": "chartdotjs",
+    "category": "User Interface",
+    "description": "Render responsive charts in React views.",
+    "tags": ["Charts", "Visualization", "React", "Dashboards"],
+    "libraries": ["chart.js", "react-chartjs-2"],
+    "status": "public",
+    "featured": true,
+    "package": "@deskmvc/ui-charts",
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 88, "total": 112, "percent": 78.57},
+      "branches": {"covered": 9, "total": 13, "percent": 69.23},
+      "functions": {"covered": 6, "total": 7, "percent": 85.71}
+    }
+  },
+  {
+    "slug": "react-data-grid",
+    "name": "React Data Grid",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Render interactive and editable tabular data.",
+    "tags": ["Tables", "Data grid", "Sorting", "Filtering", "Virtualization"],
+    "libraries": ["react-data-grid"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-table",
+    "name": "React Table",
+    "icon": "tanstack",
+    "category": "User Interface",
+    "description": "In testing. Build custom React tables and render only visible rows for large datasets.",
+    "tags": ["Tables", "Headless", "Pagination", "Sorting", "Filtering"],
+    "libraries": ["@tanstack/react-table", "@tanstack/react-virtual"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-code-editor",
+    "name": "React Code Editor",
+    "icon": "codemirror",
+    "category": "User Interface",
+    "description": "In testing. Embed a full-featured source code editor.",
+    "tags": ["Monaco", "Code editor", "Syntax highlighting", "IDE"],
+    "libraries": ["monaco-editor", "@monaco-editor/react"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-rich-text",
+    "name": "React Rich Text Editor",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Build extensible rich text editing interfaces.",
+    "tags": ["Tiptap", "WYSIWYG", "Documents", "Content editing"],
+    "libraries": ["@tiptap/react", "@tiptap/starter-kit"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-maps",
+    "name": "React Maps",
+    "icon": "maplibre",
+    "category": "User Interface",
+    "description": "In testing. Render interactive geographic maps.",
+    "tags": ["Maps", "GIS", "GeoJSON", "Geospatial", "MapLibre"],
+    "libraries": ["maplibre-gl", "react-map-gl"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-diagrams",
+    "name": "React Diagrams",
+    "icon": "diagramsdotnet",
+    "category": "User Interface",
+    "description": "In testing. Build interactive node-based diagrams and workflow editors.",
+    "tags": ["React Flow", "Diagrams", "Nodes", "Workflows", "Graphs"],
+    "libraries": ["@xyflow/react"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-calendar",
+    "name": "React Calendar",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Render interactive calendars and event schedules.",
+    "tags": ["Calendar", "Scheduling", "Events", "Dates"],
+    "libraries": ["@fullcalendar/react", "@fullcalendar/daygrid", "@fullcalendar/timegrid", "@fullcalendar/interaction", "@fullcalendar/core"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 4, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-spreadsheet",
+    "name": "React Spreadsheet",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Embed spreadsheet-style editing interfaces.",
+    "tags": ["Spreadsheet", "Cells", "Tables", "Excel", "Editing"],
+    "libraries": ["react-spreadsheet"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-pdf",
+    "name": "React PDF Viewer",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Display PDF documents within application views.",
+    "tags": ["PDF", "Viewer", "Documents", "Pagination"],
+    "libraries": ["react-pdf"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-3d",
+    "name": "React 3D",
+    "icon": "threedotjs",
+    "category": "User Interface",
+    "description": "In testing. Render interactive three-dimensional scenes.",
+    "tags": ["3D", "WebGL", "Three.js", "Visualization"],
+    "libraries": ["three", "@react-three/fiber", "@react-three/drei"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-canvas",
+    "name": "React Canvas",
+    "icon": "konva",
+    "category": "User Interface",
+    "description": "In testing. Build interactive drawing and design surfaces.",
+    "tags": ["Canvas", "Drawing", "Design", "Graphics", "Annotation"],
+    "libraries": ["konva", "react-konva"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-tree",
+    "name": "React Tree",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Display and manipulate hierarchical data.",
+    "tags": ["Tree", "Hierarchy", "File explorer", "Drag and drop"],
+    "libraries": ["react-arborist"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-mermaid",
+    "name": "React Mermaid",
+    "icon": "mermaid",
+    "category": "User Interface",
+    "description": "In testing. Render diagrams from Mermaid syntax.",
+    "tags": ["Diagrams", "Flowcharts", "Sequence diagrams", "Documentation"],
+    "libraries": ["mermaid"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-json-editor",
+    "name": "React JSON Editor",
+    "icon": "json",
+    "category": "User Interface",
+    "description": "In testing. Inspect and edit structured JSON in a React renderer.",
+    "tags": ["JSON", "Editor", "Inspector", "Structured data"],
+    "libraries": ["vanilla-jsoneditor"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-graph",
+    "name": "React Graph",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "In testing. Visualize networks and relationship graphs.",
+    "tags": ["Graph", "Networks", "Nodes", "Visualization"],
+    "libraries": ["cytoscape", "react-cytoscapejs"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-diff",
+    "name": "React Diff Viewer",
+    "icon": "git",
+    "category": "User Interface",
+    "description": "In testing. Display differences between text and source files.",
+    "tags": ["Diff", "Comparison", "Code review", "Version control"],
+    "libraries": ["react-diff-view"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "react-math",
+    "name": "React Math",
+    "icon": "latex",
+    "category": "User Interface",
+    "description": "In testing. Render mathematical notation and equations.",
+    "tags": ["LaTeX", "Math", "Equations", "Science"],
+    "libraries": ["katex", "react-katex"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 3, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "geospatial",
+    "name": "Geospatial",
+    "icon": "openstreetmap",
+    "category": "Data Processing",
+    "description": "In testing. Analyze geographic features and spatial relationships.",
+    "tags": ["GIS", "GeoJSON", "Coordinates", "Spatial analysis"],
+    "libraries": ["@turf/turf", "proj4"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "statistics",
+    "name": "Statistics",
+    "icon": "r",
+    "category": "Data Processing",
+    "description": "In testing. Perform statistical calculations and data analysis.",
+    "tags": ["Statistics", "Analytics", "Regression", "Probability"],
+    "libraries": ["simple-statistics"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "math",
+    "name": "Mathematics",
+    "icon": "wolframlanguage",
+    "category": "Data Processing",
+    "description": "In testing. Evaluate mathematical expressions and perform numerical calculations.",
+    "tags": ["Math", "Matrices", "Units", "Expressions", "Science"],
+    "libraries": ["mathjs"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "dataframe",
+    "name": "Data Frames",
+    "icon": "apachearrow",
+    "category": "Data Processing",
+    "description": "In testing. Transform, aggregate and analyze tabular datasets.",
+    "tags": ["Data frames", "Analytics", "ETL", "Aggregation"],
+    "libraries": ["arquero"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "apache-arrow",
+    "name": "Apache Arrow",
+    "icon": "apachearrow",
+    "category": "Data Processing",
+    "description": "In testing. Read and manipulate columnar data in memory.",
+    "tags": ["Arrow", "Columnar", "Analytics", "Interoperability"],
+    "libraries": ["apache-arrow"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "parquet",
+    "name": "Parquet",
+    "icon": "apacheparquet",
+    "category": "Data Processing",
+    "description": "In testing. Read and write Parquet datasets without requiring a database.",
+    "tags": ["Parquet", "Columnar", "Big data", "Analytics"],
+    "libraries": ["hyparquet", "hyparquet-writer"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "json-schema",
+    "name": "JSON Schema",
+    "icon": "json",
+    "category": "Data Processing",
+    "description": "In testing. Validate structured data against JSON schemas.",
+    "tags": ["JSON", "Schema", "Validation", "Data quality"],
+    "libraries": ["ajv", "ajv-formats"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 8, "total": 8, "percent": 100},
+      "branches": {"covered": 2, "total": 2, "percent": 100},
+      "functions": {"covered": 1, "total": 1, "percent": 100}
+    }
+  },
+  {
+    "slug": "structured-data",
+    "name": "Structured Data",
+    "icon": "yaml",
+    "category": "Data Processing",
+    "description": "In testing. Parse and serialize configuration and structured data formats.",
+    "tags": ["JSON", "YAML", "TOML", "INI", "Configuration"],
+    "libraries": ["yaml", "smol-toml", "ini"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 4, "total": 4, "percent": 100},
+      "branches": {"covered": 1, "total": 1, "percent": 100},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "rss",
+    "name": "RSS and Atom",
+    "icon": "rss",
+    "category": "Data Processing",
+    "description": "In testing. Read and generate syndicated content feeds.",
+    "tags": ["RSS", "Atom", "Feeds", "Publishing", "Aggregation"],
+    "libraries": ["rss-parser", "feed"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "natural-language",
+    "name": "Natural Language Processing",
+    "icon": "spacy",
+    "category": "Data Processing",
+    "description": "In testing. Perform traditional natural language analysis.",
+    "tags": ["NLP", "Tokenization", "Sentiment", "Classification", "Offline"],
+    "libraries": ["natural", "compromise"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "test-data",
+    "name": "Test Data",
+    "icon": "faker",
+    "category": "Data Processing",
+    "description": "In testing. Generate synthetic records and development datasets.",
+    "tags": ["Testing", "Fixtures", "Mock data", "Synthetic data"],
+    "libraries": ["@faker-js/faker"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "serial",
+    "name": "Serial Port",
+    "icon": "arduino",
+    "category": "Hardware",
+    "description": "In testing. Communicate with serial-connected hardware.",
+    "tags": ["Serial", "RS232", "Arduino", "Hardware", "IoT"],
+    "libraries": ["serialport"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "usb",
+    "name": "USB",
+    "icon": "circuitverse",
+    "category": "Hardware",
+    "description": "In testing. Discover and communicate with USB devices.",
+    "tags": ["USB", "Hardware", "Devices", "Peripherals"],
+    "libraries": ["usb"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "hid",
+    "name": "Human Interface Devices",
+    "icon": "raspberrypi",
+    "category": "Hardware",
+    "description": "In testing. Communicate with HID-compatible hardware.",
+    "tags": ["HID", "USB", "Controllers", "Peripherals"],
+    "libraries": ["node-hid"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "modbus",
+    "name": "Modbus",
+    "icon": "eclipseide",
+    "category": "Hardware",
+    "description": "In testing. Communicate with industrial Modbus devices.",
+    "tags": ["Modbus", "Industrial", "PLC", "IoT", "Telemetry"],
+    "libraries": ["modbus-serial"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "opcua",
+    "name": "OPC UA",
+    "icon": "eclipseide",
+    "category": "Hardware",
+    "description": "In testing. Connect to industrial automation systems.",
+    "tags": ["OPC UA", "Industrial", "SCADA", "Manufacturing"],
+    "libraries": ["node-opcua"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "midi",
+    "name": "MIDI",
+    "icon": "midi",
+    "category": "Hardware",
+    "description": "In testing. Communicate with MIDI instruments and controllers.",
+    "tags": ["MIDI", "Music", "Audio", "Hardware"],
+    "libraries": ["easymidi"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "system-info",
+    "name": "System Information",
+    "icon": "nodedotjs",
+    "category": "System",
+    "description": "In testing. Inspect local hardware and operating system resources.",
+    "tags": ["CPU", "GPU", "Memory", "Disk", "Monitoring"],
+    "libraries": ["systeminformation"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "logging",
+    "name": "Logging",
+    "icon": "pino",
+    "category": "System",
+    "description": "In testing. Manage structured application logs.",
+    "tags": ["Logging", "Diagnostics", "Debugging", "Observability"],
+    "libraries": ["pino", "pino-roll"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "telemetry",
+    "name": "OpenTelemetry",
+    "icon": "opentelemetry",
+    "category": "System",
+    "description": "In testing. Collect and export application metrics and traces.",
+    "tags": ["Telemetry", "Metrics", "Tracing", "Observability"],
+    "libraries": ["@opentelemetry/sdk-node", "@opentelemetry/api"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "sentry",
+    "name": "Sentry",
+    "icon": "sentry",
+    "category": "System",
+    "description": "In testing. Capture application errors and performance diagnostics.",
+    "tags": ["Errors", "Crash reporting", "Monitoring", "Diagnostics"],
+    "libraries": ["@sentry/electron"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "printing",
+    "name": "Printing",
+    "icon": "electron",
+    "category": "System",
+    "description": "In testing. Discover printers and manage print workflows.",
+    "tags": ["Printing", "PDF", "Printers", "Reports"],
+    "libraries": ["electron"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 1,
+    "coverage": {
+      "lines": {"covered": 10, "total": 10, "percent": 100},
+      "branches": {"covered": 5, "total": 5, "percent": 100},
+      "functions": {"covered": 3, "total": 4, "percent": 75}
+    }
+  },
+  {
+    "slug": "notifications",
+    "name": "Notifications",
+    "icon": "electron",
+    "category": "System",
+    "description": "In testing. Display native desktop notifications.",
+    "tags": ["Desktop", "Notifications", "Events", "Alerts"],
+    "libraries": ["electron"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "clipboard",
+    "name": "Clipboard",
+    "icon": "electron",
+    "category": "System",
+    "description": "In testing. Read and write supported clipboard formats.",
+    "tags": ["Clipboard", "Text", "Images", "Desktop"],
+    "libraries": ["electron"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "shortcuts",
+    "name": "Global Shortcuts",
+    "icon": "electron",
+    "category": "System",
+    "description": "In testing. Register and manage system-wide keyboard shortcuts.",
+    "tags": ["Keyboard", "Shortcuts", "Hotkeys", "Desktop"],
+    "libraries": ["electron"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "cryptography",
+    "name": "Cryptography",
+    "icon": "openssl",
+    "category": "Security",
+    "description": "In testing. Provide standard encryption, hashing and signing operations.",
+    "tags": ["Encryption", "Hashing", "Signatures", "Security"],
+    "libraries": ["node:crypto"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 10, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "openpgp",
+    "name": "OpenPGP",
+    "icon": "keybase",
+    "category": "Security",
+    "description": "In testing. Encrypt, decrypt and sign OpenPGP messages and files.",
+    "tags": ["PGP", "Encryption", "Signatures", "Privacy"],
+    "libraries": ["openpgp"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 10, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "oauth",
+    "name": "OAuth",
+    "icon": "openid",
+    "category": "Security",
+    "description": "In testing. Implement OAuth and OpenID Connect authentication flows.",
+    "tags": ["OAuth", "OIDC", "Authentication", "PKCE", "SSO"],
+    "libraries": ["openid-client", "oauth4webapi"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 2, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "jwt",
+    "name": "JSON Web Tokens",
+    "icon": "jsonwebtokens",
+    "category": "Security",
+    "description": "In testing. Sign and verify JSON Web Tokens.",
+    "tags": ["JWT", "JWS", "JWE", "Authentication", "Tokens"],
+    "libraries": ["jose"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  },
+  {
+    "slug": "totp",
+    "name": "One-Time Passwords",
+    "icon": "googleauthenticator",
+    "category": "Security",
+    "description": "In testing. Generate and validate time-based and counter-based one-time passwords.",
+    "tags": ["TOTP", "HOTP", "MFA", "Authentication"],
+    "libraries": ["otpauth"],
+    "status": "testing",
+    "featured": false,
+    "testCount": 0,
+    "coverage": {
+      "lines": {"covered": 0, "total": 1, "percent": 0},
+      "branches": {"covered": 0, "total": 0, "percent": null},
+      "functions": {"covered": 0, "total": 0, "percent": null}
+    }
+  }
+]

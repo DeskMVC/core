@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/shopify",
+  "version": "0.16.0",
+  "description": "In testing. Manage Shopify products, customers and orders.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/shopify"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@shopify/shopify-api": "15.1.4"
+  }
+}

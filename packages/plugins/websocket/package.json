@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/websocket",
+  "version": "0.16.0",
+  "description": "In testing. Create real-time bidirectional network connections.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/websocket"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "ws": "8.23.3",
+    "@types/ws": "8.18.2"
+  }
+}

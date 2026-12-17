@@ -1,0 +1,26 @@
+{
+  "name": "@deskmvc/templates",
+  "version": "0.16.0",
+  "description": "In testing. Generate documents and text from reusable templates.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/templates"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "handlebars": "4.7.10",
+    "nunjucks": "3.2.4",
+    "@types/nunjucks": "^3.2.6"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/mqtt",
+  "version": "0.16.0",
+  "description": "In testing. Publish and subscribe to MQTT messages.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/mqtt"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "mqtt": "5.18.0"
+  }
+}

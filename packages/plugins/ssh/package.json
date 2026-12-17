@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/ssh",
+  "version": "0.16.0",
+  "description": "In testing. Connect to remote servers and transfer files securely.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/ssh"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "ssh2": "1.17.0",
+    "@types/ssh2": "1.15.6"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/jwt",
+  "version": "0.16.0",
+  "description": "In testing. Sign and verify JSON Web Tokens.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/jwt"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  }
+}

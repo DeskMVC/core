@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/gemini",
+  "version": "0.16.0",
+  "description": "In testing. Integrate Google Gemini models.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/gemini"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@google/genai": "3.11.0"
+  }
+}

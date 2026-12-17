@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/slack",
+  "version": "0.16.0",
+  "description": "In testing. Work with Slack messages, channels and users.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/slack"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@slack/web-api": "8.9.0"
+  }
+}

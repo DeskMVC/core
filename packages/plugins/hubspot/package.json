@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/hubspot",
+  "version": "0.16.0",
+  "description": "In testing. Manage CRM contacts, companies and deals.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/hubspot"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hubspot/api-client": "14.1.3"
+  }
+}

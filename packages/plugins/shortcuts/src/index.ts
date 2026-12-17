@@ -1,0 +1,1 @@
+export { globalShortcut } from "electron";

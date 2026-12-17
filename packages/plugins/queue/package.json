@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/queue",
+  "version": "0.16.0",
+  "description": "In testing. Manage concurrent tasks, retries and rate limits.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/queue"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "p-queue": "10.0.0",
+    "p-retry": "9.0.0"
+  }
+}

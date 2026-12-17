@@ -1,0 +1,30 @@
+{
+  "name": "@deskmvc/react-graph",
+  "version": "0.16.0",
+  "description": "In testing. Visualize networks and relationship graphs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/react-graph"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "cytoscape": "3.35.1",
+    "react-cytoscapejs": "2.0.0",
+    "@types/react-cytoscapejs": "1.2.6"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

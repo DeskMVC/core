@@ -1,27 +1,40 @@
 # GitHub
 
-Use `@deskmvc/github` to read commits, pull requests, and issues from a GitHub.com repository. The plugin uses the GitHub REST API and the runtime's built-in `fetch`.
+GitHub hosts code repositories and tracks changes and discussion around them. Use this plugin from a DeskMVC main-process model to build a repository activity view showing recent commits, pull requests, and issues. The plugin calls GitHub's REST API using the runtime's built-in `fetch`.
+
+## Why use it
+
+A project dashboard can show repository activity next to local project files. Pull requests, issues, and commits have different filters and pagination, so the app can request only the activity its view displays.
+
+## Install
 
 ```sh
 npm install @deskmvc/github
 ```
 
-## Use
+## Usage
 
-Call GitHub from a desktop controller action or its model. The first request reads `github-token` from the system keychain. If it's missing, DeskMVC opens a masked prompt and saves the token before making the request.
+Call GitHub from a desktop controller action or its model. The example uses the DeskMVC secrets manager to read `github-token` from the system keychain. If it's missing, DeskMVC opens a masked prompt and saves the token before making the request.
 
 ```ts
 import { connect } from "@deskmvc/github";
+import { getSecret } from "@deskmvc/mvc/secrets";
 
-const github = connect({
-  owner: "octocat",
-  repo: "Hello-World",
-});
+export async function loadRepositoryActivity() {
+  const github = connect({
+    owner: "octocat",
+    repo: "Hello-World",
+    token: await getSecret("github-token"),
+  });
 
-const commits = await github.listCommits({ perPage: 10 });
-const pullRequests = await github.listPullRequests({ state: "all", perPage: 10 });
-const issues = await github.listIssues({ state: "all", perPage: 10 });
+  const commits = await github.listCommits({ perPage: 10 });
+  const pullRequests = await github.listPullRequests({ state: "all", perPage: 10 });
+  const issues = await github.listIssues({ state: "all", perPage: 10 });
+  return { commits, pullRequests, issues };
+}
 ```
+
+The three requests return the first page of commits, pull requests, and issues. Use each page's items to build a recent-activity view for the selected repository.
 
 For unauthenticated access to public repositories, use `connect({ owner, repo, anonymous: true })`. For private repositories, grant the token repository read permissions for Contents, Pull requests, and Issues as needed.
 

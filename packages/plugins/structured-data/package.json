@@ -1,0 +1,27 @@
+{
+  "name": "@deskmvc/structured-data",
+  "version": "0.16.0",
+  "description": "In testing. Parse and serialize configuration and structured data formats.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/structured-data"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "smol-toml": "1.9.1",
+    "ini": "7.0.0",
+    "@types/ini": "4.1.1"
+  }
+}

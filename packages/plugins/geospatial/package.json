@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/geospatial",
+  "version": "0.16.0",
+  "description": "In testing. Analyze geographic features and spatial relationships.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/geospatial"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@turf/turf": "7.5.1",
+    "proj4": "2.23.0"
+  }
+}

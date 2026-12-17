@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/process",
+  "version": "0.16.0",
+  "description": "In testing. Execute and manage external commands and processes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/process"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "execa": "10.2.1"
+  }
+}

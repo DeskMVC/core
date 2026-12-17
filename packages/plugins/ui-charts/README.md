@@ -1,12 +1,18 @@
 # React Charts
 
-Use `@deskmvc/ui-charts` in a DeskMVC React renderer to display line, bar, pie, and doughnut charts backed by Chart.js.
+Charts make trends and comparisons visible at a glance. Use this plugin in a DeskMVC React renderer to plot information such as monthly revenue or the share of tasks in each status. It provides line, bar, pie, and doughnut charts backed by Chart.js.
+
+## Why use it
+
+A report with monthly figures becomes easier to scan when a chart shows the trend directly. The same React view can retain a textual description or data table for readers who cannot use the canvas.
+
+## Install
 
 ```sh
 npm install @deskmvc/ui-charts
 ```
 
-## Basic usage
+## Usage
 
 Set a chart height and place the component inside your DeskMVC theme. Provide a short accessible label and an optional description, such as a data summary or a table.
 
@@ -29,6 +35,8 @@ export function RevenueChart() {
   });
 }
 ```
+
+The example displays three bars with heights of 18, 24, and 30. The accessible label and description explain the same trend to users who cannot see the canvas.
 
 `LineChart`, `BarChart`, `PieChart`, and `DoughnutChart` accept Chart.js data and options typed for their respective chart types. Keep data fetching and transformations in your app. Pass updated data and options as React props.
 

@@ -1,0 +1,29 @@
+{
+  "name": "@deskmvc/react-code-editor",
+  "version": "0.16.0",
+  "description": "In testing. Embed a full-featured source code editor.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/react-code-editor"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "monaco-editor": "0.58.0",
+    "@monaco-editor/react": "4.7.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

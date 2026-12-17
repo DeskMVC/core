@@ -1,0 +1,25 @@
+{
+  "name": "@deskmvc/telemetry",
+  "version": "0.16.0",
+  "description": "In testing. Collect and export application metrics and traces.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/telemetry"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@opentelemetry/sdk-node": "0.303.0",
+    "@opentelemetry/api": "1.10.0"
+  }
+}

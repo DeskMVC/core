@@ -1,0 +1,27 @@
+{
+  "name": "@deskmvc/barcode",
+  "version": "0.16.0",
+  "description": "In testing. Generate and decode barcodes and QR codes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/plugins/barcode"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "bwip-js": "4.11.4",
+    "@zxing/library": "0.23.0",
+    "@types/qrcode": "1.5.6"
+  }
+}
