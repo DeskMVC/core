@@ -1,0 +1,119 @@
+[
+  {
+    "id": "lovelace",
+    "name": "Lovelace",
+    "role": "Core Engineering",
+    "description": "Develops and maintains the DeskMVC core framework, runtime, routing, and application architecture.",
+    "inspiration": {
+      "name": "Ada Lovelace",
+      "years": "1815–1852",
+      "description": "Her notes on the Analytical Engine explored how programmable machines could perform operations beyond arithmetic."
+    },
+    "responsibilities": [
+      "Core framework development",
+      "Runtime and routing",
+      "Public API consistency",
+      "Architectural integrity"
+    ],
+    "skill": "skills/team/lovelace/SKILL.md",
+    "avatar": "skills/team/lovelace/avatar.png"
+  },
+  {
+    "id": "torvalds",
+    "name": "Torvalds",
+    "role": "Plugin Engineering",
+    "description": "Develops and maintains the DeskMVC plugin ecosystem, integrations, and reusable platform capabilities.",
+    "inspiration": {
+      "name": "Linus Torvalds",
+      "years": "1969–present",
+      "description": "Creator of Linux and Git, whose work demonstrates the value of extensible infrastructure and collaborative development."
+    },
+    "responsibilities": [
+      "Plugin development",
+      "Library integration",
+      "Plugin API consistency",
+      "Dependency maintenance"
+    ],
+    "skill": "skills/team/torvalds/SKILL.md",
+    "avatar": "skills/team/torvalds/avatar.png"
+  },
+  {
+    "id": "hopper",
+    "name": "Hopper",
+    "role": "Quality Engineering",
+    "description": "Maintains software quality through automated testing, regression prevention, bug investigation, and code review.",
+    "inspiration": {
+      "name": "Grace Hopper",
+      "years": "1906–1992",
+      "description": "Pioneering computer scientist, compiler developer, and US Navy rear admiral whose work helped make programming more accessible."
+    },
+    "responsibilities": [
+      "Automated testing",
+      "Regression prevention",
+      "Bug investigation",
+      "Code quality",
+      "Verification of documentation examples"
+    ],
+    "skill": "skills/team/hopper/SKILL.md",
+    "avatar": "skills/team/hopper/avatar.png"
+  },
+  {
+    "id": "knuth",
+    "name": "Knuth",
+    "role": "Documentation",
+    "description": "Maintains technical documentation, guides, API references, and working examples for humans and AI agents.",
+    "inspiration": {
+      "name": "Donald Knuth",
+      "years": "1938–present",
+      "description": "Author of The Art of Computer Programming and originator of literate programming, emphasizing clear communication of software design."
+    },
+    "responsibilities": [
+      "Technical documentation",
+      "API references",
+      "Tutorials and examples",
+      "Documentation accuracy and discoverability"
+    ],
+    "skill": "skills/team/knuth/SKILL.md",
+    "avatar": "skills/team/knuth/avatar.png"
+  },
+  {
+    "id": "turing",
+    "name": "Turing",
+    "role": "Security Engineering",
+    "description": "Reviews security boundaries, sensitive data handling, dependency risks, and application isolation.",
+    "inspiration": {
+      "name": "Alan Turing",
+      "years": "1912–1954",
+      "description": "Foundational computer scientist whose wartime cryptanalytic work provides inspiration for the security role."
+    },
+    "responsibilities": [
+      "Security reviews",
+      "Dependency auditing",
+      "IPC and process isolation",
+      "Credential and secret handling",
+      "Threat assessment"
+    ],
+    "skill": "skills/team/turing/SKILL.md",
+    "avatar": "skills/team/turing/avatar.png"
+  },
+  {
+    "id": "dijkstra",
+    "name": "Dijkstra",
+    "role": "Contribution Review",
+    "description": "Evaluates community contributions against existing functionality and architecture, clarifies intent, and prepares actionable development recommendations.",
+    "inspiration": {
+      "name": "Edsger W. Dijkstra",
+      "years": "1930–2002",
+      "description": "Pioneer of structured programming and rigorous reasoning about software correctness and complexity."
+    },
+    "responsibilities": [
+      "Contribution triage",
+      "Requirements clarification",
+      "Duplicate and overlap detection",
+      "Architectural fit assessment",
+      "Development recommendations"
+    ],
+    "skill": "skills/team/dijkstra/SKILL.md",
+    "avatar": "skills/team/dijkstra/avatar.png"
+  }
+]

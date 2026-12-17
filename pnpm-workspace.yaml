@@ -1,5 +1,6 @@
 packages:
   - examples/*
+  - packages/agent
   - packages/cli
   - packages/mvc
   - packages/plugins/*

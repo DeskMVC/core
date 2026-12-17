@@ -1,0 +1,24 @@
+{
+  "name": "@deskmvc/agent",
+  "version": "0.16.0",
+  "description": "DeskMVC engineering team roles, skills, and a provider-independent agent harness.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeskMVC/core.git",
+    "directory": "packages/agent"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src",
+    "skills",
+    "team.json"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./team.json": "./team.json"
+  }
+}
