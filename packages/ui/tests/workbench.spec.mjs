@@ -80,6 +80,24 @@ test("select pickers and dropdown menus open toward the available space", async 
   }
 });
 
+test("icons accept runtime Lucide names and keep legacy aliases", async ({ page }) => {
+  await preview(page, "DynamicIcon");
+  const name = page.getByRole("textbox", { name: "Icon name" });
+  await expect(page.locator("svg.lucide-rocket")).toBeVisible();
+  await name.fill("calendar-days");
+  await expect(page.locator("svg.lucide-calendar-days")).toBeVisible();
+  await name.fill("file");
+  await expect(page.locator("svg.lucide-file")).toBeVisible();
+  await name.fill("not-an-icon");
+  await expect(page.locator("svg.lucide-circle-question-mark")).toBeVisible();
+
+  await preview(page, "Icon");
+  await name.fill("file");
+  await expect(page.locator("svg.lucide-file-text")).toBeVisible();
+  await name.fill("cloud-download");
+  await expect(page.locator("svg.lucide-cloud-download")).toBeVisible();
+});
+
 test("all registered components can open their preview without runtime errors", async ({ page }) => {
   test.setTimeout(60_000);
   const errors = [];

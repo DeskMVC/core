@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/logging",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Manage structured application logs.",
   "license": "MIT",
   "repository": {

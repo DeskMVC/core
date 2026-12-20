@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/mistral",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Integrate Mistral language models.",
   "license": "MIT",
   "repository": {

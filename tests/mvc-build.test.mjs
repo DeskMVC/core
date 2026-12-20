@@ -34,14 +34,19 @@ test("renderer entry resolves views and composes the closest layout with each ro
   const AppLayout = () => null;
   const SharedLayout = () => null;
   const PostsLayout = () => null;
+  const ScreensLayout = () => null;
+  const ServerLayout = () => null;
   const Home = () => null;
   const Post = () => null;
+  const Settings = () => null;
+  const Servers = () => null;
   const fixtures = new Map([
     ["@project/app/styles.css", {}],
     ["@project/app/Layout.tsx", { "/app/Layout.tsx": AppLayout }],
-    ["@project/app/controllers/Layout.tsx", { "/app/controllers/Layout.tsx": SharedLayout }],
-    ["@project/app/controllers/*/Layout.tsx", { "/app/controllers/posts/Layout.tsx": PostsLayout }],
-    ["@project/app/controllers/*/*.tsx", { "/app/controllers/index/index.tsx": Home, "/app/controllers/posts/edit.tsx": Post }],
+    ["@project/app/controllers/**/Layout.tsx", { "/app/controllers/Layout.tsx": SharedLayout, "/app/controllers/posts/Layout.tsx": PostsLayout,
+      "/app/controllers/screens/Layout.tsx": ScreensLayout, "/app/controllers/screens/servers/Layout.tsx": ServerLayout }],
+    ["@project/app/controllers/**/*.tsx", { "/app/controllers/index/index.tsx": Home, "/app/controllers/posts/edit.tsx": Post,
+      "/app/controllers/screens/settings/index.tsx": Settings, "/app/controllers/screens/servers/index.tsx": Servers }],
   ]);
   const calls = [];
   globalThis.testRendererGlob = pattern => {
@@ -73,26 +78,32 @@ test("renderer entry resolves views and composes the closest layout with each ro
     delete globalThis.document;
   });
   await import(entry.href);
-  assert.equal(calls.length, 5);
-  assert.deepEqual(calls[4], ["@project/app/controllers/*/*.tsx", "!@project/app/controllers/*/Layout.tsx"]);
+  assert.equal(calls.length, 4);
+  assert.deepEqual(calls[3], ["@project/app/controllers/**/*.tsx", "!@project/app/controllers/**/Layout.tsx"]);
   const [target, options] = mountApp.mock.calls[0].arguments;
   assert.equal(target, container);
   assert.equal(options.resolveView("/"), Home);
   assert.equal(options.resolveView("/posts/edit?a=1"), Post);
+  assert.equal(options.resolveView("/screens/settings"), Settings);
+  assert.equal(options.resolveView("/screens/servers"), Servers);
   const view = { type: Post };
   const post = options.render({ path: "/posts/edit", status: "ready", view });
   assert.equal(post.type, PostsLayout);
   assert.equal(post.props.children, view);
+  assert.equal(options.render({ path: "/screens/settings", status: "ready", view }).type, ScreensLayout);
+  assert.equal(options.render({ path: "/screens/servers", status: "ready", view }).type, ServerLayout);
   const missing = options.render({ path: "/missing", status: "not-found" });
   assert.equal(missing.type, SharedLayout);
   assert.equal(missing.props.children.props.children, "Page unavailable.");
   const error = options.render({ path: "/invalid/route/extra", status: "error" });
   assert.equal(error.type, AppLayout);
   assert.equal(error.props.children.props.role, "alert");
-  fixtures.set("@project/app/controllers/Layout.tsx", {});
+  fixtures.set("@project/app/controllers/**/Layout.tsx", { "/app/controllers/posts/Layout.tsx": PostsLayout,
+    "/app/controllers/screens/Layout.tsx": ScreensLayout });
   await import(`${entry.href}?no-shared-layout`);
   const [, fallback] = mountApp.mock.calls[1].arguments;
   assert.equal(fallback.render({ path: "/", status: "ready", view }).type, AppLayout);
+  assert.equal(fallback.render({ path: "/screens/servers", status: "ready", view }).type, ScreensLayout);
   fixtures.set("@project/app/Layout.tsx", {});
   await import(`${entry.href}?no-layout`);
   const [, bare] = mountApp.mock.calls[2].arguments;

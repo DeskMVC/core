@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
-import { Avatar, Code, Heading, Icon, Markdown } from "./content";
+import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { Code, Heading, Icon, Markdown } from "./content";
 import { Button, Checkbox, FileInput, FormField, Input, Select, Textarea, type Option } from "./controls";
 import { SplitPane } from "./layout";
 import { Sidebar, TreeView, type TreeItem } from "./navigation";
@@ -13,6 +13,28 @@ export function Panel({ children, header, footer }: Children & { header?: ReactN
 /** A panel title with adjacent actions. */
 export function PanelHeader({ title, actions }: { title: string; actions?: ReactNode }) {
   return <header className="ui-panel-header"><Heading level={3}>{title}</Heading>{actions}</header>;
+}
+/** A compact collapsible panel section with independent header actions. */
+export function CollapsibleSection({ title, children, actions, open, defaultOpen = true, onOpenChange }: Children & {
+  title: string; actions?: ReactNode; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void;
+}) {
+  const id = useId();
+  const [expanded, setExpanded] = useState(defaultOpen);
+  const isOpen = open ?? expanded;
+  function toggle() {
+    if (open === undefined) setExpanded(!isOpen);
+    onOpenChange?.(!isOpen);
+  }
+  return <section className="ui-collapsible-section" aria-labelledby={`${id}-title`}>
+    <header className="ui-collapsible-header">
+      <h3><button className="ui-collapsible-toggle" type="button" id={`${id}-title`}
+        aria-expanded={isOpen} aria-controls={`${id}-body`} onClick={toggle}>
+        <Icon name="chevron" size="sm" /><span>{title}</span>
+      </button></h3>
+      {actions != null && <div className="ui-collapsible-actions">{actions}</div>}
+    </header>
+    <div className="ui-collapsible-body" id={`${id}-body`} hidden={!isOpen}>{children}</div>
+  </section>;
 }
 /** Groups commands and supports arrow-key movement between them. */
 export function Toolbar({ children, label = "Toolbar" }: Children & { label?: string }) {
@@ -131,17 +153,26 @@ export function MarkdownEditor({ value, onChange }: { value: string; onChange: (
 
 export type Message = { id: string; role: "user" | "assistant" | "system"; content: string; author?: string };
 /** An accessible chat transcript with an optional composer. */
-export function Chat({ messages, children, label = "Conversation" }: Children & { messages: readonly Message[]; label?: string }) {
+export function Chat({ messages, children, label = "Conversation", afterMessages, renderMessage, scrollKey = messages }:
+  Children & {
+    messages: readonly Message[];
+    label?: string;
+    afterMessages?: ReactNode;
+    renderMessage?: (message: Message) => ReactNode;
+    scrollKey?: readonly Message[] | string | number;
+  }) {
   const log = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [messages]);
+  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [scrollKey]);
   return <div className="ui-chat"><div ref={log} className="ui-chat-log" role="log" aria-label={label} tabIndex={0}>
-    {messages.map(message => <ChatMessage key={message.id} {...message} />)}
+    {messages.map(message => renderMessage
+      ? <Fragment key={message.id}>{renderMessage(message)}</Fragment>
+      : <ChatMessage key={message.id} {...message} />)}
+    {afterMessages}
   </div>{children}</div>;
 }
-/** A chat message with a role label and safe Markdown formatting. */
+/** A compact chat message with a user bubble, inline assistant content, and safe Markdown formatting. */
 export function ChatMessage({ role, content, author = role }: Omit<Message, "id">) {
-  return <article className="ui-message" data-role={role}><header><Avatar name={author} size="sm" />
-    <strong>{author}</strong></header><Markdown source={content} /></article>;
+  return <article className="ui-message" data-role={role} aria-label={author}><Markdown source={content} /></article>;
 }
 /** An expanding prompt composer with an optional toolbar. Enter sends and Shift+Enter inserts a newline. */
 export function PromptInput({
@@ -166,7 +197,7 @@ export function PromptInput({
       }} />
     <div className="ui-prompt-actions">
       {toolbar != null && <Toolbar label="Prompt actions">{toolbar}</Toolbar>}
-      <button className="ui-button ui-icon-button" data-variant="primary" type="submit"
+      <button className="ui-icon-button" type="submit"
         aria-label="Send" title="Send" disabled={blocked || loading} aria-busy={loading || undefined}>
         {loading ? <span className="ui-spinner" aria-hidden="true" /> : <Icon name="send" />}
       </button>

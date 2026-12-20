@@ -9,7 +9,7 @@ import {
 import { createRoot } from "react-dom/client";
 
 import type { ActionResult } from "./dispatch.ts";
-import { parseRoute } from "./route.ts";
+import { controllerDirectory, controllerRelativeFile, parseRoute } from "./route.ts";
 
 export type { Json, Request, Response } from "./dispatch.ts";
 
@@ -39,12 +39,13 @@ export function navigate(path: string) {
 
 export function createViewResolver(modules: Record<string, unknown>) {
   const views = new Map(Object.entries(modules).map(([file, View]) => [
-    file.split("/").slice(-2).join("/").slice(0, -".tsx".length),
+    controllerRelativeFile(file).slice(0, -".tsx".length),
     View as ComponentType<object>,
   ]));
+  const controllers = new Set(Object.keys(modules).map(controllerDirectory));
 
   return (path: string) => {
-    const target = parseRoute(path);
+    const target = parseRoute(path, name => controllers.has(name));
     if (target) return views.get(`${target.controller}/${target.action}`);
   };
 }

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/cloudflare",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Manage Cloudflare services and resources.",
   "license": "MIT",
   "repository": {

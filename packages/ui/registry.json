@@ -807,46 +807,30 @@
           "type": "string",
           "required": true,
           "default": null
+        },
+        {
+          "name": "links",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "true"
         }
       ],
       "composition": "Pass Markdown source. HTML in the source stays inert.",
       "example": "() => <UI.Markdown source={\"## Release notes\\n\\n- **Keyboard** navigation\\n- Inline `code`\"} />"
     },
     {
-      "name": "Icon",
+      "name": "DynamicIcon",
       "category": "Content",
-      "description": "Renders a built-in symbol at the requested size.",
+      "description": "Renders any Lucide icon by its kebab-case name, including names supplied at runtime.",
       "properties": [
         {
           "name": "name",
-          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\"",
+          "type": "string",
           "required": true,
-          "allowedValues": [
-            "warning",
-            "add",
-            "close",
-            "search",
-            "menu",
-            "more",
-            "file",
-            "folder",
-            "chevron",
-            "back",
-            "check",
-            "settings",
-            "code",
-            "terminal",
-            "chat",
-            "panel",
-            "grid",
-            "info",
-            "trash",
-            "upload",
-            "download",
-            "refresh",
-            "send",
-            "chart"
-          ],
           "default": null
         },
         {
@@ -868,7 +852,39 @@
         }
       ],
       "composition": "Place in a layout primitive or semantic content surface inside Theme.",
-      "example": "p => <UI.Icon name=\"settings\" size={p.size} label={p.label} />"
+      "example": "p => <UI.DynamicIcon name={p.value} size={p.size} label={p.label} />"
+    },
+    {
+      "name": "Icon",
+      "category": "Content",
+      "description": "Renders a DeskMVC icon alias or any Lucide icon by name.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "Size | undefined",
+          "required": false,
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "\"md\""
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Place in a layout primitive or semantic content surface inside Theme.",
+      "example": "p => <UI.Icon name={p.value} size={p.size} label={p.label} />"
     },
     {
       "name": "Badge",
@@ -1013,34 +1029,8 @@
       "properties": [
         {
           "name": "icon",
-          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\"",
+          "type": "string",
           "required": true,
-          "allowedValues": [
-            "warning",
-            "add",
-            "close",
-            "search",
-            "menu",
-            "more",
-            "file",
-            "folder",
-            "chevron",
-            "back",
-            "check",
-            "settings",
-            "code",
-            "terminal",
-            "chat",
-            "panel",
-            "grid",
-            "info",
-            "trash",
-            "upload",
-            "download",
-            "refresh",
-            "send",
-            "chart"
-          ],
           "default": null
         },
         {
@@ -2669,34 +2659,8 @@
         },
         {
           "name": "icon",
-          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\" | undefined",
+          "type": "string | undefined",
           "required": false,
-          "allowedValues": [
-            "warning",
-            "add",
-            "close",
-            "search",
-            "menu",
-            "more",
-            "file",
-            "folder",
-            "chevron",
-            "back",
-            "check",
-            "settings",
-            "code",
-            "terminal",
-            "chat",
-            "panel",
-            "grid",
-            "info",
-            "trash",
-            "upload",
-            "download",
-            "refresh",
-            "send",
-            "chart"
-          ],
           "default": null
         },
         {
@@ -2712,7 +2676,7 @@
     {
       "name": "TreeView",
       "category": "Navigation",
-      "description": "A hierarchy with keyboard-operable disclosure and selectable leaves.",
+      "description": "A hierarchy with independently selectable labels and keyboard-operable chevron handles.",
       "properties": [
         {
           "name": "items",
@@ -2737,9 +2701,21 @@
           "type": "((id: string) => void) | undefined",
           "required": false,
           "default": null
+        },
+        {
+          "name": "onLabelClick",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onHandleClick",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": null
         }
       ],
-      "composition": "Use stable item IDs. Nodes with children render expandable disclosures.",
+      "composition": "Use stable item IDs. Labels select nodes and chevron handles expand or collapse branches. onSelect fires for both; onLabelClick and onHandleClick distinguish the targets.",
       "example": "p => <UI.TreeView items={files} label={p.label} selected={p.value} onSelect={p.setValue} />"
     },
     {
@@ -2832,6 +2808,22 @@
           "name": "items",
           "type": "readonly MenuItem[]",
           "required": true,
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
           "default": null
         }
       ],
@@ -3280,34 +3272,8 @@
         },
         {
           "name": "icon",
-          "type": "\"warning\" | \"add\" | \"close\" | \"search\" | \"menu\" | \"more\" | \"file\" | \"folder\" | \"chevron\" | \"back\" | \"check\" | \"settings\" | \"code\" | \"terminal\" | \"chat\" | \"panel\" | \"grid\" | \"info\" | \"trash\" | \"upload\" | \"download\" | \"refresh\" | \"send\" | \"chart\" | undefined",
+          "type": "string | undefined",
           "required": false,
-          "allowedValues": [
-            "warning",
-            "add",
-            "close",
-            "search",
-            "menu",
-            "more",
-            "file",
-            "folder",
-            "chevron",
-            "back",
-            "check",
-            "settings",
-            "code",
-            "terminal",
-            "chat",
-            "panel",
-            "grid",
-            "info",
-            "trash",
-            "upload",
-            "download",
-            "refresh",
-            "send",
-            "chart"
-          ],
           "default": null
         },
         {
@@ -3367,6 +3333,59 @@
       ],
       "composition": "Compose in ApplicationShell or Panel. Supply host data and operations as props.",
       "example": "p => <UI.PanelHeader title={p.label} actions={<UI.IconButton icon=\"more\" label=\"More actions\" />} />"
+    },
+    {
+      "name": "CollapsibleSection",
+      "category": "Workspace",
+      "description": "A compact collapsible panel section with independent header actions.",
+      "properties": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "open",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": null
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "true"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void) | undefined",
+          "required": false,
+          "default": null
+        }
+      ],
+      "composition": "Group tool or sidebar content under a clickable heading. Header actions remain available when collapsed. Use open/onOpenChange for controlled expansion or defaultOpen for independent state.",
+      "example": "p => <UI.CollapsibleSection title={p.label} actions={<UI.IconButton icon=\"add\" label=\"Add item\" onClick={() => p.notify(\"Add item\")} />}>\n    <UI.NavigationItem icon=\"file\">Project notes</UI.NavigationItem>\n    <UI.NavigationItem icon=\"folder\">Resources</UI.NavigationItem>\n  </UI.CollapsibleSection>"
     },
     {
       "name": "Toolbar",
@@ -3592,6 +3611,24 @@
           "type": "string | undefined",
           "required": false,
           "default": "\"Conversation\""
+        },
+        {
+          "name": "afterMessages",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "renderMessage",
+          "type": "((message: Message) => ReactNode) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "scrollKey",
+          "type": "string | number | readonly Message[] | undefined",
+          "required": false,
+          "default": "messages"
         }
       ],
       "composition": "Provide message data and compose PromptInput as the optional child.",
@@ -3600,7 +3637,7 @@
     {
       "name": "ChatMessage",
       "category": "Workspace",
-      "description": "A chat message with a role label and safe Markdown formatting.",
+      "description": "A compact chat message with a user bubble, inline assistant content, and safe Markdown formatting.",
       "properties": [
         {
           "name": "role",

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/gemini",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Integrate Google Gemini models.",
   "license": "MIT",
   "repository": {

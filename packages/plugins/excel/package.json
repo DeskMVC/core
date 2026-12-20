@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/excel",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Read, create, and edit Excel .xlsx workbooks from a DeskMVC main-process model.",
   "license": "MIT",
   "repository": {

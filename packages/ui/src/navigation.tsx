@@ -23,15 +23,39 @@ export function NavigationItem({ children, selected, disabled, icon, onClick }: 
 }
 
 export type TreeItem = { id: string; label: string; icon?: IconName; children?: readonly TreeItem[] };
-/** A hierarchy with keyboard-operable disclosure and selectable leaves. */
-export function TreeView({ items, label = "Tree", selected, onSelect }: {
+/** A hierarchy with independently selectable labels and keyboard-operable chevron handles. */
+export function TreeView({ items, label = "Tree", selected, onSelect, onLabelClick, onHandleClick }: {
   items: readonly TreeItem[]; label?: string; selected?: string; onSelect?: (id: string) => void;
+  onLabelClick?: (id: string) => void; onHandleClick?: (id: string) => void;
 }) {
-  function branch(nodes: readonly TreeItem[]) {
-    return <ul className="ui-tree">{nodes.map(node => <li key={node.id}>
-      {node.children ? <details><summary><Icon name={node.icon ?? "folder"} />{node.label}</summary>{branch(node.children)}</details>
-        : <NavigationItem icon={node.icon} selected={selected === node.id} onClick={() => onSelect?.(node.id)}>{node.label}</NavigationItem>}
-    </li>)}</ul>;
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+
+  function toggle(id: string) {
+    setExpanded(previous => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+    onHandleClick?.(id);
+    onSelect?.(id);
+  }
+
+  function branch(nodes: readonly TreeItem[], hidden = false) {
+    return <ul className="ui-tree" hidden={hidden}>{nodes.map(node => {
+      const open = expanded.has(node.id);
+      return <li key={node.id}>
+        <div className="ui-tree-row">
+          {node.children ? <button className="ui-icon-button ui-tree-handle" type="button" aria-expanded={open}
+            aria-label={`${open ? "Collapse" : "Expand"} ${node.label}`} title={`${open ? "Collapse" : "Expand"} ${node.label}`}
+            onClick={() => toggle(node.id)}><Icon name="chevron" size="sm" /></button>
+            : <span className="ui-tree-handle" aria-hidden="true" />}
+          <NavigationItem icon={node.icon ?? (node.children ? "folder" : undefined)} selected={selected === node.id}
+            onClick={() => { onLabelClick?.(node.id); onSelect?.(node.id); }}>{node.label}</NavigationItem>
+        </div>
+        {node.children && branch(node.children, !open)}
+      </li>;
+    })}</ul>;
   }
   return <div role="group" aria-label={label}>{branch(items)}</div>;
 }

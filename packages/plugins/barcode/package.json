@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/barcode",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Generate and decode barcodes and QR codes.",
   "license": "MIT",
   "repository": {

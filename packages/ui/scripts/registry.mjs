@@ -36,10 +36,11 @@ const groups = {
   shell: ["Shell", "Wrap with Theme. Supply only the regions the app needs and use a unique layoutKey for persistence."],
 };
 const specific = {
+  CollapsibleSection: "Group tool or sidebar content under a clickable heading. Header actions remain available when collapsed. Use open/onOpenChange for controlled expansion or defaultOpen for independent state.",
   Form: "Compose with FormField and a Button with type=submit. Submit returns FormData.",
   FormField: "Wrap one control. Input-family controls and Textarea use the label and validation context automatically.",
   ButtonGroup: "Use Button or IconButton children.",
-  TreeView: "Use stable item IDs. Nodes with children render expandable disclosures.",
+  TreeView: "Use stable item IDs. Labels select nodes and chevron handles expand or collapse branches. onSelect fires for both; onLabelClick and onHandleClick distinguish the targets.",
   Tabs: "Supply a stable ID per tab and optionally a React panel as content.",
   DataGrid: "Set sortValue for sortable columns and provide selected/onSelect for single selection.",
   CodeEditor: "Supply controlled source and onChange for editing. Use Shift+Tab to leave the editor.",

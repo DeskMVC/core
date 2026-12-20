@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/formatter",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Format source code and structured documents.",
   "license": "MIT",
   "repository": {

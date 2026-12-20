@@ -2,7 +2,8 @@ const { ipcRenderer } = require("electron");
 
 window.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("form");
-  const input = document.querySelector("input");
+  const input = document.querySelector("#secret");
+  const global = document.querySelector("#global");
   const save = document.querySelector('button[type="submit"]');
   const cancel = document.querySelector('button[type="button"]');
   const error = document.querySelector('[role="alert"]');
@@ -16,11 +17,11 @@ window.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     if (save.disabled) return;
     error.textContent = "";
-    input.disabled = save.disabled = cancel.disabled = true;
-    const saved = await ipcRenderer.invoke("desk-mvc:save-secret", input.value).catch(() => false);
+    input.disabled = global.disabled = save.disabled = cancel.disabled = true;
+    const saved = await ipcRenderer.invoke("desk-mvc:save-secret", input.value, global.checked).catch(() => false);
     if (saved) return;
     error.textContent = "Could not save the secret to the system keychain.";
-    input.disabled = save.disabled = cancel.disabled = false;
+    input.disabled = global.disabled = save.disabled = cancel.disabled = false;
     input.focus();
   });
 });

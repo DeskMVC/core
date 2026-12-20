@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-opensearch",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Connect to OpenSearch search and analytics clusters.",
   "license": "MIT",
   "repository": {

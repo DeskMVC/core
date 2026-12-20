@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-elasticsearch",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Search, index and analyze structured and unstructured data.",
   "license": "MIT",
   "repository": {

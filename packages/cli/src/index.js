@@ -10,6 +10,7 @@ const cli = new Command().name("deskmvc").description("DeskMVC development comma
 cli.command("new [my-project]")
   .description("Create a new app from the blank starter or an example")
   .option("-t, --template <template>", "Use a template without showing the picker")
+  .option("-o, --out <directory>", "Create the project inside this directory")
   .action(newProject);
 
 cli.command("example")

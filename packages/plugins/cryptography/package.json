@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/cryptography",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Provide standard encryption, hashing and signing operations.",
   "license": "MIT",
   "repository": {

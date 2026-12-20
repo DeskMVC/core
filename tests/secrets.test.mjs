@@ -9,9 +9,8 @@ test("desktop actions resume after a keychain save and share a prompt for the sa
   let unavailable = false;
   class AsyncEntry {
     constructor(service, key, options) {
-      assert.equal(service, "test-app");
       assert.equal(options.linux.store, "secret-service");
-      this.key = key;
+      this.key = JSON.stringify([service, key]);
     }
     async getPassword() {
       if (unavailable) throw new Error("Keychain locked");
@@ -30,7 +29,7 @@ test("desktop actions resume after a keychain save and share a prompt for the sa
     if (key === "cancel") throw new SecretCancelledError();
     promptOpened.resolve();
     const value = await userInput.promise;
-    await save(value);
+    await save(value, false);
     return value;
   });
   const withSecrets = createSecretScope(() => "test-app");
@@ -50,6 +49,7 @@ test("desktop actions resume after a keychain save and share a prompt for the sa
   await promptOpened.promise;
   assert.equal(frame.send.mock.callCount(), 0);
   assert.equal(prompt.mock.callCount(), 1);
+
   userInput.resolve("test value");
   for (const result of await Promise.all([first, second, dispatch({ senderFrame: frame }, 3, "/")])) {
     assert.deepEqual(result.result.props, { ready: true });
@@ -57,6 +57,20 @@ test("desktop actions resume after a keychain save and share a prompt for the sa
   const freshScope = createSecretScope(() => "test-app");
   assert.equal(await freshScope(prompt, () => getSecret("api-key")), "test value");
   assert.equal(prompt.mock.callCount(), 1);
+
+  const otherApp = createSecretScope(() => "other-app");
+  const saveGlobal = t.mock.fn(async (_key, save) => {
+    await save("shared value", true);
+    return "shared value";
+  });
+  assert.equal(await otherApp(saveGlobal, () => getSecret("api-key")), "shared value");
+  assert.equal(saveGlobal.mock.callCount(), 1);
+  assert.equal(await freshScope(prompt, () => getSecret("api-key")), "shared value");
+  assert.equal(await createSecretScope(() => "third-app")(prompt, () => getSecret("api-key")), "shared value");
+  assert.equal(prompt.mock.callCount(), 1);
+  assert.equal(saved.get(JSON.stringify(["test-app", "api-key"])), "test value");
+  assert.equal(saved.get(JSON.stringify(["DeskMVC/Global", "api-key"])), "shared value");
+  assert.equal(saved.has(JSON.stringify(["other-app", "api-key"])), false);
 
   await assert.rejects(withSecrets(prompt, () => getSecret("cancel")), SecretCancelledError);
   await assert.rejects(withSecrets(prompt, () => getSecret("cancel")), SecretCancelledError);
@@ -120,16 +134,18 @@ test("the secret dialog validates its sender, retries failed saves, and handles 
 
   const [, submit] = window.webContents.ipc.handle.mock.calls[0].arguments;
   const event = { senderFrame: window.webContents.mainFrame };
-  assert.equal(await submit({}, "test value"), false);
-  for (const invalid of [null, "", "x\0y"]) assert.equal(await submit(event, invalid), false);
-  assert.equal(await submit(event, "test value"), false);
-  const retry = submit(event, "test value");
-  assert.equal(await submit(event, "another value"), false);
+  assert.equal(await submit({}, "test value", true), false);
+  for (const invalid of [null, "", "x\0y"]) assert.equal(await submit(event, invalid, false), false);
+  for (const invalid of [undefined, "true", 1]) assert.equal(await submit(event, "test value", invalid), false);
+  assert.equal(await submit(event, "test value", false), false);
+  const retry = submit(event, "test value", true);
+  assert.equal(await submit(event, "another value", true), false);
   window.emit("close", { preventDefault });
   assert.equal(preventDefault.mock.callCount(), 2);
   saving.resolve();
   assert.equal(await retry, true);
   assert.equal(await result, "test value");
+  assert.deepEqual(save.mock.calls.map(call => call.arguments), [["test value", false], ["test value", true]]);
   assert.equal(window.isDestroyed(), true);
 
   const cancelled = promptForSecret(sender, "key", save);
@@ -168,10 +184,12 @@ test("the masked prompt keeps the value masked while saving and allows retry", a
   await import("../packages/mvc/src/secret-prompt.cjs");
   window.dispatchEvent(new window.Event("DOMContentLoaded"));
   const input = document.querySelector("input");
+  const global = document.querySelector("#global");
   const form = document.querySelector("form");
   const error = document.querySelector('[role="alert"]');
   assert.equal(document.querySelector("bdi").textContent, "<token>");
   assert.equal(input.type, "password");
+  assert.equal(global.checked, false);
   const submit = () => form.dispatchEvent(new window.Event("submit", { cancelable: true }));
   const escape = () => document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
   const close = t.mock.method(window, "close", () => {});
@@ -187,19 +205,24 @@ test("the masked prompt keeps the value masked while saving and allows retry", a
   submit();
   escape();
   assert.equal(input.disabled, true);
+  assert.equal(global.disabled, true);
   assert.equal(close.mock.callCount(), 2);
   assert.equal(invoke.mock.callCount(), 1);
-  assert.deepEqual(invoke.mock.calls[0].arguments, ["desk-mvc:save-secret", "test value"]);
+  assert.deepEqual(invoke.mock.calls[0].arguments, ["desk-mvc:save-secret", "test value", false]);
   failed.reject(new Error("IPC unavailable"));
   await new Promise(setImmediate);
   assert.match(error.textContent, /Could not save/);
   assert.equal(input.disabled, false);
+  assert.equal(global.disabled, false);
   assert.equal(document.activeElement, input);
 
   invoke.mock.mockImplementationOnce(async () => true);
+  global.checked = true;
   submit();
   await new Promise(setImmediate);
   assert.equal(error.textContent, "");
   assert.equal(input.disabled, true);
+  assert.equal(global.disabled, true);
+  assert.deepEqual(invoke.mock.calls[1].arguments, ["desk-mvc:save-secret", "test value", true]);
   close.mock.restore();
 });

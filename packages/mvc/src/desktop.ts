@@ -8,14 +8,14 @@ export async function discoverControllers(projectRoot: string) {
   const entries: [string, Controller][] = [];
   const directory = join(projectRoot, "app", "controllers");
 
-  for await (const file of glob("*/*.controller.ts", { cwd: directory })) {
+  for await (const file of glob("**/*.controller.ts", { cwd: directory })) {
     const name = basename(dirname(file));
     if (basename(file) !== `${name}.controller.ts`) continue;
     const module = await import(pathToFileURL(join(directory, file)).href);
     if (typeof module.default !== "function" || !module.default.prototype) {
       throw new Error(`Expected a default-exported controller class in ${file}.`);
     }
-    entries.push([name, module.default]);
+    entries.push([dirname(file).replaceAll("\\", "/"), module.default]);
   }
 
   return Object.fromEntries(entries);

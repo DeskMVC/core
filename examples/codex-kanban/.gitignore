@@ -1,0 +1,7 @@
+/data/board.json
+/data/chat.jsonl
+/data/settings.json
+/data/.*.tmp
+dist/
+/data/task-list/
+/projects/

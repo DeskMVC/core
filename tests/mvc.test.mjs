@@ -16,16 +16,31 @@ test("routes default to index and preserve query strings", () => {
     controller: "posts", action: "edit", query: "name=a?b",
   });
   assert.equal(parseRoute("/posts/edit/extra"), undefined);
+  const exists = name => ["screens/settings", "screens/servers", "api/chat"].includes(name);
+  assert.deepEqual(parseRoute("/screens/settings?project=a", exists), {
+    controller: "screens/settings", action: "index", query: "project=a",
+  });
+  assert.deepEqual(parseRoute("/api/chat/send", exists), {
+    controller: "api/chat", action: "send", query: undefined,
+  });
+  assert.equal(parseRoute("/screens/settings/save/extra", exists), undefined);
 });
 
 test("view resolution uses controller and action filenames", () => {
   const home = () => null;
   const edit = () => null;
-  const resolve = createViewResolver({ "/app/index/index.tsx": home, "/app/posts/edit.tsx": edit });
+  const settings = () => null;
+  const serverEdit = () => null;
+  const resolve = createViewResolver({ "/app/index/index.tsx": home, "/app/posts/edit.tsx": edit,
+    "/app/controllers/screens/settings/index.tsx": settings,
+    "/app/controllers/screens/servers/edit.tsx": serverEdit });
   assert.equal(resolve("/"), home);
   assert.equal(resolve("/posts/edit?id=1"), edit);
   assert.equal(resolve("/posts"), undefined);
   assert.equal(resolve("/posts/edit/extra"), undefined);
+  assert.equal(resolve("/screens/settings?project=a"), settings);
+  assert.equal(resolve("/screens/servers/edit"), serverEdit);
+  assert.equal(resolve("/screens/servers"), undefined);
 });
 
 test("dispatch awaits each action, creates fresh controllers, and streams views", async () => {
@@ -146,9 +161,23 @@ test("discoverControllers loads only matching controller files", async (t) => {
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, "posts.controller.ts"), "export default class Posts {}");
   await writeFile(join(directory, "ignored.controller.ts"), "throw new Error('must not import');");
+  const nested = join(root, "app", "controllers", "screens", "posts");
+  await mkdir(nested, { recursive: true });
+  await writeFile(join(nested, "posts.controller.ts"), `export default class ScreenPosts {
+    indexAction(_req, res) { res.send({ title: "Posts screen" }); }
+    saveAction(req, res) { res.json(req.body); }
+  }`);
   const controllers = await discoverControllers(root);
-  assert.deepEqual(Object.keys(controllers), ["posts"]);
+  assert.deepEqual(Object.keys(controllers).sort(), ["posts", "screens/posts"]);
   assert.equal(controllers.posts.name, "Posts");
+  assert.equal(controllers["screens/posts"].name, "ScreenPosts");
+  const results = [];
+  await dispatch(controllers, "/screens/posts", undefined, result => results.push(result));
+  await dispatch(controllers, "/screens/posts/save", { id: 4 }, result => results.push(result));
+  assert.deepEqual(results, [
+    { kind: "view", props: { title: "Posts screen" } },
+    { kind: "json", data: { id: 4 } },
+  ]);
 });
 
 test("discoverControllers rejects invalid default exports", async (t) => {

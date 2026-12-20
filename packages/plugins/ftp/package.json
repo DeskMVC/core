@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/ftp",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Transfer files using FTP and FTPS.",
   "license": "MIT",
   "repository": {

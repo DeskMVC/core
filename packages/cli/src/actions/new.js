@@ -3,7 +3,7 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import chalk from "chalk";
 import inquirer from "inquirer";
-import { copyExample, listExamples, projectExamples, readManifest, starter, writeManifest } from "../templates.js";
+import { copyExample, copyPluginIndex, listExamples, projectExamples, readManifest, starter, writeManifest } from "../templates.js";
 
 const displayNames = { db: "DB", sqlite: "SQLite", ui: "UI" };
 
@@ -16,7 +16,7 @@ function validateName(name) {
   return true;
 }
 
-export async function newProject(name, { template }) {
+export async function newProject(name, { template, out }) {
   console.log(chalk.bold.cyan("Welcome to DeskMVC!"));
 
   const examples = await projectExamples();
@@ -55,7 +55,9 @@ export async function newProject(name, { template }) {
   const validName = validateName(name);
   if (validName !== true) throw new Error(validName);
 
-  const directory = resolve(name);
+  const parent = resolve(out ?? ".");
+  const directory = resolve(parent, name);
+  if (out !== undefined) await mkdir(parent, { recursive: true });
   try {
     await mkdir(directory);
   } catch (error) {
@@ -72,7 +74,9 @@ export async function newProject(name, { template }) {
     } else {
       ({ manifest, ignore } = await copyExample(examples, template, directory));
       await cp(resolve(starter, "desktop.mjs"), resolve(directory, "desktop.mjs"));
+      await cp(resolve(starter, ".agents"), resolve(directory, ".agents"), { recursive: true });
     }
+    await copyPluginIndex(examples, directory);
     await writeManifest(directory, { ...manifest, name });
     await writeFile(resolve(directory, ".gitignore"), `node_modules/\ndist/\n${ignore}`);
   } catch (error) {
@@ -80,7 +84,7 @@ export async function newProject(name, { template }) {
     throw error;
   }
 
-  console.log(chalk.green(`Created ${name}.`));
+  console.log(chalk.green(`Created ${directory}.`));
   // pnpm exports its settings and mangled scope registry keys into script environments.
   // npm reads scoped registries from .npmrc and warns about those inherited keys.
   const pnpmConfig = /^npm_config_(?:verify[-_]deps[-_]before[-_]run|_[\w-]+[-_]registry)$/i;

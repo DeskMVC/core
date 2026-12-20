@@ -24,7 +24,7 @@ export async function dispatch(
   body: unknown,
   send: (result: ActionResult) => void,
 ) {
-  const target = parseRoute(route);
+  const target = parseRoute(route, name => Object.hasOwn(controllers, name));
   if (!target || !Object.hasOwn(controllers, target.controller)) return false;
 
   const ControllerClass = controllers[target.controller];

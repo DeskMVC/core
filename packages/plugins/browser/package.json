@@ -1,7 +1,7 @@
 {
   "name": "@deskmvc/browser",
-  "version": "0.16.0",
-  "description": "In testing. Automate browser interactions and web workflows.",
+  "version": "0.17.0",
+  "description": "Automate browser workflows and capture rendered page screenshots, text, and HTML.",
   "license": "MIT",
   "repository": {
     "type": "git",

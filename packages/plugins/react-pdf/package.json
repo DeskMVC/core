@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/react-pdf",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Display PDF documents within application views.",
   "license": "MIT",
   "repository": {

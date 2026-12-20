@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/diff",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Compare text, files and structured data.",
   "license": "MIT",
   "repository": {

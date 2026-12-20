@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/airtable",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Access and manage Airtable records.",
   "license": "MIT",
   "repository": {

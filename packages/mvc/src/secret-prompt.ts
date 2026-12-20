@@ -8,7 +8,7 @@ const preload = fileURLToPath(new URL("./secret-prompt.cjs", import.meta.url));
 export async function promptForSecret(
   sender: WebContents,
   key: string,
-  save: (value: string) => Promise<void>,
+  save: (value: string, global: boolean) => Promise<void>,
 ): Promise<string> {
   const parent = sender.isDestroyed() ? null : BrowserWindow.fromWebContents(sender);
   if (!parent) throw new SecretCancelledError();
@@ -18,7 +18,7 @@ export async function promptForSecret(
     modal: true,
     show: false,
     width: 420,
-    height: 240,
+    height: 270,
     resizable: false,
     autoHideMenuBar: true,
     webPreferences: { preload, sandbox: true, contextIsolation: true, nodeIntegration: false },
@@ -35,13 +35,14 @@ export async function promptForSecret(
       window.webContents.on("will-navigate", event => event.preventDefault());
       window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
       window.webContents.once("render-process-gone", () => window.destroy());
-      window.webContents.ipc.handle("desk-mvc:save-secret", async (event, value: unknown) => {
+      window.webContents.ipc.handle("desk-mvc:save-secret", async (event, value: unknown, global: unknown) => {
         if (event.senderFrame !== window.webContents.mainFrame || saving) return false;
         if (typeof value !== "string" || !value.length || value.includes("\0")) return false;
+        if (typeof global !== "boolean") return false;
 
         saving = true;
         try {
-          await save(value);
+          await save(value, global);
         } catch {
           return false;
         } finally {

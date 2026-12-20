@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/docs",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Read text from Word .docx files, create formatted documents, and fill Word templates.",
   "license": "MIT",
   "repository": {

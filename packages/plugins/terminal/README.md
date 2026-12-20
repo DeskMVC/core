@@ -14,7 +14,7 @@ npm install @deskmvc/terminal
 
 ## Usage
 
-Set `shellPath` to an approved system shell. To render its output, use the Terminal export from `@deskmvc/terminal/renderer` and forward user input through your controller.
+Set `shellPath` to an approved system shell. To render its output, use the Terminal export from `@deskmvc/terminal/renderer`, import `@deskmvc/terminal/styles.css` in the renderer, and forward user input through your controller. For read-only output such as server logs, set the renderer's `disableStdin` option to `true`. The renderer also exports `FitAddon` to size the terminal to its container.
 
 ```ts
 import { spawn } from "@deskmvc/terminal";

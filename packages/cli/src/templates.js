@@ -6,6 +6,12 @@ export const starter = fileURLToPath(new URL("../starter/", import.meta.url));
 export const bundledExamples = fileURLToPath(new URL("../examples/", import.meta.url));
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 export const workspaceExamples = join(root, "examples");
+export const workspacePluginIndex = join(root, "packages", "plugins", "plugins.json");
+
+export async function copyPluginIndex(examples, destination) {
+  const source = examples === workspaceExamples ? workspacePluginIndex : join(examples, "plugins.json");
+  await cp(source, join(destination, ".agents", "skills", "deskmvc-mvc", "plugins.json"));
+}
 
 export async function projectExamples() {
   try {

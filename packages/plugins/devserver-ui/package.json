@@ -1,0 +1,36 @@
+{
+  "name": "@deskmvc/devserver-ui",
+  "version": "0.17.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/devserver-ui"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "description": "Reusable React controls for project development servers.",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "@deskmvc/ui": "workspace:^",
+    "@deskmvc/devserver": "workspace:*",
+    "@deskmvc/terminal": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  },
+  "sideEffects": [
+    "./src/styles.css"
+  ]
+}

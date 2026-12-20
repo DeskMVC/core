@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-influxdb",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Store and query time-series data.",
   "license": "MIT",
   "repository": {

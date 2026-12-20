@@ -1,0 +1,21 @@
+@import "@deskmvc/ui/styles.css";
+@import "@deskmvc/terminal/styles.css";
+
+.deskmvc-servers { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 12px 16px; gap: 12px; }
+.deskmvc-server-list { overflow: auto; display: grid; gap: 10px; align-content: start; }
+.deskmvc-server-card { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--ui-border, #3c4058); border-radius: 10px; background: var(--ui-surface, #1b1e2c); }
+.deskmvc-server-heading, .deskmvc-server-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.deskmvc-server-heading { justify-content: space-between; }
+.deskmvc-servers > .deskmvc-server-heading > button:only-child { margin-left: auto; }
+.deskmvc-server-status { opacity: .85; }
+.deskmvc-server-status[data-status="Running"] { color: var(--ui-success, #78d8ad); }
+.deskmvc-server-status[data-status="Starting"], .deskmvc-server-status[data-status="Stopping"] { color: var(--ui-warning, #f4cd6b); }
+.deskmvc-server-status[data-status="Failed"], .deskmvc-server-error { color: var(--ui-danger, #ef8c92); }
+.deskmvc-server-card a { color: var(--brand-accent, var(--ui-accent, #b5a5ff)); width: fit-content; }
+.deskmvc-server-command { overflow-wrap: anywhere; }
+.deskmvc-server-card summary { cursor: pointer; }
+.deskmvc-server-terminal { height: 240px; min-width: 0; margin-top: 8px; overflow: hidden; background: #131520; border-radius: 6px; }
+.deskmvc-server-terminal .xterm { padding: 8px; }
+.deskmvc-server-card pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; padding: 8px; border-radius: 6px; }
+.deskmvc-server-form, .deskmvc-server-form label { display: grid; gap: 8px; }
+.deskmvc-server-form input, .deskmvc-server-form select, .deskmvc-server-form textarea { font: inherit; color: inherit; background: var(--ui-surface, transparent); border: 1px solid var(--ui-border, #3c4058); border-radius: 6px; padding: 8px; min-width: 0; }

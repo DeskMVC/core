@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/kafka",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Produce and consume Kafka event streams.",
   "license": "MIT",
   "repository": {

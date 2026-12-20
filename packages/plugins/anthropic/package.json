@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/anthropic",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "In testing. Integrate Claude language models.",
   "license": "MIT",
   "repository": {
