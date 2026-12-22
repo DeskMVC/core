@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/llama-cpp",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Run local language models directly within desktop applications.",
   "license": "MIT",
   "repository": {

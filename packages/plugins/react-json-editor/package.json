@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/react-json-editor",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Inspect and edit structured JSON in a React renderer.",
   "license": "MIT",
   "repository": {

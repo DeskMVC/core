@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/ssh",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Connect to remote servers and transfer files securely.",
   "license": "MIT",
   "repository": {

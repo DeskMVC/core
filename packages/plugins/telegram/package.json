@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/telegram",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Integrate Telegram messaging and bots.",
   "license": "MIT",
   "repository": {

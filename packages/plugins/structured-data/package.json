@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/structured-data",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Parse and serialize configuration and structured data formats.",
   "license": "MIT",
   "repository": {

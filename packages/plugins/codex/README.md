@@ -28,3 +28,9 @@ console.log(result);
 The expected result is an object with a `summary` string. Pass `executable` to use an absolute CLI path, `signal` to cancel a run, or `timeoutMs` to change the default two-minute timeout. Pass `onEvent(event)` to receive Codex CLI JSON events during the run. The final structured result still resolves from `runCodex`. Temporary files are cleaned up after each run.
 
 [Codex non-interactive mode](https://developers.openai.com/codex/noninteractive)
+
+## Failure handling
+
+Inspect `error.code` for `cancelled`, `timeout`, `interrupted`, `authentication`, `transport`, `missing-executable`, `process-failure`, `output-limit` or `invalid-output`. Authentication and transport detection use common CLI diagnostic patterns. Streamed event history is consumed as it arrives rather than accumulated in the child-process output buffer. Cancellation stops the CLI and, on Unix platforms, its process group. When a system interruption occurs, the caller should check whether the task already produced its final result, then retry unfinished work with a fresh run if appropriate. Preserve completed results in the orchestrator and choose a timeout that fits the task.
+
+The event stream bounds individual event lines to one MiB and skips oversized events. Structured final output has a separate one MiB limit. Historical streamed output can exceed those limits in aggregate without accumulating in memory.

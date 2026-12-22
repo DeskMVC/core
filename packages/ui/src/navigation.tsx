@@ -16,10 +16,11 @@ export function NavigationList({ children, label }: Children & { label?: string 
   return <div className="ui-navigation" role="group" aria-label={label}>{children}</div>;
 }
 /** An action for navigating or selecting a destination. */
-export function NavigationItem({ children, selected, disabled, icon, onClick }: Children &
-  { selected?: boolean; disabled?: boolean; icon?: IconName; onClick?: () => void }) {
-  return <button className="ui-nav-item" type="button" aria-current={selected ? "page" : undefined}
+export function NavigationItem({ children, selected, disabled, icon, onClick, actions }: Children &
+  { selected?: boolean; disabled?: boolean; icon?: IconName; onClick?: () => void; actions?: ReactNode }) {
+  const item = <button className="ui-nav-item" type="button" aria-current={selected ? "page" : undefined}
     disabled={disabled} onClick={onClick}>{icon && <Icon name={icon} />}<span>{children}</span></button>;
+  return actions == null ? item : <div className="ui-navigation-row">{item}<div className="ui-navigation-actions">{actions}</div></div>;
 }
 
 export type TreeItem = { id: string; label: string; icon?: IconName; children?: readonly TreeItem[] };
@@ -125,18 +126,18 @@ export function Menu({ items, label = "Actions", onSelect }: {
   </div>;
 }
 /** Opens an action menu from a button. */
-export function DropdownMenu({ label, items, icon, disabled }: {
-  label: string; items: readonly MenuItem[]; icon?: IconName; disabled?: boolean;
+export function DropdownMenu({ label, items, icon, disabled, showLabel = false }: {
+  label: string; items: readonly MenuItem[]; icon?: IconName; disabled?: boolean; showLabel?: boolean;
 }) {
   const id = useId();
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return <div className="ui-dropdown">
-    <button className={icon ? "ui-icon-button" : "ui-button"} ref={trigger} type="button"
+    <button className={icon && !showLabel ? "ui-icon-button" : "ui-button"} ref={trigger} type="button"
       disabled={disabled} popoverTarget={id} aria-haspopup="menu" aria-expanded={open}
       aria-label={icon ? label : undefined} title={icon ? label : undefined}>
-      {icon ? <Icon name={icon} /> : label}
+      {icon && <Icon name={icon} />}{(!icon || showLabel) && label}
     </button>
     <div ref={menu} className="ui-flyout" id={id} popover="auto" onBeforeToggle={event => {
       if (event.newState === "open" && trigger.current) {

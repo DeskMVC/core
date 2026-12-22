@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-qdrant",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Vector database connectivity and semantic search.",
   "license": "MIT",
   "repository": {

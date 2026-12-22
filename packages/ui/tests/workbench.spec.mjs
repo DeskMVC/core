@@ -52,6 +52,37 @@ test("the prompt expands for wrapped and multiline text and keeps its footer usa
   await expect(input).toHaveValue("");
 });
 
+test("Markdown editor formats selections and switches between all three views", async ({ page }) => {
+  await preview(page, "MarkdownEditor");
+  const editor = page.locator(".ui-markdown-editor");
+  const source = editor.getByRole("textbox", { name: "Markdown source" });
+  const rendered = editor.getByRole("region", { name: "Markdown preview" });
+  const formatting = editor.getByRole("toolbar", { name: "Markdown formatting" });
+  const views = editor.getByRole("toolbar", { name: "Markdown view" });
+  await expect(views.getByRole("button", { name: "Split" })).toHaveAttribute("aria-pressed", "true");
+  await source.fill("First\nSecond");
+  await source.evaluate(input => input.setSelectionRange(0, 5));
+  await formatting.getByRole("button", { name: "Bold" }).click();
+  await expect(source).toHaveValue("**First**\nSecond");
+  await expect(rendered.locator("strong")).toHaveText("First");
+  await source.evaluate(input => input.select());
+  await formatting.getByRole("button", { name: "Checklist" }).click();
+  await expect(source).toHaveValue("- [ ] **First**\n- [ ] Second");
+  await expect(rendered.getByRole("checkbox")).toHaveCount(2);
+  await views.getByRole("button", { name: "Code" }).click();
+  await expect(source).toBeVisible();
+  await expect(rendered).toBeHidden();
+  await views.getByRole("button", { name: "Preview" }).click();
+  await expect(source).toBeHidden();
+  await expect(rendered).toBeVisible();
+  await expect(formatting.getByRole("button", { name: "Bold" })).toBeDisabled();
+  await views.getByRole("button", { name: "Split" }).click();
+  await expect(source).toBeVisible();
+  await expect(source).toHaveValue("- [ ] **First**\n- [ ] Second");
+  await editor.evaluate(element => { element.style.width = "260px"; });
+  await expect.poll(() => editor.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
 test("select pickers and dropdown menus open toward the available space", async ({ page }) => {
   for (const name of ["Select", "DropdownMenu"]) {
     await preview(page, name);

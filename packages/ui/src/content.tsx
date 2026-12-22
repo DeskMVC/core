@@ -14,7 +14,7 @@ type Content = { children?: ReactNode };
 
 /** Sets the dark theme and optional accent for an application subtree. */
 export function Theme({ children, accent }: Content & { accent?: string }) {
-  return <div className="ui-theme" style={accent ? { "--ui-accent": accent } as CSSProperties : undefined}>{children}</div>;
+  return <div className="ui-theme" data-custom-accent={accent ? true : undefined} style={accent ? { "--ui-accent": accent } as CSSProperties : undefined}>{children}</div>;
 }
 /** Standard body or supporting text. */
 export function Text({ children, as: Tag = "p", size = "md", tone = "neutral" }:
@@ -62,6 +62,7 @@ function renderMarkdown(tokens: Tokens.Generic[], links: boolean): ReactNode {
         ? <Link key={index} href={token.href}>{children}</Link>
         : <span key={index}>{children}{token.href !== token.text && token.href ? ` (${token.href})` : null}</span>;
       case "blockquote": return <blockquote key={index}>{children}</blockquote>;
+      case "checkbox": return <input key={index} type="checkbox" checked={token.checked} disabled aria-label="Task completion" />;
       case "list": {
         const Tag = token.ordered ? "ol" : "ul";
         return <Tag key={index} start={token.ordered ? token.start : undefined}>

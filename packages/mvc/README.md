@@ -166,3 +166,58 @@ For custom renderers, `createViewResolver` resolves views from a map of controll
 ## License
 
 MIT · [DeskMVC documentation](https://deskmvc.com/docs) · [Source code](https://github.com/DeskMVC/core)
+
+## Build and host integration
+
+The standard build uses the application's installed TypeScript CLI (6 or 7), including native TypeScript distributions. `@deskmvc/mvc/compiler` exports `resolveCompiler(projectRoot)`, returning the version, CLI path and native executable path when applicable. The type checker includes the application's files and the framework renderer and returns the compiler's exit status.
+
+Use `node_modules/@deskmvc/mvc/desktop.js` as the Electron main entry, or register `registerDeskMVCLoader(app.getAppPath())` from `@deskmvc/mvc/loader` before importing application TypeScript in a custom entry. The loader handles installed and linked DeskMVC source packages. Vite resolves React and React DOM against the application's peers.
+
+A trusted host can use `launchManagedApp` from `@deskmvc/mvc/managed` with an explicit Electron executable, `sourceRoot`, `workspaceRoot`, stable `identity`, and optional `readRoots`, native `executables`, and `network` permission. The source and dependency paths are read-only in the default managed policy. The host receives a handle after the app has loaded its visible window. Reopening the same workspace returns the existing handle. `handle.close()` requests termination and `handle.exited` resolves with the exit code and signal. Startup failures include recent stderr. Data, Electron user data and temporary files are confined to the workspace in the default macOS policy.
+
+The default native isolation adapter (`@deskmvc/mvc/isolation`) requires macOS Seatbelt. Hosts must establish an equivalent OS-enforced boundary before supplying another platform adapter using the `isolate` option. Windows has no bundled adapter yet. Keep the runtime executable, capabilities and workspace selection under host control. Allow native executables individually. Chromium starts with `--no-sandbox` under the outer host boundary.
+
+`@deskmvc/mvc/toolchain` provides `installedPackages(root, names)` for exact installed versions, `provisionDependencies(root, packages)` for managed dependency links, and `copyElectronRuntime(source, destination)` for preserving framework symlinks. Standalone distributions need the application manifest, source, built renderer, production dependencies and Electron runtime. Use `applicationSettingsDirectory()` from `@deskmvc/mvc/desktop` for writable app-global settings. Package with the target platform's Electron distribution. Native dependencies must be available for its architecture.
+
+Managed secret scopes use the host-provided identity. Standalone development scopes use the project root and packaged scopes use Electron's user-data directory. Plugins share the controller's active secret context, including when linked against another copy of MVC.
+
+## Controller and view testing
+
+Import `dispatchController`, `createTestBridge`, and `createTestWorkspace` from `@deskmvc/mvc/testing` in tests. The controller helper dispatches the normal route and body and returns every response and the final result. The bridge implements the normal renderer dispatch interface. The workspace fixture exposes `root` and an async `dispose()` method.
+
+```ts
+import { dispatchController, createTestWorkspace } from "@deskmvc/mvc/testing";
+import IndexController from "./app/controllers/index/index.controller.ts";
+
+const workspace = await createTestWorkspace();
+try {
+  const { found, result } = await dispatchController({ index: IndexController }, "/");
+  if (!found || result?.kind !== "view") throw new Error("Missing view response");
+} finally {
+  await workspace.dispose();
+}
+```
+
+For Vitest view tests, use `applicationReactAliases(process.cwd())` from the testing export for `resolve.alias`, `resolve.dedupe: ["react", "react-dom"]`, `resolve.conditions: ["browser"]`, and the `jsdom` test environment. Set `window.deskMVC = createTestBridge(controllers)` in view setup. Model tests can use the Node environment and a temporary workspace. Projects needing visual tests can use Playwright screenshot assertions with committed baselines on a pinned browser and OS.
+
+## Desktop configuration
+
+Use the `DesktopConfig` type from `@deskmvc/mvc/desktop` for `app.ts`. Configure `window` title, icon, initial and minimum dimensions, theme, external links and `quitOnClose`; `about` for native About information; and `menu` for Electron menu templates. List renderer command IDs in `commands` and give the corresponding menu items matching IDs. Use `onDesktopCommand(callback)` in a view effect and return its cleanup function. `setDesktopCommandState({ save: true })` updates enabled state for declared commands in the focused window. Main-process lifecycle callbacks include `ready`, `suspend`, `resume` and asynchronous `beforeQuit`.
+
+## Events
+
+Create a named channel with `createEventChannel(name, snapshot)` from `@deskmvc/mvc/desktop`. Update model state before calling `channel.publish(data)`. On the renderer, call `subscribeEvents(name, onEvent, onSnapshot)` from `@deskmvc/mvc`. The returned `ready` promise resolves after the initial snapshot and `unsubscribe()` releases the subscription. Every update has a monotonic cursor. Reconnecting obtains a fresh model snapshot. Keep log history in a bounded model collection and include cursor-bearing log entries in its snapshot. All application renderer windows may subscribe to channels the application registers.
+
+For source-only project creation, run `deskmvc new project-name --template blank --no-install`. The `--no-launch` option installs dependencies without opening Electron. Hosts can call `exportProjectSource(source, destination, installedPackages)` to copy the standard application source and replace local dependency specifiers with installed versions. The exported project can then install its dependencies independently. `copyElectronRuntime` validates that runtime symlinks resolve inside the distribution before copying it.
+
+Use `createLogChannel(name, limit)` when a model needs reusable log delivery. Its `append(message, level)` keeps bounded history and publishes individual entries. In a React view, `useLogEntries(name, limit)` returns `entries` and any subscription `error`. The entries can be passed directly to the UI `LogViewer` component.
+
+The isolation adapter rejects writable roots containing preexisting hard-linked files. Keep source and dependency roots read-only and do not let external processes alter the directory boundary during execution.
+
+For installer generation, install Electron Forge and its DMG, ZIP and Squirrel makers as development dependencies. Export a Forge config from `forge.config.mjs` using `createForgeConfig({ appName, bundleId, authors, host })` from `@deskmvc/mvc/toolchain`. Set `host: true` for a Studio-like tool that needs a nested independent Electron runtime in the packaged app. The Forge hook restores that distribution with relative symlinks preserved. Run the standard application build before `electron-forge make` on the target operating system. Use `resolveElectronExecutable(projectRoot)` to locate the independent runtime from an installed application or managed host.
+
+`viewTestConfig(projectRoot)` from the testing export provides the recommended Vitest browser resolution and jsdom environment as a ready-to-use configuration object.
+
+Pass `{ authorize: sender => ... }` as the third argument of `createEventChannel` to restrict a channel to particular authenticated application windows. Authorization is checked at subscription time and before sending each update. `visualTestConfig()` supplies optional Playwright screenshot defaults, including a platform-specific snapshot path and stable viewport. Use it with Playwright's `defineConfig` and keep the browser version pinned in your project.
+
+When staging a managed host for packaging, use `retainHostToolchain(manifest)` to keep its installed compiler and testing dependencies in the packaged production dependency graph. Electron and the Forge tooling stay in the development dependency list and the host-mode Forge hook restores Electron's runtime after pruning.

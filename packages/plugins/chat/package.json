@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/chat",
-  "version": "0.17.1",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -23,7 +23,7 @@
     "react": "^19.0.0"
   },
   "dependencies": {
-    "@deskmvc/ui": "workspace:^0.17.0"
+    "@deskmvc/ui": "workspace:^0.18.0"
   },
   "devDependencies": {
     "@types/react": "19.3.0"

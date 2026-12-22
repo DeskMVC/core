@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/audio-metadata",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Read audio tags, duration and embedded artwork.",
   "license": "MIT",
   "repository": {

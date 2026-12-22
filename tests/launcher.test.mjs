@@ -10,12 +10,12 @@ test("desktop startup creates a window and applies the configured navigation and
   await writeFile(join(project, "app.ts"), `export default { window: {
     externalLinks: ["https://example.invalid/docs", "mailto:test@example.invalid"],
     confirmUnsavedChanges: true,
-  } };`);
+  }, commands: ["save"], menu: [{ label: "File", submenu: [{ id: "save", label: "Save", enabled: false }] }] };`);
 
   const windows = [];
   const loaded = Promise.withResolvers();
   class BrowserWindow {
-    webContents = new EventEmitter();
+    webContents = Object.assign(new EventEmitter(), { setWindowOpenHandler() {}, send: t.mock.fn() });
 
     constructor(options) {
       this.options = options;
@@ -25,6 +25,10 @@ test("desktop startup creates a window and applies the configured navigation and
     async loadFile(file) {
       loaded.resolve(file);
     }
+
+    isVisible() { return true; }
+
+    static getFocusedWindow() { return windows[0] ?? null; }
 
     static getAllWindows() {
       return windows;
@@ -37,17 +41,34 @@ test("desktop startup creates a window and applies the configured navigation and
     quit: t.mock.fn(),
     exit: t.mock.fn(code => loaded.reject(new Error(`Electron exited with status ${code}`))),
   });
+  const activated = Promise.withResolvers();
+  app.on("newListener", event => { if (event === "activate") activated.resolve(); });
   const ipcMain = { handle: t.mock.fn() };
   const dialog = { showMessageBoxSync: t.mock.fn(() => 0) };
   const shell = { openExternal: t.mock.fn(async () => {}) };
-  t.mock.module("electron", { exports: { app, BrowserWindow, dialog, ipcMain, shell } });
+  let menuItem;
+  const Menu = {
+    buildFromTemplate(template) {
+      menuItem = { ...template[0].submenu[0] };
+      return { getMenuItemById: id => id === "save" ? menuItem : null };
+    },
+    setApplicationMenu() {},
+  };
+  t.mock.module("electron", { exports: { app, BrowserWindow, dialog, ipcMain, shell, Menu, nativeTheme: {}, nativeImage: {}, powerMonitor: {} } });
   await import("../packages/mvc/desktop.js");
   assert.equal(await loaded.promise, join(project, "dist", "index.html"));
-  await Promise.resolve();
-  assert.equal(ipcMain.handle.mock.calls[0].arguments[0], "desk-mvc:dispatch");
+  await activated.promise;
+  assert.ok(ipcMain.handle.mock.calls.some(call => call.arguments[0] === "desk-mvc:dispatch"));
 
   const [window] = windows;
   assert.ok(window.options.webPreferences.preload.endsWith(join("src", "preload.cjs")));
+  const commandState = ipcMain.handle.mock.calls.find(call => call.arguments[0] === "desk-mvc:command-state").arguments[1];
+  const senderFrame = { url: new URL(`file://${join(project, "dist", "index.html")}`).href };
+  commandState({ senderFrame, sender: window.webContents }, { save: true });
+  assert.equal(menuItem.enabled, true);
+  assert.throws(() => commandState({ senderFrame, sender: window.webContents }, { unknown: true }), /Invalid command state/);
+  menuItem.click();
+  assert.deepEqual(window.webContents.send.mock.calls[0].arguments, ["desk-mvc:command", "save"]);
   const preventDefault = t.mock.fn();
   const { webContents } = window;
   webContents.emit("will-navigate", { url: "mailto:test@example.invalid", preventDefault });

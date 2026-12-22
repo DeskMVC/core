@@ -47,3 +47,12 @@ export function registerDispatch(
     return latest;
   });
 }
+
+export type { DesktopConfig, WindowConfig } from "./config.ts";
+export { createEventChannel, createLogChannel, type EventChannelOptions } from "./events.ts";
+
+/** Resolve the writable settings directory for standalone and managed applications. */
+export async function applicationSettingsDirectory() {
+  const { app } = await import("electron");
+  return app.getPath("userData");
+}

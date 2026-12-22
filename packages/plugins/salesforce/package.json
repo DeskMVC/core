@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/salesforce",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Access Salesforce records and CRM services.",
   "license": "MIT",
   "repository": {

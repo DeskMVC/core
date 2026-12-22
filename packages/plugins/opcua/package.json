@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/opcua",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Connect to industrial automation systems.",
   "license": "MIT",
   "repository": {

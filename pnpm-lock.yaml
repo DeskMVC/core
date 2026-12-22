@@ -620,7 +620,7 @@ importers:
   packages/plugins/chat:
     dependencies:
       '@deskmvc/ui':
-        specifier: workspace:^0.17.0
+        specifier: workspace:^0.18.0
         version: link:../../ui
       react:
         specifier: ^19.0.0

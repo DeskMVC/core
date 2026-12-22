@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { registerHooks, stripTypeScriptTypes } from "node:module";
 import { join } from "node:path";
@@ -122,21 +123,12 @@ test("typecheck entry succeeds for valid projects and reports TypeScript diagnos
     await symlink(fileURLToPath(new URL(source, import.meta.url)), join(modules, name),
       process.platform === "win32" ? "junction" : "dir");
   }
-  const cwd = process.cwd();
-  const exitCode = process.exitCode;
-  const diagnostic = t.mock.method(process.stderr, "write", () => true);
-  process.chdir(root);
-  try {
-    await writeFile(join(root, "app.ts"), "export const label: string = 'valid';");
-    await import("../packages/mvc/typecheck.mjs");
-    assert.equal(process.exitCode, exitCode, diagnostic.mock.calls.map(call => call.arguments[0]).join("\n"));
-    assert.equal(diagnostic.mock.callCount(), 0);
-    await writeFile(join(root, "app.ts"), "export const label: string = 42;");
-    await import("../packages/mvc/typecheck.mjs?invalid");
-    assert.equal(process.exitCode, 1);
-    assert.match(diagnostic.mock.calls[0].arguments[0], /TS2322/);
-  } finally {
-    process.chdir(cwd);
-    process.exitCode = exitCode;
-  }
+  const entry = fileURLToPath(new URL("../packages/mvc/typecheck.mjs", import.meta.url));
+  await writeFile(join(root, "app.ts"), "export const label: string = 'valid';");
+  const valid = spawnSync(process.execPath, [entry], { cwd: root, encoding: "utf8" });
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+  await writeFile(join(root, "app.ts"), "export const label: string = 42;");
+  const invalid = spawnSync(process.execPath, [entry], { cwd: root, encoding: "utf8" });
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stdout + invalid.stderr, /TS2322/);
 });

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/codex",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,5 +17,13 @@
   "exports": {
     ".": "./src/index.ts"
   },
-  "description": "Run read-only Codex CLI tasks from DeskMVC main-process models."
+  "description": "Run structured Codex CLI tasks from DeskMVC main-process models.",
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "executables": [
+        "codex"
+      ]
+    }
+  }
 }

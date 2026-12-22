@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/test-data",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Generate synthetic records and development datasets.",
   "license": "MIT",
   "repository": {

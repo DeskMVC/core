@@ -44,14 +44,16 @@ export async function copyExample(directory, template, destination) {
 
   if (fromWorkspace) {
     const starterManifest = await readManifest(starter);
-    // DeskMVC packages are released together. Use the starter's release version,
-    // which may be older than the versions under development in this checkout.
-    const version = starterManifest.dependencies["@deskmvc/mvc"];
-
-    for (const dependencies of [manifest.dependencies, manifest.devDependencies]) {
+    for (const dependencies of [manifest.dependencies, manifest.devDependencies, manifest.optionalDependencies]) {
       for (const [name, range] of Object.entries(dependencies ?? {})) {
         if (name.startsWith("@deskmvc/") && range === "workspace:*") {
-          dependencies[name] = starterManifest.dependencies[name] ?? version;
+          const slug = name.slice("@deskmvc/".length);
+          const pkg = await readManifest(join(root, "packages", slug)).catch(error => {
+            if (error.code !== "ENOENT") throw error;
+            return readManifest(join(root, "packages", "plugins", slug));
+          });
+          if (pkg.name !== name) throw new Error(`Invalid workspace package ${name}.`);
+          dependencies[name] = pkg.version;
         }
       }
     }

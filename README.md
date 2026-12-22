@@ -4,6 +4,10 @@ DeskMVC is a minimal MVC framework for desktop applications built with Electron,
 
 Controllers and models run in Electron’s main process. React views run in the renderer and receive controller responses over IPC.
 
+## Release notes
+
+See the [changelog](CHANGELOG.md) for new features and upgrade information.
+
 ## Create an app
 
 Use Node.js 26 and install the public CLI from npm.

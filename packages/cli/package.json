@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/cli",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -31,5 +31,12 @@
   },
   "scripts": {
     "prepack": "node scripts/pack-examples.js"
+  },
+  "exports": {
+    "./catalog": {
+      "types": "./src/catalog.d.ts",
+      "default": "./src/catalog.js"
+    },
+    "./plugin-catalog.json": "./examples/plugin-catalog.json"
   }
 }

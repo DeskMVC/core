@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/system-info",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Inspect local hardware and operating system resources.",
   "license": "MIT",
   "repository": {

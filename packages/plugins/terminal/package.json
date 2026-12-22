@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/terminal",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Run a native pseudo-terminal in the main process and display its output in a React renderer.",
   "license": "MIT",
   "repository": {

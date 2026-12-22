@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/xml",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Parse and generate XML documents.",
   "license": "MIT",
   "repository": {

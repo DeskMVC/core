@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/replicate",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Run hosted machine learning and generative models.",
   "license": "MIT",
   "repository": {
@@ -20,5 +20,11 @@
   },
   "dependencies": {
     "replicate": "1.4.0"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "secrets": true
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/openai",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -31,5 +31,11 @@
   "description": "OpenAI text generation and embeddings from DeskMVC main-process models.",
   "dependencies": {
     "openai": "^7.75.0"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "secrets": true
+    }
   }
 }

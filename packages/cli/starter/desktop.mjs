@@ -2,8 +2,12 @@ import { readFileSync } from "node:fs";
 import { registerHooks, stripTypeScriptTypes } from "node:module";
 import { app, nativeTheme, shell } from "electron";
 
-// Node's built-in type stripping skips TypeScript inside node_modules.
-registerHooks({
+// Use the Core loader when available, with compatibility for older starter dependencies.
+const loader = await import("@deskmvc/mvc/loader").catch(error => {
+  if (error.code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") throw error;
+});
+if (loader) loader.registerDeskMVCLoader(app.getAppPath());
+else registerHooks({
   load(url, context, nextLoad) {
     if (url.startsWith("file:") && url.includes("/node_modules/@deskmvc/") && url.endsWith(".ts")) {
       return {

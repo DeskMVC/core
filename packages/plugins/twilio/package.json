@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/twilio",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Integrate SMS, voice and supported messaging services.",
   "license": "MIT",
   "repository": {

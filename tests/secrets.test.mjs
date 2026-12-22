@@ -23,6 +23,7 @@ test("desktop actions resume after a keychain save and share a prompt for the sa
   const secretsURL = new URL("../packages/mvc/src/secrets.ts", import.meta.url);
   t.mock.module(import.meta.resolve("@napi-rs/keyring", secretsURL.href), { exports: { AsyncEntry } });
   const { createSecretScope, getSecret, SecretCancelledError } = await import(secretsURL);
+  const { getSecret: getPluginSecret } = await import(`${secretsURL.href}?linked-plugin`);
   const promptOpened = Promise.withResolvers();
   const userInput = Promise.withResolvers();
   const prompt = t.mock.fn(async (key, save) => {
@@ -35,7 +36,7 @@ test("desktop actions resume after a keychain save and share a prompt for the sa
   const withSecrets = createSecretScope(() => "test-app");
   class Index {
     async indexAction(_req, res) {
-      const secret = await getSecret("api-key");
+      const secret = await getPluginSecret("api-key");
       assert.equal(secret, "test value");
       res.send({ ready: true });
     }

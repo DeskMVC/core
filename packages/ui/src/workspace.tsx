@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { Code, Heading, Icon, Markdown } from "./content";
-import { Button, Checkbox, FileInput, FormField, Input, Select, Textarea, type Option } from "./controls";
+import { Button, Checkbox, FileInput, FormField, IconButton, Input, Select, Textarea, type Option } from "./controls";
 import { SplitPane } from "./layout";
 import { Sidebar, TreeView, type TreeItem } from "./navigation";
 
@@ -91,8 +91,16 @@ export function FileExplorer({ items, selected, onSelect, onDropFiles }: {
   </div>;
 }
 /** A controlled plain-text code editor with line numbers and tab indentation. */
-export function CodeEditor({ value, onChange, label = "Code editor", readOnly = false, rows = 14 }: {
+export function CodeEditor({ value, onChange, label = "Code editor", readOnly = false, rows = 14 }: CodeEditorProps) {
+  return <CodeEditorInput {...{ value, onChange, label, readOnly, rows }} />;
+}
+
+type CodeEditorProps = {
   value: string; onChange?: (value: string) => void; label?: string; readOnly?: boolean; rows?: number;
+};
+
+function CodeEditorInput({ value, onChange, label, readOnly, rows, inputRef }: CodeEditorProps & {
+  inputRef?: Ref<HTMLTextAreaElement>;
 }) {
   const gutter = useRef<HTMLPreElement>(null);
   function indent(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -105,7 +113,7 @@ export function CodeEditor({ value, onChange, label = "Code editor", readOnly = 
   }
   return <div className="ui-code-editor">
     <pre ref={gutter} aria-hidden="true">{value.split("\n").map((_, index) => index + 1).join("\n")}</pre>
-    <textarea className="ui-code-input" aria-label={label} spellCheck={false} wrap="off" rows={rows} value={value}
+    <textarea ref={inputRef} className="ui-code-input" aria-label={label} spellCheck={false} wrap="off" rows={rows} value={value}
       readOnly={readOnly || !onChange} onChange={event => onChange?.(event.target.value)} onKeyDown={indent}
       onScroll={event => { if (gutter.current) gutter.current.scrollTop = event.currentTarget.scrollTop; }} />
   </div>;
@@ -144,11 +152,86 @@ export function LogViewer({ entries }: { entries: readonly LogEntry[] }) {
     </div>
   </div>;
 }
-/** An editable Markdown source pane beside a live preview. */
-export function MarkdownEditor({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  return <div className="ui-markdown-editor"><SplitPane label="Resize Markdown preview"
-    first={<CodeEditor label="Markdown source" value={value} onChange={onChange} />}
-    second={<div className="ui-inspector" aria-label="Markdown preview" role="region"><Markdown source={value} /></div>} /></div>;
+type MarkdownView = "code" | "split" | "preview";
+const markdownListPrefix = /^(?:[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+)/;
+
+/** A titled Markdown editor with formatting tools and code, split, and preview views. */
+export function MarkdownEditor({ value, onChange, title = "Markdown", readOnly = false, height }: {
+  value: string; onChange: (value: string) => void; title?: string; readOnly?: boolean; height?: number | string;
+}) {
+  const [view, setView] = useState<MarkdownView>("split");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const titleId = useId();
+  const disabled = readOnly || view === "preview";
+
+  function replace(start: number, end: number, text: string, selectionStart: number, selectionEnd: number) {
+    const input = inputRef.current;
+    if (!input || disabled) return;
+    input.focus();
+    input.setSelectionRange(start, end);
+    // Native editing commands retain the browser's undo history.
+    if (!input.ownerDocument.execCommand?.("insertText", false, text)) {
+      input.setRangeText(text, start, end);
+      onChange(input.value);
+    }
+    input.setSelectionRange(selectionStart, selectionEnd);
+  }
+
+  function wrap(before: string, after: string, placeholder: string) {
+    const input = inputRef.current;
+    if (!input || disabled) return;
+    const { selectionStart: start, selectionEnd: end } = input;
+    const text = value.slice(start, end) || placeholder;
+    replace(start, end, before + text + after, start + before.length, start + before.length + text.length);
+  }
+
+  function prefix(pattern: RegExp, replacementPattern: RegExp, prefixForLine: (index: number) => string) {
+    const input = inputRef.current;
+    if (!input || disabled) return;
+    const { selectionStart, selectionEnd } = input;
+    const start = selectionStart === 0 ? 0 : value.lastIndexOf("\n", selectionStart - 1) + 1;
+    const last = selectionEnd > selectionStart && value[selectionEnd - 1] === "\n" ? selectionEnd - 1 : selectionEnd;
+    const newline = value.indexOf("\n", last);
+    const end = newline === -1 ? value.length : newline;
+    const lines = value.slice(start, end).split("\n").map(line => {
+      const indent = /^[ \t]*/.exec(line)![0];
+      return { indent, content: line.slice(indent.length) };
+    });
+    const remove = lines.every(line => pattern.test(line.content));
+    const text = lines.map(({ indent, content }, index) => indent + (remove ? "" : prefixForLine(index)) +
+      content.replace(remove ? pattern : replacementPattern, "")).join("\n");
+    replace(start, end, text, start, start + text.length);
+  }
+
+  return <section className="ui-markdown-editor" aria-labelledby={titleId} data-view={view} style={{ height }}>
+    <header className="ui-markdown-header">
+      <h3 id={titleId}>{title}</h3>
+      <Toolbar label="Markdown formatting">
+        <IconButton icon="heading-2" label="Heading" size="sm" disabled={disabled}
+          onClick={() => prefix(/^##[ \t]+/, /^#{1,6}[ \t]+/, () => "## ")} />
+        <IconButton icon="bold" label="Bold" size="sm" disabled={disabled} onClick={() => wrap("**", "**", "text")} />
+        <IconButton icon="italic" label="Italic" size="sm" disabled={disabled} onClick={() => wrap("*", "*", "text")} />
+        <IconButton icon="list" label="Bullet list" size="sm" disabled={disabled}
+          onClick={() => prefix(/^[-+*][ \t]+(?![ \t]|\[[ xX]\][ \t]+)/, markdownListPrefix, () => "- ")} />
+        <IconButton icon="list-ordered" label="Numbered list" size="sm" disabled={disabled}
+          onClick={() => prefix(/^\d+[.)][ \t]+/, markdownListPrefix, index => `${index + 1}. `)} />
+        <IconButton icon="list-checks" label="Checklist" size="sm" disabled={disabled}
+          onClick={() => prefix(/^[-+*][ \t]+\[[ xX]\][ \t]+/, markdownListPrefix, () => "- [ ] ")} />
+        <IconButton icon="quote" label="Blockquote" size="sm" disabled={disabled}
+          onClick={() => prefix(/^>[ \t]*/, /^>[ \t]*/, () => "> ")} />
+        <IconButton icon="code" label="Inline code" size="sm" disabled={disabled} onClick={() => wrap("`", "`", "code")} />
+        <IconButton icon="link" label="Link" size="sm" disabled={disabled} onClick={() => wrap("[", "](https://)", "link text")} />
+      </Toolbar>
+      <Toolbar label="Markdown view">
+        <IconButton icon="code" label="Code" size="sm" selected={view === "code"} onClick={() => setView("code")} />
+        <IconButton icon="columns-2" label="Split" size="sm" selected={view === "split"} onClick={() => setView("split")} />
+        <IconButton icon="eye" label="Preview" size="sm" selected={view === "preview"} onClick={() => setView("preview")} />
+      </Toolbar>
+    </header>
+    <SplitPane label="Resize Markdown preview"
+      first={<CodeEditorInput inputRef={inputRef} label="Markdown source" value={value} onChange={onChange} readOnly={readOnly} rows={14} />}
+      second={<div className="ui-inspector" aria-label="Markdown preview" role="region"><Markdown source={value} /></div>} />
+  </section>;
 }
 
 export type Message = { id: string; role: "user" | "assistant" | "system"; content: string; author?: string };

@@ -55,16 +55,16 @@
     ],
     "status": "public",
     "featured": true,
-    "testCount": 3,
+    "testCount": 4,
     "coverage": {
       "lines": {
-        "covered": 107,
-        "total": 107,
+        "covered": 108,
+        "total": 108,
         "percent": 100
       },
       "branches": {
-        "covered": 44,
-        "total": 44,
+        "covered": 45,
+        "total": 45,
         "percent": 100
       },
       "functions": {
@@ -1043,7 +1043,7 @@
     "title": "Codex with Electron: Structured Agent Tasks",
     "icon": "modelcontextprotocol",
     "category": "Artificial Intelligence",
-    "description": "Run read-only Codex CLI tasks from DeskMVC and parse structured results for board triage, document review, and other desktop workflows.",
+    "description": "Run structured Codex CLI tasks from DeskMVC main-process models, with streamed progress, cancellation, workspace isolation, and categorized failures.",
     "tags": [
       "Codex",
       "Agent",
@@ -1055,22 +1055,22 @@
       "node:child_process"
     ],
     "status": "public",
-    "testCount": 11,
+    "testCount": 12,
     "coverage": {
       "lines": {
-        "covered": 86,
-        "total": 86,
-        "percent": 100
+        "covered": 133,
+        "total": 135,
+        "percent": 98.52
       },
       "branches": {
-        "covered": 38,
-        "total": 38,
-        "percent": 100
+        "covered": 54,
+        "total": 68,
+        "percent": 79.41
       },
       "functions": {
-        "covered": 4,
-        "total": 5,
-        "percent": 80
+        "covered": 13,
+        "total": 15,
+        "percent": 86.67
       }
     }
   },
@@ -1737,7 +1737,7 @@
       "rehype",
       "react-markdown"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -1928,7 +1928,7 @@
     "libraries": [
       "sharp"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -2162,16 +2162,16 @@
     ],
     "status": "public",
     "featured": true,
-    "testCount": 6,
+    "testCount": 8,
     "coverage": {
       "lines": {
-        "covered": 173,
-        "total": 173,
+        "covered": 178,
+        "total": 178,
         "percent": 100
       },
       "branches": {
-        "covered": 81,
-        "total": 81,
+        "covered": 84,
+        "total": 84,
         "percent": 100
       },
       "functions": {
@@ -2311,7 +2311,7 @@
     "libraries": [
       "minisearch"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -5020,7 +5020,7 @@
     "libraries": [
       "mathjs"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -5170,7 +5170,7 @@
       "ajv",
       "ajv-formats"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 1,
     "coverage": {
@@ -5210,7 +5210,7 @@
       "smol-toml",
       "ini"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 1,
     "coverage": {

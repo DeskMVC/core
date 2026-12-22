@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/browser",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Automate browser workflows and capture rendered page screenshots, text, and HTML.",
   "license": "MIT",
   "repository": {
@@ -20,5 +20,11 @@
   },
   "dependencies": {
     "playwright": "1.66.0"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "executables": "browser-runtime",
+      "network": "optional"
+    }
   }
 }

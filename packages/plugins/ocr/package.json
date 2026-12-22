@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/ocr",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Extract text from images and scanned documents.",
   "license": "MIT",
   "repository": {

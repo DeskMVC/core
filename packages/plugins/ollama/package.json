@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/ollama",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Run inference using locally hosted language models.",
   "license": "MIT",
   "repository": {

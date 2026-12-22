@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/react-table",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Build custom React tables and render only visible rows for large datasets.",
   "license": "MIT",
   "repository": {

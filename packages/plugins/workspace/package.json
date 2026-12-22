@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/workspace",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,5 +17,11 @@
   "exports": {
     ".": "./src/index.ts",
     "./settings": "./src/settings.ts"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": false,
+      "filesystem": "workspace"
+    }
   }
 }

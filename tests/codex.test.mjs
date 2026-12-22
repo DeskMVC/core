@@ -144,3 +144,17 @@ test("Codex rejects when an activity observer fails", async t => {
     },
   }), /Observer failed/);
 });
+
+test("Codex streams historical output larger than its former buffer limit", async t => {
+  const executable = await fixture(t, `
+    import { writeFile } from "node:fs/promises";
+    const args = process.argv.slice(2);
+    const event = JSON.stringify({ type: "item.completed", payload: "x".repeat(128 * 1024) });
+    for (let index = 0; index < 150; index++) console.log(event);
+    await writeFile(args[args.indexOf("--output-last-message") + 1], '{"ok":true}');
+  `);
+  let count = 0;
+  const result = await runCodex("Stream", { schema, executable, onEvent() { count++; } });
+  assert.equal(count, 150);
+  assert.deepEqual(result, { ok: true });
+});

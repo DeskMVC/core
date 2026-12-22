@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/totp",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Generate and validate time-based and counter-based one-time passwords.",
   "license": "MIT",
   "repository": {

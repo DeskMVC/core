@@ -106,7 +106,7 @@ The CSS rules are scoped to `Theme`. The host owns its document-level margins an
 - Use `TreeView` with stable node IDs. Label clicks call `onLabelClick(id)` and chevron clicks call `onHandleClick(id)` while expanding or collapsing the branch. Both call `onSelect(id)`.
 - Use `CollapsibleSection` to group sidebar or panel content under a clickable heading and chevron. Pass `actions` for independent header controls, `defaultOpen` for initially collapsed or expanded content, or `open` and `onOpenChange` for controlled state. Collapsing preserves mounted content.
 - Pass `open` and `onOpenChange` to modal dialogs and the command palette. The palette opens with Ctrl/Cmd+K when its shortcut is enabled.
-- Use `CodeEditor` for line-numbered plain-text editing. Tab inserts indentation and Shift+Tab moves focus out. `MarkdownEditor` adds a side-by-side preview.
+- Use `CodeEditor` for line-numbered plain-text editing. Tab inserts indentation and Shift+Tab moves focus out. `MarkdownEditor` includes a title, Markdown formatting toolbar, and code, split, and preview views. Pass `title`, `readOnly`, or `height` to customize it.
 - `Terminal`, `FileExplorer`, and `Chat` consume host data and expose callbacks. The app decides how to execute a command, read or open a file, or send a message. The components work without Electron APIs.
 - Use `PromptInput` for a controlled message composer. It starts at two rows by default and expands as text wraps or new lines are added. Set `rows` to change its starting height, and pass actions through `toolbar` to place them beside Send. Enter submits, and Shift+Enter inserts a new line.
 
@@ -133,3 +133,11 @@ The visual suite runs in headless Chromium. Screenshot baselines are platform-sp
 ## License
 
 MIT · [DeskMVC documentation](https://deskmvc.com/docs) · [Source code](https://github.com/DeskMVC/core)
+
+### Controlled desktop layouts
+
+Pass `layout` and `onLayoutChange` to `ApplicationShell` to own sidebar and bottom-panel visibility and sizes in your app. Use `defaultLayout` for an uncontrolled initial value, or a `persistence` adapter with `load()` and `save(layout)` for workspace-specific storage. Existing `layoutKey` local-storage persistence remains available. SplitPane accepts `unit="px"` or `"percent"`, `min`, `max`, and `collapsed="first"` or `"second"`. Its `value` and `onResize` support controlled resizing and keyboard operation.
+
+Use `NavigationItem` with `actions` to place independent controls beside a selectable label. Use `DropdownMenu` with `icon` and `showLabel` to render a labeled icon trigger. Pass `header` to `ScrollArea` for a sticky toolbar in an independently scrolling panel.
+
+`ApplicationShell.paneSizing` can configure each primary, secondary or bottom pane independently. For pixel sizing on the trailing pane, pass `sizedPane: "second"`. Theme accents can also supply the `--ui-accent-foreground` CSS token. Browsers supporting `contrast-color()` select a contrasting foreground automatically.

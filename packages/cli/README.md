@@ -13,7 +13,7 @@ deskmvc new my-project
 
 Choose the blank starter or an example application from the interactive template picker. The CLI creates the project folder, installs its npm dependencies, builds the renderer, and launches Electron.
 
-Every new project includes the MVC and UI agent skills in `.agents/skills/`. The MVC skill includes a copy of the DeskMVC plugin index for discovering and reusing existing integrations.
+Every new project includes the MVC and UI agent skills in `.agents/skills/`. The MVC skill includes the DeskMVC plugin index and a versioned `plugin-catalog.json` for discovering integrations and their versions, peer dependencies, platforms and declared capabilities. A catalog capability of `null` means the plugin has no recorded capability declaration. Tools can import `pluginCatalog()` from `@deskmvc/cli/catalog`.
 
 The first launch may download the Electron binary. See the [quickstart](https://deskmvc.com/docs/quickstart) for a walkthrough.
 
@@ -26,6 +26,9 @@ The first launch may download the Electron binary. See the [quickstart](https://
 | `deskmvc new my-project --template blank` | Creates the blank starter without a template prompt. |
 | `deskmvc new my-project --template greeting` | Creates a project from the Greeting example. |
 | `deskmvc new my-project --out packages` | Creates the project at `packages/my-project`. |
+| `deskmvc new my-project --no-install` | Creates project source for a managed toolchain without installing or launching. |
+| `deskmvc new my-project --no-launch` | Creates and installs a project without launching Electron. |
+| `deskmvc plugins` | Prints the versioned plugin catalog and capability metadata as JSON. |
 | `deskmvc --help` | Displays the available commands. |
 
 The executable is also available as `desk-mvc`. Use `-t` as shorthand for `--template` and `-o` for `--out`. The output directory may be absolute or relative, and is created if it does not exist.

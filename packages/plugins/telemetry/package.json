@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/telemetry",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Collect and export application metrics and traces.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/devserver",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -21,5 +21,11 @@
   "description": "Configure and manage local development servers across different project stacks.",
   "dependencies": {
     "@deskmvc/workspace": "workspace:*"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "executables": "host-defined",
+      "network": "loopback"
+    }
   }
 }

@@ -42,8 +42,10 @@ export function Grid({ columns = 2, ...props }: LayoutProps & { columns?: 1 | 2 
   return <Layout {...props} kind="grid" columns={columns} />;
 }
 /** An independently scrollable, keyboard-focusable region. */
-export function ScrollArea({ children, label = "Scrollable content" }: Children & { label?: string }) {
-  return <div className="ui-scroll" tabIndex={0} role="region" aria-label={label}>{children}</div>;
+export function ScrollArea({ children, label = "Scrollable content", header }: Children & { label?: string; header?: ReactNode }) {
+  return <div className="ui-scroll" tabIndex={0} role="region" aria-label={label}>
+    {header != null && <div className="ui-scroll-header">{header}</div>}{children}
+  </div>;
 }
 /** A padded content area with a readable maximum width. */
 export function Container({ children, width = "wide" }: Children & { width?: "reading" | "wide" | "full" }) {
@@ -70,14 +72,21 @@ export type SplitPaneProps = {
   initial?: number;
   label?: string;
   value?: number;
-  onResize?: (percent: number) => void;
+  onResize?: (size: number) => void;
+  unit?: "percent" | "px";
+  min?: number;
+  max?: number;
+  collapsed?: "first" | "second";
+  sizedPane?: "first" | "second";
 };
 
-function clamp(value: number) { return Math.round(Math.min(90, Math.max(10, Number.isFinite(value) ? value : 50))); }
+
 
 /** A split with a pointer-draggable and keyboard-operated divider. */
 export function SplitPane({ first, second, orientation = "horizontal", initial = 50,
-  label = "Resize panes", value, onResize }: SplitPaneProps) {
+  label = "Resize panes", value, onResize, unit = "percent", min = unit === "px" ? 0 : 10,
+  max = unit === "px" ? 2000 : 90, collapsed, sizedPane = "first" }: SplitPaneProps) {
+  function clamp(value: number) { return Math.round(Math.min(max, Math.max(min, Number.isFinite(value) ? value : 50))); }
   const [position, setPosition] = useState(clamp(initial));
   const percent = clamp(value ?? position);
   const horizontal = orientation === "horizontal";
@@ -89,21 +98,23 @@ export function SplitPane({ first, second, orientation = "horizontal", initial =
   function move(event: PointerEvent<HTMLDivElement>) {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
     const bounds = event.currentTarget.parentElement!.getBoundingClientRect();
-    const offset = horizontal ? event.clientX - bounds.left : event.clientY - bounds.top;
-    update(offset / (horizontal ? bounds.width : bounds.height) * 100);
+    const total = horizontal ? bounds.width : bounds.height;
+    const start = horizontal ? event.clientX - bounds.left : event.clientY - bounds.top;
+    const offset = sizedPane === "first" ? start : total - start;
+    if (total > 0) update(unit === "px" ? offset : offset / total * 100);
   }
   function key(event: KeyboardEvent<HTMLDivElement>) {
     const decrement = horizontal ? "ArrowLeft" : "ArrowUp";
     const increment = horizontal ? "ArrowRight" : "ArrowDown";
     if (![decrement, increment, "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const step = event.shiftKey ? 10 : 2;
-    update(event.key === "Home" ? 10 : event.key === "End" ? 90 : percent + (event.key === decrement ? -step : step));
+    const step = (event.shiftKey ? 10 : 2) * (unit === "px" ? 5 : 1);
+    update(event.key === "Home" ? min : event.key === "End" ? max : percent + (event.key === decrement ? -step : step) * (sizedPane === "first" ? 1 : -1));
   }
-  return <div className="ui-split" data-orientation={orientation} style={{ "--ui-split": `${percent}%` } as CSSProperties}>
+  return <div className="ui-split" data-orientation={orientation} data-collapsed={collapsed} data-sized-pane={sizedPane} style={{ "--ui-split": `${percent}${unit === "px" ? "px" : "%"}` } as CSSProperties}>
     <div className="ui-pane">{first}</div>
     <div className="ui-sash" role="separator" aria-label={label} aria-orientation={horizontal ? "vertical" : "horizontal"}
-      aria-valuenow={percent} aria-valuemin={10} aria-valuemax={90} tabIndex={0}
+      aria-valuenow={percent} aria-valuemin={min} aria-valuemax={max} tabIndex={0}
       onKeyDown={key} onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
       onPointerMove={move} />
     <div className="ui-pane">{second}</div>

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/supabase",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Connect to Supabase database, storage and authentication services.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-lancedb",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Local and remote vector storage and similarity search.",
   "license": "MIT",
   "repository": {

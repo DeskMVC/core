@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/s3",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Manage objects in S3-compatible storage services.",
   "license": "MIT",
   "repository": {

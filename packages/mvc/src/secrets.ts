@@ -2,7 +2,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 type ReadSecret = (key: string) => Promise<string>;
 type Prompt = (key: string, save: (value: string, global: boolean) => Promise<void>) => Promise<string>;
-const secretContext = new AsyncLocalStorage<ReadSecret>();
+const contextKey = Symbol.for("@deskmvc/mvc/secret-context");
+const contexts = globalThis as typeof globalThis & { [contextKey]?: AsyncLocalStorage<ReadSecret> };
+const secretContext = contexts[contextKey] ??= new AsyncLocalStorage<ReadSecret>();
 const globalService = "DeskMVC/Global";
 
 export class SecretCancelledError extends Error {

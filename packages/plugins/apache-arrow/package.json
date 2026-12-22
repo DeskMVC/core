@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/apache-arrow",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Read and manipulate columnar data in memory.",
   "license": "MIT",
   "repository": {

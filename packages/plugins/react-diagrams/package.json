@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/react-diagrams",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Build interactive node-based diagrams and workflow editors.",
   "license": "MIT",
   "repository": {

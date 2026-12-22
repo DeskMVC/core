@@ -480,6 +480,12 @@
           "type": "string | undefined",
           "required": false,
           "default": "\"Scrollable content\""
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
         }
       ],
       "composition": "Compose with UI primitives inside Theme. Use spacing tokens for padding and gaps.",
@@ -606,9 +612,51 @@
         },
         {
           "name": "onResize",
-          "type": "((percent: number) => void) | undefined",
+          "type": "((size: number) => void) | undefined",
           "required": false,
           "default": null
+        },
+        {
+          "name": "unit",
+          "type": "\"percent\" | \"px\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "percent",
+            "px"
+          ],
+          "default": "\"percent\""
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "default": "unit === \"px\" ? 0 : 10"
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "unit === \"px\" ? 2000 : 90"
+        },
+        {
+          "name": "collapsed",
+          "type": "\"first\" | \"second\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "first",
+            "second"
+          ],
+          "default": null
+        },
+        {
+          "name": "sizedPane",
+          "type": "\"first\" | \"second\" | undefined",
+          "required": false,
+          "allowedValues": [
+            "first",
+            "second"
+          ],
+          "default": "\"first\""
         }
       ],
       "composition": "Use first and second for the pane content. For controlled sizing pass value and onResize.",
@@ -2668,6 +2716,12 @@
           "type": "(() => void) | undefined",
           "required": false,
           "default": null
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "default": null
         }
       ],
       "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
@@ -2825,6 +2879,16 @@
             true
           ],
           "default": null
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "false"
         }
       ],
       "composition": "Supply app-owned destinations and callbacks. Compose navigation surfaces inside shell regions.",
@@ -3571,7 +3635,7 @@
     {
       "name": "MarkdownEditor",
       "category": "Workspace",
-      "description": "An editable Markdown source pane beside a live preview.",
+      "description": "A titled Markdown editor with formatting tools and code, split, and preview views.",
       "properties": [
         {
           "name": "value",
@@ -3583,6 +3647,28 @@
           "name": "onChange",
           "type": "(value: string) => void",
           "required": true,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Markdown\""
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": "false"
+        },
+        {
+          "name": "height",
+          "type": "string | number | undefined",
+          "required": false,
           "default": null
         }
       ],
@@ -4190,6 +4276,36 @@
         {
           "name": "layoutKey",
           "type": "string | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "layout",
+          "type": "{ primary: boolean; secondary: boolean; bottom: boolean; primarySize: number; secondarySize: number; bottomSize: number; } | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultLayout",
+          "type": "Partial<{ primary: boolean; secondary: boolean; bottom: boolean; primarySize: number; secondarySize: number; bottomSize: number; }> | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onLayoutChange",
+          "type": "((layout: ApplicationShellLayout) => void) | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "persistence",
+          "type": "{ load(): Partial<ApplicationShellLayout>; save(layout: ApplicationShellLayout): void; } | undefined",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "paneSizing",
+          "type": "Partial<Record<\"primary\" | \"secondary\" | \"bottom\", Pick<SplitPaneProps, \"min\" | \"max\" | \"unit\" | \"sizedPane\">>> | undefined",
           "required": false,
           "default": null
         }

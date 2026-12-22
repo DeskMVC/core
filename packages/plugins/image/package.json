@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/image",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "In testing. Resize, crop, composite and convert images.",
   "license": "MIT",
   "repository": {

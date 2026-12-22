@@ -603,3 +603,20 @@ test("toolbar arrow navigation skips disabled commands and wraps", (t) => {
   key(first, "ArrowLeft");
   assert.ok(document.activeElement === last);
 });
+
+test("controlled shell state and pixel pane sizing are exposed through props", t => {
+  const changes = t.mock.fn();
+  const layout = { primary: true, secondary: false, bottom: false, primarySize: 220, secondarySize: 76, bottomSize: 72 };
+  const props = { primarySidebar: "Projects", children: "Editor", layout, onLayoutChange: changes,
+    paneSizing: { primary: { unit: "px", min: 180, max: 400 } } };
+  const view = mount(t, h(UI.ApplicationShell, props));
+  const sash = view.one('[aria-label="Resize primary sidebar"]');
+  assert.equal(sash.getAttribute("aria-valuenow"), "220");
+  key(sash, "ArrowRight");
+  assert.equal(changes.mock.calls.at(-1).arguments[0].primarySize, 230);
+  click(view.one('[aria-label="Hide primary sidebar"]'));
+  assert.equal(changes.mock.calls.at(-1).arguments[0].primary, false);
+  assert.equal(view.all('aside[aria-label="Primary sidebar"]').length, 1);
+  view.render(h(UI.ApplicationShell, { ...props, layout: { ...layout, primary: false } }));
+  assert.equal(view.all('aside[aria-label="Primary sidebar"]').length, 0);
+});

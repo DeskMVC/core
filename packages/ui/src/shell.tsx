@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { SplitPane } from "./layout";
+import { SplitPane, type SplitPaneProps } from "./layout";
 import { IconButton } from "./controls";
 
 export type ApplicationShellProps = {
@@ -15,14 +15,20 @@ export type ApplicationShellProps = {
   bottomPanel?: ReactNode;
   statusBar?: ReactNode;
   layoutKey?: string;
+  layout?: ApplicationShellLayout;
+  defaultLayout?: Partial<ApplicationShellLayout>;
+  onLayoutChange?: (layout: ApplicationShellLayout) => void;
+  persistence?: { load(): Partial<ApplicationShellLayout>; save(layout: ApplicationShellLayout): void };
+  paneSizing?: Partial<Record<"primary" | "secondary" | "bottom", Pick<SplitPaneProps, "unit" | "min" | "max" | "sizedPane">>>;
 };
 
 const initialLayout = { primary: true, secondary: true, bottom: true, primarySize: 22, secondarySize: 76, bottomSize: 72 };
-type Layout = typeof initialLayout;
-function loadLayout(key?: string): Layout {
+export type ApplicationShellLayout = typeof initialLayout;
+type Layout = ApplicationShellLayout;
+function loadLayout(key?: string, defaults?: Partial<Layout>, persistence?: ApplicationShellProps["persistence"]): Layout {
+  const layout = { ...initialLayout, ...defaults };
   try {
-    const saved = key && typeof localStorage !== "undefined" ? JSON.parse(localStorage.getItem(key) ?? "null") : null;
-    const layout = { ...initialLayout };
+    const saved = persistence ? persistence.load() : key && typeof localStorage !== "undefined" ? JSON.parse(localStorage.getItem(key) ?? "null") : null;
     for (const field of ["primary", "secondary", "bottom"] as const) {
       if (typeof saved?.[field] === "boolean") layout[field] = saved[field];
     }
@@ -31,7 +37,7 @@ function loadLayout(key?: string): Layout {
     }
     return layout;
   } catch {
-    return initialLayout;
+    return layout;
   }
 }
 
@@ -41,13 +47,22 @@ function Slot({ name, children }: { name: string; children?: ReactNode }) {
 
 /** An optional-region desktop shell with resizable, collapsible, persistent panes. */
 export function ApplicationShell({ children, titleBar, menuBar, activityBar, primarySidebar, secondarySidebar,
-  tabBar, breadcrumbs, toolbar, bottomPanel, statusBar, layoutKey }: ApplicationShellProps) {
-  const [layout, setLayout] = useState(() => loadLayout(layoutKey));
+  tabBar, breadcrumbs, toolbar, bottomPanel, statusBar, layoutKey, layout: controlledLayout, defaultLayout, onLayoutChange, persistence, paneSizing }: ApplicationShellProps) {
+  const [localLayout, setLocalLayout] = useState(() => loadLayout(layoutKey, defaultLayout, persistence));
+  const layout = controlledLayout ?? localLayout;
+  function setLayout(update: (current: Layout) => Layout) {
+    const next = update(layout);
+    if (controlledLayout === undefined) setLocalLayout(next);
+    onLayoutChange?.(next);
+  }
   useEffect(() => {
-    if (layoutKey) {
+    if (persistence) {
+      try { persistence.save(layout); } catch { /* Persistence can be unavailable. */ }
+    }
+    else if (layoutKey) {
       try { localStorage.setItem(layoutKey, JSON.stringify(layout)); } catch { /* Storage can be disabled. */ }
     }
-  }, [layout, layoutKey]);
+  }, [layout, layoutKey, persistence]);
 
   const controls = [
     { key: "primary", content: primarySidebar, name: "Primary sidebar" },
@@ -61,14 +76,14 @@ export function ApplicationShell({ children, titleBar, menuBar, activityBar, pri
   </main>;
   const center = secondarySidebar && layout.secondary ? <SplitPane first={workspace}
     second={<aside className="ui-shell-aside" aria-label="Secondary sidebar">{secondarySidebar}</aside>}
-    label="Resize secondary sidebar" value={layout.secondarySize}
+    {...paneSizing?.secondary} label="Resize secondary sidebar" value={layout.secondarySize}
     onResize={secondarySize => setLayout(current => ({ ...current, secondarySize }))} /> : workspace;
   const sides = primarySidebar && layout.primary ? <SplitPane first={<aside className="ui-shell-aside" aria-label="Primary sidebar">
-    {primarySidebar}</aside>} second={center} label="Resize primary sidebar" value={layout.primarySize}
+    {primarySidebar}</aside>} second={center} {...paneSizing?.primary} label="Resize primary sidebar" value={layout.primarySize}
     onResize={primarySize => setLayout(current => ({ ...current, primarySize }))} /> : center;
   const body = bottomPanel && layout.bottom ? <SplitPane orientation="vertical" first={sides}
     second={<section className="ui-shell-aside" aria-label="Bottom panel">{bottomPanel}</section>}
-    label="Resize bottom panel" value={layout.bottomSize}
+    {...paneSizing?.bottom} label="Resize bottom panel" value={layout.bottomSize}
     onResize={bottomSize => setLayout(current => ({ ...current, bottomSize }))} /> : sides;
 
   return <div className="ui-shell">
