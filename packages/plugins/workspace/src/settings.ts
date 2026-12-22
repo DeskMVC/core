@@ -12,6 +12,11 @@ export function resolveWorkspaceRoot(
   projectRoot: string,
   { rootPath = settings.rootPath }: Partial<WorkspaceSettings> = {},
 ) {
+  const managedRoot = process.env.DESKMVC_WORKSPACE_ROOT;
+  if (managedRoot) {
+    if (rootPath === settings.rootPath) return resolve(managedRoot);
+    if (rootPath.startsWith(":project/")) return resolveProjectPath(managedRoot, rootPath);
+  }
   return resolveProjectPath(projectRoot, rootPath);
 }
 

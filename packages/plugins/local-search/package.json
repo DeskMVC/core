@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/local-search",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Index local notes or records in memory and find matches by text.",
   "license": "MIT",
   "repository": {

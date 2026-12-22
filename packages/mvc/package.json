@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/mvc",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -18,14 +18,45 @@
     "renderer.ts",
     "tsconfig.json",
     "typecheck.mjs",
-    "vite.config.ts"
+    "vite.config.ts",
+    "compiler.mjs",
+    "loader.mjs",
+    "managed.mjs",
+    "isolation.mjs",
+    "toolchain.mjs",
+    "compiler.d.mts",
+    "loader.d.mts",
+    "managed.d.mts",
+    "isolation.d.mts",
+    "toolchain.d.mts"
   ],
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./desktop": "./src/desktop.ts",
     "./secrets": "./src/secrets.ts",
-    "./preload": "./src/preload.cjs"
+    "./preload": "./src/preload.cjs",
+    "./compiler": {
+      "types": "./compiler.d.mts",
+      "default": "./compiler.mjs"
+    },
+    "./loader": {
+      "types": "./loader.d.mts",
+      "default": "./loader.mjs"
+    },
+    "./testing": "./src/testing.ts",
+    "./managed": {
+      "types": "./managed.d.mts",
+      "default": "./managed.mjs"
+    },
+    "./isolation": {
+      "types": "./isolation.d.mts",
+      "default": "./isolation.mjs"
+    },
+    "./toolchain": {
+      "types": "./toolchain.d.mts",
+      "default": "./toolchain.mjs"
+    }
   },
   "peerDependencies": {
     "react": "^19.0.0",

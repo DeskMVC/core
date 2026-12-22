@@ -17,7 +17,7 @@ test("desktop startup uses default window behavior and reports a failed activati
   });
   let attempts = 0;
   class BrowserWindow {
-    webContents = new EventEmitter();
+    webContents = Object.assign(new EventEmitter(), { setWindowOpenHandler() {} });
 
     async loadFile() {
       if (++attempts === 2) throw new Error("Could not load window");
@@ -25,13 +25,15 @@ test("desktop startup uses default window behavior and reports a failed activati
       assert.equal(this.webContents.listenerCount("will-prevent-unload"), 0);
     }
 
+    isVisible() { return true; }
+
     static getAllWindows() {
       return [];
     }
   }
   const report = t.mock.method(console, "error", () => {});
   t.mock.module("electron", { exports: {
-    app, BrowserWindow, dialog: {}, ipcMain: { handle() {} }, shell: {},
+    app, BrowserWindow, dialog: {}, ipcMain: { handle() {} }, shell: {}, Menu: {}, nativeTheme: {}, nativeImage: {}, powerMonitor: {},
   } });
   await import("../packages/mvc/desktop.ts");
   await activated.promise;

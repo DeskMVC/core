@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/notifications",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Display native desktop notifications.",
   "license": "MIT",
   "repository": {

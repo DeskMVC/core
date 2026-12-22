@@ -1,0 +1,68 @@
+@import "@deskmvc/ui/styles.css";
+
+body { margin: 0; }
+.author-shell {
+  display: grid;
+  grid-template-columns: clamp(150px, 18vw, 220px) minmax(0, 1fr) clamp(230px, 27vw, 340px);
+  height: 100dvh;
+}
+.author-shell:not(:has(.author-chat)) { grid-template-columns: clamp(150px, 18vw, 220px) minmax(0, 1fr); }
+.author-sidebar, .author-chat { background: var(--ui-surface); min-height: 0; min-width: 0; }
+.author-sidebar { padding: 12px; overflow: auto; border-right: 1px solid var(--ui-border); }
+.author-sidebar h2, .author-chat h2 { font-size: 13px; margin: 0; }
+.author-create { display: flex; gap: 4px; margin: 12px 0; }
+.author-create input { flex: 1; min-width: 0; }
+.author-projects { display: grid; gap: 3px; }
+.author-projects button, .author-tabs button {
+  background: transparent; border: 0; border-radius: var(--ui-radius);
+  color: var(--ui-muted); text-align: left; padding: 8px; cursor: pointer;
+}
+.author-projects button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.author-projects button:hover, .author-tabs button:hover { background: var(--ui-hover); }
+.author-projects button[aria-current], .author-tabs button[aria-current] { background: var(--ui-raised); color: var(--ui-text); }
+.author-main { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.author-header, .author-toolbar, .author-chat header, .author-actions {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+}
+.author-header { padding: 12px 16px; border-bottom: 1px solid var(--ui-border); }
+.author-header h1 { font-size: 17px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.author-actions { flex-shrink: 0; }
+.author-actions span, .author-muted { color: var(--ui-muted); font-size: 12px; }
+.author-tabs { display: flex; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--ui-border); }
+.author-content { display: flex; flex-direction: column; flex: 1; overflow: auto; gap: 16px; padding: 16px; }
+.author-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.author-field textarea { min-height: 100px; resize: vertical; }
+.author-writing { flex: 1; min-height: 240px; }
+.author-writing textarea { flex: 1; min-height: 200px; line-height: 1.6; font-family: inherit; }
+.author-shell input, .author-shell textarea {
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface);
+  color: var(--ui-text); font: inherit; padding: 8px; min-width: 0;
+}
+.author-toolbar { justify-content: flex-end; }
+.author-toolbar .author-muted { margin-right: auto; }
+.author-error { color: var(--ui-danger); padding: 8px 16px; margin: 0; }
+.author-empty { padding: 24px; color: var(--ui-muted); }
+.author-export { overflow-wrap: anywhere; font-size: 12px; }
+.author-preview { max-width: 760px; width: 100%; margin: 0 auto; overflow-wrap: anywhere; }
+.author-chat { display: flex; flex-direction: column; border-left: 1px solid var(--ui-border); }
+.author-chat header { padding: 12px; border-bottom: 1px solid var(--ui-border); }
+.author-messages { display: flex; flex: 1; flex-direction: column; gap: 12px; overflow: auto; padding: 12px; }
+.author-messages article { border-radius: var(--ui-radius); padding: 8px; overflow-wrap: anywhere; }
+.author-messages article[data-role="user"] { background: var(--ui-raised); }
+.author-messages strong { display: block; font-size: 12px; color: var(--ui-muted); margin-bottom: 6px; }
+.author-composer { display: grid; gap: 6px; padding: 12px; border-top: 1px solid var(--ui-border); }
+.author-composer textarea { resize: vertical; min-height: 80px; }
+.author-composer button { justify-self: end; }
+.author-messages pre, .author-preview pre { overflow: auto; }
+@media (max-width: 760px) {
+  .author-shell, .author-shell:not(:has(.author-chat)) { grid-template-columns: 132px minmax(0, 1fr); }
+  .author-shell:has(.author-chat) { grid-template-rows: minmax(0, 1fr) minmax(180px, 38dvh); }
+  .author-chat { grid-column: 2; grid-row: 2; border-left: 0; border-top: 1px solid var(--ui-border); }
+  .author-sidebar { grid-row: 1 / -1; }
+  .author-header { flex-wrap: wrap; }
+  .author-actions { flex-wrap: wrap; flex-shrink: 1; }
+  .author-tabs { flex-wrap: wrap; }
+}
+.author-add { border: 0; background: transparent; color: var(--ui-text); border-radius: var(--ui-radius); padding: 0 10px; }
+.author-add:enabled:hover { background: var(--ui-hover); }
+.author-add:disabled { opacity: .45; }

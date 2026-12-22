@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/microsoft-365",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Access Microsoft 365 services through Microsoft Graph.",
   "license": "MIT",
   "repository": {

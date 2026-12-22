@@ -63,7 +63,8 @@ export const previews = {
   Code: () => <UI.Code block>{'const workspace = "DeskMVC";'}</UI.Code>,
   Markdown: () => <UI.Markdown source={"## Release notes\n\n- **Keyboard** navigation\n- Inline `code`"} />,
   Link: p => <UI.Link href="#preview">{p.label}</UI.Link>,
-  Icon: p => <UI.Icon name="settings" size={p.size} label={p.label} />,
+  Icon: p => <UI.Icon name={p.value} size={p.size} label={p.label} />,
+  DynamicIcon: p => <UI.DynamicIcon name={p.value} size={p.size} label={p.label} />,
   Badge: p => <UI.Badge tone={p.tone}>{p.label}</UI.Badge>,
   Avatar: p => <UI.Avatar name={p.label} size={p.size} />,
   Button: p => <UI.Button size={p.size} variant={p.variant} disabled={p.disabled} loading={p.loading} onClick={() => p.notify("Button pressed")}>{p.label}</UI.Button>,
@@ -121,6 +122,10 @@ export const previews = {
   EmptyState: p => <UI.EmptyState title={p.label} description="Create a project to start tracking issues." icon="folder" action={<UI.Button>New project</UI.Button>} />,
   Panel: p => <UI.Panel header={<UI.PanelHeader title={p.label} />}><UI.Box padding="md">{demoBody}</UI.Box></UI.Panel>,
   PanelHeader: p => <UI.PanelHeader title={p.label} actions={<UI.IconButton icon="more" label="More actions" />} />,
+  CollapsibleSection: p => <UI.CollapsibleSection title={p.label} actions={<UI.IconButton icon="add" label="Add item" onClick={() => p.notify("Add item")} />}>
+    <UI.NavigationItem icon="file">Project notes</UI.NavigationItem>
+    <UI.NavigationItem icon="folder">Resources</UI.NavigationItem>
+  </UI.CollapsibleSection>,
   Toolbar: p => <UI.Toolbar label={p.label}><UI.IconButton icon="add" label="Add" /><UI.IconButton icon="refresh" label="Refresh" /><UI.Button size="sm">Export</UI.Button></UI.Toolbar>,
   Inspector: p => <UI.Inspector title={p.label}><UI.DescriptionList items={[{ term: "Owner", value: "Arden" }]} /></UI.Inspector>,
   PropertyEditor: p => <UI.PropertyEditor properties={[{ id: "name", label: p.label, type: "text", value: p.value },

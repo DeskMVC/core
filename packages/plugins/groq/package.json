@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/groq",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Access hosted language model inference.",
   "license": "MIT",
   "repository": {
@@ -20,5 +20,11 @@
   },
   "dependencies": {
     "groq-sdk": "1.6.0"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "secrets": true
+    }
   }
 }

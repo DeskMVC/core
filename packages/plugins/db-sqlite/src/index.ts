@@ -30,10 +30,11 @@ export async function openProjectDatabase(
   { filePath = settings.filePath }: Partial<SqliteSettings> = {},
 ) {
   const projectRelative = filePath.startsWith(":project/");
+  const dataRoot = process.env.DESKMVC_WORKSPACE_ROOT ?? projectRoot;
   const file = projectRelative
-    ? relative(projectRoot, resolveProjectPath(projectRoot, filePath)).split(sep).join("/")
+    ? relative(dataRoot, resolveProjectPath(dataRoot, filePath)).split(sep).join("/")
     : filePath;
-  const root = projectRelative ? projectRoot : resolveWorkspaceRoot(projectRoot);
+  const root = projectRelative ? dataRoot : resolveWorkspaceRoot(projectRoot);
   const workspace = await createWorkspace(root);
   await workspace.resolveFilePath(file);
   await workspace.mkdir(posix.dirname(file), { recursive: true });

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/mcp",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Connect to MCP servers and expose application tools.",
   "license": "MIT",
   "repository": {

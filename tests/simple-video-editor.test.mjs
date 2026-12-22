@@ -1,0 +1,164 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { mkdtemp, rm, readFile, readdir, stat } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { metadata, processMedia } from "../packages/plugins/ffmpeg/src/index.ts";
+import config from "../examples/simple-video-editor/app.ts";
+import { emptyProject, split, insertFreeze, changeClipSpeed, fitNarration, putNarration, duration, resizeTimelineItem, moveTimelineItem, reorderClip } from "../examples/simple-video-editor/app/models/timeline.ts";
+
+test("editor imports, splits, freezes, extends, changes speed, narrates, saves and exports real media", async t => {
+  const directory = await mkdtemp(join(tmpdir(), "deskmvc-video-editor-"));
+  const originalRoot = config.settings.workspace.rootPath;
+  config.settings.workspace.rootPath = join(directory, "workspace");
+  t.after(async () => { config.settings.workspace.rootPath = originalRoot; await rm(directory, { recursive: true, force: true }); });
+  const source = join(directory, "recording.mp4");
+  const narration = join(directory, "speech.mp3");
+  await processMedia(["-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "4", "-c:v", "libx264", "-c:a", "aac", source]);
+  await processMedia(["-f", "lavfi", "-i", "sine=frequency=660:sample_rate=48000", "-t", "2", narration]);
+  const calls = [];
+  const modelUrl = new URL("../examples/simple-video-editor/app/models/editor.ts", import.meta.url);
+  const previousKey = process.env.OPENAI_API_KEY;
+  delete process.env.OPENAI_API_KEY;
+  t.after(() => {
+    if (previousKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = previousKey;
+  });
+  const pluginUrl = import.meta.resolve("@deskmvc/openai", modelUrl.href);
+  const getSecret = t.mock.fn(async () => "test-keychain-key");
+  t.mock.module(import.meta.resolve("@deskmvc/mvc/secrets", pluginUrl), { exports: { getSecret } });
+  t.mock.method(globalThis, "fetch", async (input, init) => {
+    const request = new Request(input, init);
+    assert.equal(new URL(request.url).pathname, "/v1/audio/speech");
+    assert.equal(request.headers.get("authorization"), "Bearer test-keychain-key");
+    calls.push(await request.json());
+    return new Response(await readFile(narration), { headers: { "Content-Type": "audio/mpeg" } });
+  });
+  const { importMedia, freeze, narrate, saveProject, openProject, listProjects, renderProject, startExport, exportStatus, cancelExport } = await import(modelUrl.href);
+  const asset = await importMedia(source);
+  assert.equal(asset.kind, "video");
+  assert.ok(asset.thumbnail && asset.waveform.length);
+  const original = { ...emptyProject(), name: "Demo", video: [{ id: "recording", asset, start: 0, duration: asset.duration, speed: 1 }] };
+  let project = split(original, 2, "second");
+  assert.equal(project.video[1].start, 2);
+  assert.equal(original.video.length, 1);
+  project = { ...project, video: project.video.filter(c => c.id !== "second") };
+  const still = await freeze(source, 1);
+  assert.equal(still.kind, "image");
+  project = insertFreeze(project, 1, { id: "freeze", asset: still, start: 0, duration: 0.5, speed: 1 }, "tail");
+  assert.deepEqual(project.video.map(c => c.id), ["recording", "freeze", "tail"]);
+  project = changeClipSpeed(project, "tail", 2);
+  assert.equal(project.video[2].duration, 0.5);
+  const speech = await narrate("This is a feature demonstration.", "coral");
+  assert.equal(speech.kind, "audio");
+  assert.ok(speech.waveform.length);
+  project = putNarration(project, speech, "This is a feature demonstration.", "coral", 1, "voice");
+  const changed = await narrate("Updated demonstration narration.", "nova");
+  project = putNarration(project, changed, "Updated demonstration narration.", "nova", 3, "new-id", "voice");
+  assert.equal(project.audio.length, 1);
+  assert.equal(project.audio[0].position, 1);
+  assert.equal(project.audio[0].id, "voice");
+  assert.equal(calls[1].voice, "nova");
+  assert.equal(calls[1].model, "gpt-4o-mini-tts");
+  assert.deepEqual(getSecret.mock.calls.map(call => call.arguments), [["openai-api-key"], ["openai-api-key"]]);
+  project = fitNarration(project, "freeze");
+  assert.equal(project.video[1].duration, changed.duration);
+  const extended = resizeTimelineItem(project, "video", project.video[1], "right", 1);
+  assert.equal(extended.video[1].duration, changed.duration + 1);
+  const trimmed = resizeTimelineItem(project, "video", project.video[2], "left", 0.1);
+  assert.ok(Math.abs(trimmed.video[2].start - 1.2) < 0.0001);
+  assert.ok(Math.abs(trimmed.video[2].duration - 0.4) < 0.0001);
+  assert.equal(moveTimelineItem(project, "audio", project.audio[0], 0.5).audio[0].position, 1.5);
+  assert.equal(reorderClip(project, "tail", 0).video[0].id, "tail");
+  project.overlays = [{ id: "caption", text: "Step one", position: 0.5, duration: 1 }];
+  await saveProject(project);
+  assert.deepEqual(await openProject(), project);
+  await saveProject({ ...project, name: "Second demo" });
+  assert.deepEqual(await listProjects(), ["Demo", "Second demo"]);
+  assert.deepEqual(await openProject("Demo"), project);
+  const output = join(directory, "finished.mp4");
+  const progress = [];
+  await renderProject(project, output, undefined, fraction => progress.push(fraction));
+  const info = await metadata(output);
+  assert.ok(Math.abs(Number(info.format.duration) - duration(project)) < 0.2);
+  assert.equal(info.streams.find(s => s.codec_type === "video").codec_name, "h264");
+  assert.equal(info.streams.find(s => s.codec_type === "audio").codec_name, "aac");
+  assert.equal(progress.at(-1), 1);
+  await assert.rejects(renderProject(project, source), /different from the source/);
+  assert.ok(progress.some(p => p > 0 && p < 1));
+  // Decode every frame and sample to confirm the MP4 is playable.
+  await processMedia(["-v", "error", "-xerror", "-i", output, "-f", "null", "-"]);
+  assert.ok((await stat(output)).size > 0);
+  assert.ok(!(await readdir(config.settings.workspace.rootPath)).some(name => name.startsWith("render-")));
+  const cancelled = join(directory, "cancelled.mp4");
+  startExport(project, cancelled);
+  cancelExport();
+  for (let i = 0; i < 100 && exportStatus().status === "Rendering"; i++) await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(exportStatus().status, "Cancelled");
+  await assert.rejects(stat(cancelled), { code: "ENOENT" });
+});
+
+test("React editor routes editing commands through DeskMVC actions", async t => {
+  const { readFileSync } = await import("node:fs");
+  const { createRequire, registerHooks } = await import("node:module");
+  const { fileURLToPath } = await import("node:url");
+  const { default: ts } = await import("typescript");
+  await import("../packages/ui/tests/load-ui.mjs");
+  const requireUI = createRequire(new URL("../packages/ui/package.json", import.meta.url));
+  const { JSDOM } = requireUI("jsdom");
+  const viewUrl = new URL("../examples/simple-video-editor/app/controllers/index/index.tsx", import.meta.url);
+  const hook = registerHooks({
+    load(url, context, next) {
+      if (url !== viewUrl.href) return next(url, context);
+      const { outputText } = ts.transpileModule(readFileSync(new URL(url), "utf8"), {
+        fileName: fileURLToPath(url),
+        compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+      });
+      return { format: "module", source: outputText, shortCircuit: true };
+    },
+  });
+  t.after(() => hook.deregister());
+  const { window } = new JSDOM("<!doctype html><div id='root'></div>");
+  Object.assign(globalThis, { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true });
+  const { act, createElement } = await import("react");
+  const { createRoot } = await import("react-dom/client");
+  const { default: Editor } = await import(viewUrl.href);
+  const container = window.document.getElementById("root");
+  const root = createRoot(container);
+  t.after(() => { act(() => root.unmount()); window.close(); });
+  const media = { id: "media", path: "/recording.mp4", url: "file:///recording.mp4", name: "recording.mp4", kind: "video", duration: 4, audio: false };
+  const still = { ...media, id: "still", kind: "image", duration: 3, name: "Freeze", url: "file:///still.png" };
+  const calls = [];
+  let saved;
+  window.deskMVC = { async dispatch(route, body) {
+    calls.push({ route, body });
+    if (route === "/index/import") return { kind: "json", data: [media] };
+    if (route === "/index/freeze") return { kind: "json", data: still };
+    if (route === "/index/save") { saved = body.project; return { kind: "json", data: true }; }
+    if (route === "/index/projects") return { kind: "json", data: ["Untitled"] };
+    if (route === "/index/export") return { kind: "json", data: false };
+    throw new Error(`Unexpected route ${route}`);
+  } };
+  await act(async () => root.render(createElement(Editor, { initial: emptyProject(), projects: [] })));
+  const button = label => [...container.querySelectorAll("button")].find(node => node.textContent === label);
+  const click = async label => act(async () => button(label).click());
+  await click("Import media");
+  assert.equal(container.querySelectorAll(".video-track .clip").length, 1);
+  await act(async () => window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight" })));
+  await act(async () => window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight" })));
+  await click("Split");
+  assert.equal(container.querySelectorAll(".video-track .clip").length, 2);
+  await click("Undo");
+  assert.equal(container.querySelectorAll(".video-track .clip").length, 1);
+  await click("Redo");
+  assert.equal(container.querySelectorAll(".video-track .clip").length, 2);
+  await click("Freeze");
+  assert.equal(calls.at(-1).route, "/index/freeze");
+  assert.equal(container.querySelectorAll(".video-track .clip").length, 3);
+  await click("Save");
+  assert.equal(saved.video.length, 3);
+  assert.equal(saved.video[1].asset.kind, "image");
+  await click("Export MP4");
+  assert.equal(calls.at(-1).route, "/index/export");
+  assert.deepEqual(calls.at(-1).body.project, saved);
+});

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/socketio",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Connect to Socket.IO real-time services.",
   "license": "MIT",
   "repository": {

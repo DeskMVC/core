@@ -55,16 +55,16 @@
     ],
     "status": "public",
     "featured": true,
-    "testCount": 3,
+    "testCount": 4,
     "coverage": {
       "lines": {
-        "covered": 107,
-        "total": 107,
+        "covered": 108,
+        "total": 108,
         "percent": 100
       },
       "branches": {
-        "covered": 44,
-        "total": 44,
+        "covered": 45,
+        "total": 45,
         "percent": 100
       },
       "functions": {
@@ -1038,6 +1038,43 @@
     }
   },
   {
+    "slug": "codex",
+    "name": "Codex",
+    "title": "Codex with Electron: Structured Agent Tasks",
+    "icon": "modelcontextprotocol",
+    "category": "Artificial Intelligence",
+    "description": "Run structured Codex CLI tasks from DeskMVC main-process models, with streamed progress, cancellation, workspace isolation, and categorized failures.",
+    "tags": [
+      "Codex",
+      "Agent",
+      "CLI",
+      "Structured Output"
+    ],
+    "libraries": [
+      "Codex CLI",
+      "node:child_process"
+    ],
+    "status": "public",
+    "testCount": 12,
+    "coverage": {
+      "lines": {
+        "covered": 133,
+        "total": 135,
+        "percent": 98.52
+      },
+      "branches": {
+        "covered": 54,
+        "total": 68,
+        "percent": 79.41
+      },
+      "functions": {
+        "covered": 13,
+        "total": 15,
+        "percent": 86.67
+      }
+    }
+  },
+  {
     "slug": "anthropic",
     "name": "Anthropic",
     "title": "Anthropic Claude with Electron: AI Chat and Reasoning",
@@ -1700,7 +1737,7 @@
       "rehype",
       "react-markdown"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -1891,7 +1928,7 @@
     "libraries": [
       "sharp"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -1956,7 +1993,7 @@
     "title": "FFmpeg with Electron: Audio and Video Processing",
     "icon": "ffmpeg",
     "category": "Media",
-    "description": "Use FFmpeg and FFprobe for media transcoding, trimming, inspection, and conversion. Build desktop audio and video utilities, batch processing applications, and media export workflows. In testing.",
+    "description": "Inspect, trim, mix, and encode audio and video using FFmpeg and FFprobe, with thumbnails, waveforms, text overlays, progress reporting, and cancellation.",
     "tags": [
       "FFmpeg",
       "MP4",
@@ -1970,23 +2007,23 @@
       "ffprobe-static",
       "execa"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
-    "testCount": 1,
+    "testCount": 8,
     "coverage": {
       "lines": {
-        "covered": 18,
-        "total": 18,
+        "covered": 137,
+        "total": 137,
         "percent": 100
       },
       "branches": {
-        "covered": 3,
-        "total": 9,
-        "percent": 33.33
+        "covered": 72,
+        "total": 76,
+        "percent": 94.74
       },
       "functions": {
-        "covered": 2,
-        "total": 2,
+        "covered": 28,
+        "total": 28,
         "percent": 100
       }
     }
@@ -2125,16 +2162,16 @@
     ],
     "status": "public",
     "featured": true,
-    "testCount": 6,
+    "testCount": 8,
     "coverage": {
       "lines": {
-        "covered": 173,
-        "total": 173,
+        "covered": 178,
+        "total": 178,
         "percent": 100
       },
       "branches": {
-        "covered": 81,
-        "total": 81,
+        "covered": 84,
+        "total": 84,
         "percent": 100
       },
       "functions": {
@@ -2274,7 +2311,7 @@
     "libraries": [
       "minisearch"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -2488,7 +2525,7 @@
     "title": "Terminal with Electron and React: Native PTY and xterm.js",
     "icon": "gnubash",
     "category": "Developer Tools",
-    "description": "Run a native pseudo-terminal in the Electron main process with node-pty and display interactive terminal output in a React renderer using xterm.js. Build desktop developer tools, command consoles, and integrated terminal panels. In testing.",
+    "description": "Run native pseudo-terminals and display interactive shells or formatted, read-only process output in an xterm renderer for desktop developer tools.",
     "tags": [
       "Shell",
       "PTY",
@@ -2500,7 +2537,7 @@
       "@xterm/xterm",
       "@xterm/addon-fit"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -2716,7 +2753,7 @@
     "title": "Playwright with Electron: Browser Automation",
     "icon": "googlechrome",
     "category": "Automation",
-    "description": "Automate supported browser interactions and web workflows using Playwright. Build desktop testing utilities and repetitive browser workflows that operate on pages and application state. In testing.",
+    "description": "Automate web workflows and capture PNG screenshots, visible text, and rendered DOM HTML from JavaScript-driven pages with Playwright.",
     "tags": [
       "Playwright",
       "Browser",
@@ -2727,24 +2764,24 @@
     "libraries": [
       "playwright"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
-    "testCount": 0,
+    "testCount": 1,
     "coverage": {
       "lines": {
-        "covered": 0,
-        "total": 1,
-        "percent": 0
+        "covered": 73,
+        "total": 75,
+        "percent": 97.33
       },
       "branches": {
-        "covered": 0,
-        "total": 0,
-        "percent": null
+        "covered": 27,
+        "total": 39,
+        "percent": 69.23
       },
       "functions": {
-        "covered": 0,
-        "total": 0,
-        "percent": null
+        "covered": 5,
+        "total": 7,
+        "percent": 71.43
       }
     }
   },
@@ -4208,6 +4245,42 @@
     }
   },
   {
+    "slug": "chat",
+    "name": "Chat",
+    "title": "Chat with React and Electron: Conversation Panels",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "Add a scrolling message thread, prompt composer, or combined chat panel to a DeskMVC app and connect it to the conversation backend you use.",
+    "tags": [
+      "Chat",
+      "React",
+      "Messaging"
+    ],
+    "libraries": [
+      "@deskmvc/ui",
+      "react"
+    ],
+    "status": "public",
+    "testCount": 2,
+    "coverage": {
+      "lines": {
+        "covered": 25,
+        "total": 25,
+        "percent": 100
+      },
+      "branches": {
+        "covered": 6,
+        "total": 6,
+        "percent": 100
+      },
+      "functions": {
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    }
+  },
+  {
     "slug": "react-data-grid",
     "name": "React Data Grid",
     "title": "Data Grids with React and Electron: Editable Tables",
@@ -4947,7 +5020,7 @@
     "libraries": [
       "mathjs"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 0,
     "coverage": {
@@ -5097,7 +5170,7 @@
       "ajv",
       "ajv-formats"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 1,
     "coverage": {
@@ -5137,7 +5210,7 @@
       "smol-toml",
       "ini"
     ],
-    "status": "testing",
+    "status": "public",
     "featured": false,
     "testCount": 1,
     "coverage": {
@@ -5981,6 +6054,83 @@
         "covered": 0,
         "total": 0,
         "percent": null
+      }
+    }
+  },
+  {
+    "slug": "devserver",
+    "name": "Dev Server",
+    "title": "Dev Server",
+    "icon": "nodedotjs",
+    "category": "Developer Tools",
+    "description": "Manage local development servers with automatic or fixed ports, command presets, project-relative directories, process cleanup, and persistent logs.",
+    "tags": [
+      "CLI",
+      "Development",
+      "Servers",
+      "Processes"
+    ],
+    "libraries": [
+      "node:child_process",
+      "@deskmvc/workspace",
+      "node:net"
+    ],
+    "status": "public",
+    "testCount": 3,
+    "coverage": {
+      "lines": {
+        "covered": 357,
+        "total": 375,
+        "percent": 95.2
+      },
+      "branches": {
+        "covered": 133,
+        "total": 174,
+        "percent": 76.44
+      },
+      "functions": {
+        "covered": 54,
+        "total": 58,
+        "percent": 93.1
+      }
+    }
+  },
+  {
+    "slug": "devserver-ui",
+    "name": "Dev Server UI",
+    "title": "Dev Server UI",
+    "icon": "react",
+    "category": "User Interface",
+    "description": "Configure, start, stop, and restart development servers with automatic or fixed port assignment and live terminal logs.",
+    "tags": [
+      "React",
+      "Servers",
+      "Development",
+      "UI"
+    ],
+    "libraries": [
+      "@deskmvc/ui",
+      "react",
+      "@deskmvc/devserver",
+      "@deskmvc/terminal"
+    ],
+    "status": "public",
+    "testCount": 2,
+    "coverage": {
+      "lines": {
+        "covered": 154,
+        "total": 168,
+        "percent": 91.67
+      },
+      "branches": {
+        "covered": 39,
+        "total": 49,
+        "percent": 79.59
+      },
+      "functions": {
+        "covered": 19,
+        "total": 33,
+        "percent": 57.58
       }
     }
   }

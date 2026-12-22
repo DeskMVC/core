@@ -29,6 +29,21 @@ test("loading actions are disabled and expose their status", () => {
   assert.match(render(UI.IconButton, { icon: "add", label: "New" }), /aria-label="New"/);
 });
 
+test("built-in icons render Lucide SVGs with accessible labels and compact sizes", () => {
+  const names = ["add", "close", "search", "menu", "more", "more-vertical", "file", "folder",
+    "chevron", "back", "check", "settings", "code", "terminal", "chat", "panel", "grid",
+    "info", "warning", "trash", "upload", "download", "refresh", "send", "chart"];
+  for (const name of names) {
+    const html = render(UI.Icon, { name });
+    assert.match(html, /<svg[^>]*width="16"[^>]*height="16"[^>]*stroke="currentColor"/);
+    assert.match(html, /class="lucide/);
+    assert.match(html, /aria-hidden="true"/);
+  }
+  const labelled = render(UI.Icon, { name: "search", size: "lg", label: "Search" });
+  assert.match(labelled, /role="img" aria-label="Search"/);
+  assert.match(labelled, /<svg[^>]*width="20"[^>]*height="20"/);
+});
+
 test("field labels and descriptions point to the control and its error", () => {
   const html = render(UI.FormField, { label: "Name", description: "Enter a name", error: "Required", id: "name" },
     createElement(UI.Input));
@@ -108,7 +123,8 @@ test("file explorer exposes the selected file and an optional multiple-file pick
     selected: "readme",
   };
   const html = render(UI.FileExplorer, { ...props, onDropFiles: () => {} });
-  assert.match(html, /<summary[^>]*>.*Source<\/summary>/);
+  assert.match(html, /aria-expanded="false" aria-label="Expand Source"/);
+  assert.match(html, /<span>Source<\/span>/);
   assert.match(html, /aria-current="page"[^>]*>.*README\.md/);
   assert.match(html, /aria-label="Add files"/);
   assert.match(html, /type="file"/);
@@ -129,11 +145,14 @@ test("code editor renders line numbers and stays read-only without an edit handl
 
 test("chat renders Markdown messages and prompt submission reflects input state", () => {
   const chat = render(UI.Chat, { messages: [
+    { id: "0", role: "user", author: "User", content: "Question" },
     { id: "1", role: "assistant", author: "Helper", content: "**Ready**" },
   ] });
   assert.match(chat, /role="log" aria-label="Conversation"/);
   assert.match(chat, /data-role="assistant"/);
-  assert.match(chat, /<strong>Helper<\/strong>/);
+  assert.match(chat, /data-role="assistant" aria-label="Helper"/);
+  assert.match(chat, /data-role="user" aria-label="User"/);
+  assert.doesNotMatch(chat, /<header|ui-avatar|<strong>Helper<\/strong>/);
   assert.match(chat, /<strong>Ready<\/strong>/);
 
   const prompt = props => render(UI.PromptInput, { onChange: () => {}, onSubmit: () => {}, ...props });
@@ -141,7 +160,7 @@ test("chat renders Markdown messages and prompt submission reflects input state"
   const withToolbar = prompt({ value: "Send this", rows: 5, toolbar: "Prompt tools" });
   assert.match(withToolbar, /rows="5"/);
   assert.match(withToolbar, /role="toolbar" aria-label="Prompt actions">Prompt tools<\/div><button[^>]*type="submit"/);
-  assert.match(withToolbar, /<button[^>]*aria-label="Send"[^>]*><span[^>]*aria-hidden="true"[^>]*>➤<\/span><\/button>/);
+  assert.match(withToolbar, /<button[^>]*aria-label="Send"[^>]*><span[^>]*aria-hidden="true"[^>]*><svg[^>]*class="lucide lucide-send"[^>]*>.*<\/svg><\/span><\/button>/);
   assert.match(prompt({ value: "  " }), /<button[^>]*disabled=""/);
   assert.doesNotMatch(prompt({ value: "Send this" }), /<button[^>]*disabled=""/);
   assert.match(prompt({ value: "Send this", loading: true }), /<button[^>]*disabled=""[^>]*aria-busy="true"/);

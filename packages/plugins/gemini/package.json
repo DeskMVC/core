@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/gemini",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Integrate Google Gemini models.",
   "license": "MIT",
   "repository": {
@@ -20,5 +20,11 @@
   },
   "dependencies": {
     "@google/genai": "3.11.0"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "secrets": true
+    }
   }
 }

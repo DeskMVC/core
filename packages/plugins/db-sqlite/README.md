@@ -52,3 +52,5 @@ const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 const db = await openProjectDatabase(projectRoot, { filePath: ":project/data/todo-db.sqlite" });
 // Run queries on db, then call db.close() when done.
 ```
+
+In a managed application, project-relative database paths resolve from the host's writable data root. This lets the application keep source and dependencies read-only while SQLite creates its database and journal sidecar files in the workspace. Standalone applications continue to resolve `:project/` from the project directory.

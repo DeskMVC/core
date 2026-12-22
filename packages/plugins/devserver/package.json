@@ -1,0 +1,31 @@
+{
+  "name": "@deskmvc/devserver",
+  "version": "0.18.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/devserver"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./config": "./src/config.ts"
+  },
+  "description": "Configure and manage local development servers across different project stacks.",
+  "dependencies": {
+    "@deskmvc/workspace": "workspace:*"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "executables": "host-defined",
+      "network": "loopback"
+    }
+  }
+}

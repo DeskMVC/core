@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/process",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Execute and manage external commands and processes.",
   "license": "MIT",
   "repository": {
@@ -20,5 +20,10 @@
   },
   "dependencies": {
     "execa": "10.2.1"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "executables": "host-defined"
+    }
   }
 }

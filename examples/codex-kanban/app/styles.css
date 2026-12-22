@@ -1,0 +1,457 @@
+/* Shared dark theme and accent color for board pages, standalone screens and plugin components. */
+:root {
+  font-family: "Avenir Next", system-ui, sans-serif;
+  color: #ebedf6;
+  --brand-accent: #b5a5ff;
+  background: #131520;
+  color-scheme: dark;
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+/* Keep the main layout at viewport height. Flex children can shrink so the page content scrolls inside their own regions. */
+.app-shell { display: flex; flex-direction: column; height: 100dvh; }
+.kanban { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.settings-page { flex: 1; min-height: 0; overflow: auto; }
+.app-brand { font-size: 22px; white-space: nowrap; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 22px; }
+h2 { font-size: 15px; }
+h3 { font-size: 13px; }
+/* Apply a consistent font, sizing, borders and interaction states to native controls throughout the example. */
+button, input, select, textarea { font: inherit; }
+button, input:not([type="checkbox"]), select, textarea {
+  color: inherit;
+  background: #242737;
+  border: 1px solid #3c4058;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: #b5a5ff; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid #b5a5ff; outline-offset: 2px; }
+textarea { resize: vertical; }
+/* Shared compact alignment rules for page toolbars, card headings and dialog footers. */
+.toolbar, .lane-title, .editor-title, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.toolbar { padding: 12px 16px; border-bottom: 1px solid #2d3044; flex-wrap: wrap; }
+.toolbar-brand, .toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.toolbar-brand { gap: 8px; }
+.app-toolbar, .screen-toolbar { justify-content: flex-start; }
+.app-toolbar .toolbar-actions:empty { display: none; }
+.dependency-note { display: block; color: #f4cd6b; margin-bottom: 4px; }
+form .issue-blocking-control { display: flex; align-items: center; gap: 6px; }
+.toolbar-actions { margin-left: auto; }
+/* Settings and Back use compact icon buttons. Shared styles preserve the same spacing and interaction states across both layouts. */
+button.settings-button, button.back-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-accent);
+  font-size: 20px;
+  line-height: 1;
+}
+button.reset-example {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--brand-accent);
+}
+.reset-example span { font-size: 18px; line-height: 1; }
+button.reset-example:hover, button.settings-button:hover, button.back-button:hover, .transport-controls button:hover:not(:disabled) { background: #303348; }
+/* Group play, pause and stop controls. The icons are CSS shapes with accessible button labels in the view. */
+.transport-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: #1a1d2b;
+}
+.transport-controls button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--brand-accent);
+}
+.transport-icon { display: block; }
+.play-icon { border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid currentColor; }
+.pause-icon { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.stop-icon { width: 10px; height: 10px; border-radius: 1px; background: currentColor; }
+/* Project selection and board navigation remain in the main toolbar beside the app title. */
+.project-selector { max-width: 160px; min-width: 100px; padding: 6px 8px; }
+.project-error { padding: 6px 16px; }
+.board-views { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: #1a1d2b; }
+.board-views button { border: 0; background: transparent; color: #aeb5cd; padding: 6px 9px; }
+.board-views button[aria-current="page"] { color: #ebedf6; background: #303348; }
+.board-views button:hover:not(:disabled) { color: #ebedf6; }
+/* Workflow uses a two-region grid with independently scrolling board lanes and a companion chat panel. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  flex: 1;
+  min-height: 0;
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(154px, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px;
+}
+/* Each stage is a vertical flex container so its cards can scroll without shifting the entire page. */
+.lane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #1a1d2b;
+  border: 1px solid #303348;
+  border-radius: 12px;
+  padding: 10px;
+}
+.lane-items { flex: 1; min-height: 0; overflow-y: auto; padding: 3px; margin: -3px; }
+/* Clarification cards have a distinct Dev subsection with their own scroll region, keeping runnable work visible. */
+.blocked-section {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  max-height: 45%;
+  border-top: 1px solid #3c4058;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.blocked-section h3 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.blocked-items { min-height: 0; overflow-y: auto; }
+.blocked-card { margin-bottom: 8px; }
+.blocked-card .card { margin-bottom: 0; }
+button.reply-button {
+  border: 0;
+  background: transparent;
+  color: var(--brand-accent);
+  font-size: 12px;
+  margin-top: 3px;
+  padding: 4px 6px;
+}
+button.reply-button:hover { text-decoration: underline; }
+.lane-title { margin-bottom: 10px; min-height: 28px; }
+.lane-actions { display: flex; align-items: center; gap: 6px; }
+button.add-issue {
+  border: 0;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+button.add-issue:hover { background: #303348; }
+.lane h2 { display: flex; align-items: center; gap: 7px; }
+.count, .hint, .empty, small, .card span { color: #aeb5cd; }
+.count { font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #a8b2d4; }
+.stage-1 { background: #aa94ff; }
+.stage-2 { background: #ffc774; }
+.stage-3 { background: #74d8ad; }
+/* Issue summary surface and attached Testing checklist. Long details are clamped to keep board lanes compact. */
+.card {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 5px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.testing-card {
+  background: #242737;
+  border: 1px solid #3c4058;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.testing-card .card { border: 0; background: transparent; margin: 0; }
+.testing-card .card:hover { background: #303348; }
+.card-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  white-space: pre-line;
+}
+/* Manual checklist layout reused in workflow and Testing. Native checkboxes inherit the accent color. */
+.test-checklist { display: grid; gap: 8px; padding: 8px 10px; border-top: 1px solid #3c4058; }
+.test-checklist label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: start; }
+.test-checklist input { margin: 3px 0 0; accent-color: var(--brand-accent); }
+.test-checklist span { font-size: 12px; overflow-wrap: anywhere; }
+.test-checklist small { display: block; margin-top: 3px; }
+.checklist-status { padding: 0 10px 8px; }
+button.checklist-retry { margin: 0 8px 8px; padding: 4px 7px; font-size: 12px; }
+.card span, .hint { font-size: 13px; line-height: 1.45; }
+.card-meta, .card-work-status { display: flex; align-items: center; gap: 6px; }
+.card-meta { justify-content: space-between; flex-wrap: wrap; }
+.card .card-work-status { color: var(--brand-accent); font-size: inherit; }
+/* Show work in progress using a small spinner while respecting the user’s reduced-motion preference below. */
+.card-spinner, .chat-panel .ui-spinner {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 2px solid #514b70;
+  border-top-color: var(--brand-accent);
+  border-radius: 50%;
+  animation: card-spinner 750ms linear infinite;
+}
+@keyframes card-spinner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .card-spinner, .chat-panel .ui-spinner { animation: none; }
+}
+.empty { border: 1px dashed #40445b; border-radius: 8px; padding: 12px; font-size: 12px; }
+/* Chat panel and its thread selector share the available vertical space with a scrollable message area. */
+.chat-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid #303348;
+  background: #1a1d2b;
+}
+.chat-tabs { display: flex; gap: 4px; padding: 6px; overflow-x: auto; border-bottom: 1px solid #303348; }
+.chat-tabs button { flex: none; padding: 4px 6px; font-size: 12px; }
+.chat-tabs button[aria-pressed="true"] { color: var(--brand-accent); border-color: var(--brand-accent); }
+.thread-warning { margin-left: 5px; color: #f4cd6b; font-weight: 700; }
+.chat-panel .ui-chat-log { padding: 10px 12px; }
+.chat-message { margin-bottom: 10px; overflow-wrap: anywhere; }
+.chat-message p { margin-top: 4px; white-space: pre-wrap; line-height: 1.45; }
+.chat-message-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chat-question-status { color: #aeb5cd; font-size: 11px; }
+/* Highlight unresolved Dev questions without changing the appearance of historical clarification messages. */
+.chat-message[data-needs-reply="true"] {
+  padding: 8px 10px;
+  border-left: 2px solid #f4cd6b;
+  border-radius: 4px;
+  background: #332d24;
+}
+.chat-message[data-needs-reply="true"] .chat-question-status { color: #f4cd6b; font-weight: 650; }
+/* Compact expandable command and plan rows, including status colors and preserved terminal-output whitespace. */
+.activity-log { margin-bottom: 8px; }
+.activity-step summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  padding: 4px 3px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.activity-step summary::-webkit-details-marker { display: none; }
+.activity-step summary:hover { background: #303348; }
+.activity-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.activity-status { width: 14px; text-align: center; flex: none; font-weight: 700; }
+.activity-status[data-status="Running"] { color: #f4cd6b; }
+.activity-status[data-status="Done"] { color: #74d8ad; }
+.activity-status[data-status="Failed"] { color: #ff858f; }
+.activity-arrow { flex: none; color: #aeb5cd; }
+.activity-step[open] .activity-arrow { transform: rotate(180deg); }
+button.activity-more { padding: 3px 4px; border: 0; background: transparent; color: var(--brand-accent); font-size: 12px; }
+button.activity-more:hover { text-decoration: underline; }
+.activity-step pre {
+  margin: 0;
+  padding: 8px 9px;
+  border-top: 1px solid #303348;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 11px/1.45 ui-monospace, monospace;
+}
+/* Customize the reusable chat plugin’s composer for the board layout. */
+.chat-panel .deskmvc-chat-composer { padding: 10px 12px; border-top: 1px solid #303348; }
+.chat-panel .ui-prompt { display: flex; align-items: end; gap: 6px; }
+.chat-panel .ui-prompt textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 7rem;
+  field-sizing: content;
+  resize: none;
+}
+.chat-panel .ui-prompt-actions { display: flex; align-items: center; gap: 4px; }
+.chat-panel .ui-prompt-actions button { display: grid; place-items: center; min-width: 36px; }
+/* Consistent form spacing, settings editor, validation messages and native modal dialog styling. */
+form, form label { display: grid; gap: 8px; }
+form button { justify-self: start; }
+.settings-content { width: min(760px, 100%); margin: 0 auto; padding: 20px 16px; }
+.settings-content form { margin-top: 12px; }
+.settings-content select { justify-self: start; min-width: 160px; }
+.skill-source { font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.45; }
+button.primary { color: #171226; background: #b5a5ff; border-color: #b5a5ff; font-weight: 650; }
+.error { color: #ffadbd; overflow-wrap: anywhere; }
+dialog { width: min(440px, 92vw); background: #1a1d2b; border: 1px solid #464b65; border-radius: 12px; color: inherit; padding: 20px; }
+.editor-title { margin-bottom: 12px; }
+dialog::backdrop { background: #10111bbb; }
+.testing-actions { margin-top: 14px; padding-top: 10px; border-top: 1px solid #303348; }
+.testing-actions ol, .testing-actions ul { margin: 8px 0; padding-left: 20px; }
+.testing-actions li + li { margin-top: 6px; }
+dialog footer { justify-content: flex-end; margin-top: 8px; }
+/* Persistent main-layout footer with the current project’s server control at left and optional board status content to its right. */
+.status-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  justify-content: flex-start;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid #303348;
+  background: #1a1d2b;
+  color: #c4c9dc;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.board-status { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; flex-wrap: wrap; }
+.board-status:empty { display: none; }
+.board-status-text { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+/* Combined process status indicator. The React view supplies the status data attribute and running count. */
+button.server-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 3px 6px;
+  background: transparent;
+  font-size: inherit;
+  color: #ebedf6;
+  max-width: 100%;
+}
+button.server-control:hover, button.server-control[aria-current="page"] { background: #303348; }
+.server-summary { color: #aeb5cd; font-variant-numeric: tabular-nums; text-align: left; }
+.status-dot[data-server-status="running"] { background: #74d8ad; }
+.status-dot[data-server-status="mixed"], .status-dot[data-server-status="changing"] { background: #f4cd6b; }
+.status-dot[data-server-status="failed"] { background: #ff858f; }
+.status-bar .reset-example { margin-left: auto; padding: 2px 4px; font-size: inherit; white-space: nowrap; }
+.status-bar .reset-example span { font-size: 15px; }
+.status-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8790aa;
+}
+.status-dot[data-active="true"] { background: var(--brand-accent); }
+/* At narrow widths, stack chat below the board and allow the shell to grow beyond the viewport. */
+@media (max-width: 700px) {
+  .app-shell { height: auto; min-height: 100dvh; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .lanes { height: min(65dvh, 640px); }
+  .chat-shell {
+    height: 340px;
+    border-left: 0;
+    border-top: 1px solid #303348;
+  }
+}
+
+/* Blank planner centers the initial feature prompt. The populated planner uses columns with independent scrolling regions. */
+.planner-empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  width: min(640px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+.planner-empty textarea { padding: 12px; }
+.planner-empty button { justify-self: end; }
+.planner-layout {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.planner-layout > * { min-width: 0; overflow: auto; padding: 14px; }
+.planner-features, .planner-editor { border-right: 1px solid #303348; }
+.planner-features header, .planner-drafts header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.planner-editor form { margin-top: 12px; }
+.planner-editor .error { margin-top: 10px; }
+button.planner-feature {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 6px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.planner-feature[aria-pressed="true"] { border-color: var(--brand-accent); }
+/* Feature draft and Testing issue surfaces share card borders and spacing. */
+.planner-draft, .testing-wide-card {
+  background: #1a1d2b;
+  border: 1px solid #303348;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.planner-draft p, .testing-issue p {
+  margin: 6px 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Testing uses wide cards to place issue acceptance criteria and evidence beside the manual checklist. */
+.testing-list { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.testing-wide-card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+.testing-issue h2 { margin: 4px 0; }
+.testing-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.testing-card-checks { border-left: 1px solid #303348; padding-left: 14px; }
+.testing-card-checks .test-checklist { border: 0; padding: 10px 0 0; }
+.testing-card-checks .checklist-status, .testing-card-checks .checklist-retry { margin: 8px 0 0; padding-left: 0; }
+.issue-thread .ui-chat-log { max-height: 55dvh; overflow: auto; }
+/* Collapse the planner and Testing grids at narrow widths so content stays readable without horizontal scrolling. */
+@media (max-width: 700px) {
+  .planner-layout, .testing-wide-card { grid-template-columns: minmax(0, 1fr); }
+  .planner-features, .planner-editor, .testing-card-checks { border: 0; }
+  .testing-card-checks { padding-left: 0; }
+}
+
+/* Keep the toolbar’s page-specific action portal immediately before Settings. */
+.layout-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.layout-tools .toolbar-actions { margin-left: 0; }
+.settings-button[aria-current="page"] { background: #303349; }
+/* Style links and server-start buttons consistently within checklist rows. */
+.test-link { display: inline-block; margin: 4px 0 0 22px; font-size: 12px; color: var(--brand-accent); }
+button.test-link { border: 0; background: transparent; padding: 0; text-decoration: underline; text-align: left; }
+/* Evidence previews fit within their card or dialog. Text and HTML details remain expandable and scrollable. */
+.issue-screenshots { display: grid; gap: 8px; min-width: 0; margin-top: 8px; }
+.issue-screenshot { margin: 0; min-width: 0; display: grid; gap: 4px; }
+.screenshot-thumbnail { display: block; padding: 0; width: fit-content; max-width: 100%; overflow: hidden; background: #131520; }
+.screenshot-thumbnail img { display: block; width: auto; max-width: 100%; max-height: 180px; object-fit: contain; }
+.testing-issue .screenshot-thumbnail img { max-height: 260px; }
+.issue-screenshot figcaption { font-size: 12px; overflow-wrap: anywhere; }
+.issue-screenshot figcaption small { display: block; color: #aeb5cd; }
+.screenshot-text { font-size: 12px; min-width: 0; }
+.screenshot-text summary { color: var(--brand-accent); cursor: pointer; }
+.screenshot-text pre { max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 0; padding: 8px; background: #131520; }
+/* Use a larger modal for inspecting full screenshot evidence while keeping image dimensions within the viewport. */
+dialog.screenshot-preview-dialog { width: min(1100px, 94vw); max-height: 94dvh; overflow: auto; }
+.screenshot-preview-dialog > img { width: 100%; max-height: 72dvh; object-fit: contain; display: block; }
+.screenshot-preview-dialog > small { display: block; margin: 6px 0; overflow-wrap: anywhere; }

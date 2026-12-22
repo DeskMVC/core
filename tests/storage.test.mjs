@@ -171,3 +171,21 @@ test("workspace propagates file traversal errors and checks Windows path segment
     Object.defineProperty(process, "platform", platform);
   }
 });
+
+test("managed project-relative database and workspace settings use the writable data directory", async t => {
+  const root = await temporaryDirectory(t);
+  const original = process.env.DESKMVC_WORKSPACE_ROOT;
+  t.after(() => { if (original === undefined) delete process.env.DESKMVC_WORKSPACE_ROOT; else process.env.DESKMVC_WORKSPACE_ROOT = original; });
+  const source = join(root, "source"), data = join(root, "data");
+  await mkdir(source);
+  await mkdir(data);
+  process.env.DESKMVC_WORKSPACE_ROOT = data;
+  assert.equal(resolveWorkspaceRoot(source), data);
+  assert.equal(resolveWorkspaceRoot(source, { rootPath: ":project/notes" }), join(data, "notes"));
+  const db = await openProjectDatabase(source, { filePath: ":project/database/test.sqlite" });
+  db.schema.exec("CREATE TABLE test (message TEXT)");
+  db.insert("test", { message: "managed" });
+  db.close();
+  assert.equal((await stat(join(data, "database", "test.sqlite"))).isFile(), true);
+  await assert.rejects(stat(join(source, "database")), { code: "ENOENT" });
+});

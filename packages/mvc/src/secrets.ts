@@ -1,8 +1,11 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
 type ReadSecret = (key: string) => Promise<string>;
-type Prompt = (key: string, save: (value: string) => Promise<void>) => Promise<string>;
-const secretContext = new AsyncLocalStorage<ReadSecret>();
+type Prompt = (key: string, save: (value: string, global: boolean) => Promise<void>) => Promise<string>;
+const contextKey = Symbol.for("@deskmvc/mvc/secret-context");
+const contexts = globalThis as typeof globalThis & { [contextKey]?: AsyncLocalStorage<ReadSecret> };
+const secretContext = contexts[contextKey] ??= new AsyncLocalStorage<ReadSecret>();
+const globalService = "DeskMVC/Global";
 
 export class SecretCancelledError extends Error {
   constructor() {
@@ -31,11 +34,16 @@ export function createSecretScope(service: () => string) {
 
       const lookup = (async () => {
         const { AsyncEntry } = await import("@napi-rs/keyring");
+        const shared = new AsyncEntry(globalService, key, { linux: { store: "secret-service" } });
+        const globalValue = await shared.getPassword();
+        if (globalValue !== null) return globalValue;
+
         const entry = new AsyncEntry(service(), key, { linux: { store: "secret-service" } });
         const stored = await entry.getPassword();
         if (stored !== null) return stored;
 
-        const requested = promptQueue.then(() => prompt(key, value => entry.setPassword(value)));
+        const requested = promptQueue.then(() => prompt(key, (value, global) =>
+          (global ? shared : entry).setPassword(value)));
         promptQueue = requested.catch(() => {});
         return requested;
       })();

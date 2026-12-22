@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/mistral",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Integrate Mistral language models.",
   "license": "MIT",
   "repository": {
@@ -20,5 +20,11 @@
   },
   "dependencies": {
     "@mistralai/mistralai": "4.2.0"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "secrets": true
+    }
   }
 }

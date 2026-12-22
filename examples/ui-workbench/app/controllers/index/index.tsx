@@ -5,6 +5,7 @@ import { ExampleLayouts } from "../../views/layouts";
 import { previews, type Preview, type PreviewName } from "../../views/previews";
 
 const defaults: Partial<Record<PreviewName, string>> = {
+  Icon: "settings", DynamicIcon: "rocket",
   RadioGroup: "explorer", Select: "explorer", SegmentedControl: "explorer", Combobox: "explorer",
   Slider: "40", Pagination: "1", Progress: "62", ProgressBar: "60", CodeEditor: "export const version = 1;",
   MarkdownEditor: "## Project checklist\n\n- Review notes\n- Publish release",
@@ -52,6 +53,7 @@ function ComponentPreview({ name }: { name: PreviewName }) {
     <UI.Tabs label="Component details" items={[
       { id: "controls", label: "Controls", content: <UI.FieldGroup>
         {hasLabel && <UI.FormField label="Label or content"><UI.Input value={label} onChange={event => setLabel(event.target.value)} /></UI.FormField>}
+        {(name === "Icon" || name === "DynamicIcon") && <UI.FormField label="Icon name"><UI.Input value={value} onChange={event => setValue(event.target.value)} /></UI.FormField>}
         {has("size") && <UI.FormField label="Size"><UI.Select label="Size" value={size} options={choices(["sm", "md", "lg"])} onChange={value => setSize(value as UI.Size)} /></UI.FormField>}
         {has("variant") && <UI.FormField label="Variant"><UI.Select label="Variant" value={variant} options={choices(["default", "primary", "quiet", "danger"])} onChange={value => setVariant(value as Preview["variant"])} /></UI.FormField>}
         {has("tone") && <UI.FormField label="Tone"><UI.Select label="Tone" value={tone} options={choices(["neutral", "accent", "success", "warning", "danger"])} onChange={value => setTone(value as Preview["tone"])} /></UI.FormField>}

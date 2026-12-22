@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/mqtt",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Publish and subscribe to MQTT messages.",
   "license": "MIT",
   "repository": {

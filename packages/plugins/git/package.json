@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/git",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Manage local and remote Git repositories.",
   "license": "MIT",
   "repository": {

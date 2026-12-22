@@ -1,0 +1,36 @@
+@import "@deskmvc/ui/styles.css";
+
+.deskmvc-chat-panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.ui-theme .deskmvc-chat-panel > .ui-chat {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.ui-theme .deskmvc-chat-panel .ui-chat-log {
+  align-content: start;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  max-block-size: none;
+}
+
+.deskmvc-chat-composer {
+  padding: var(--ui-space-sm, 8px);
+}
+
+.deskmvc-chat-error {
+  margin: 0 0 var(--ui-space-sm, 8px);
+  color: var(--ui-danger, #ffadbd);
+  overflow-wrap: anywhere;
+}

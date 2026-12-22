@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-clickhouse",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Connect to column-oriented analytical databases.",
   "license": "MIT",
   "repository": {

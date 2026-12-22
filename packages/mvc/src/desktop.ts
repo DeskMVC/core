@@ -8,14 +8,14 @@ export async function discoverControllers(projectRoot: string) {
   const entries: [string, Controller][] = [];
   const directory = join(projectRoot, "app", "controllers");
 
-  for await (const file of glob("*/*.controller.ts", { cwd: directory })) {
+  for await (const file of glob("**/*.controller.ts", { cwd: directory })) {
     const name = basename(dirname(file));
     if (basename(file) !== `${name}.controller.ts`) continue;
     const module = await import(pathToFileURL(join(directory, file)).href);
     if (typeof module.default !== "function" || !module.default.prototype) {
       throw new Error(`Expected a default-exported controller class in ${file}.`);
     }
-    entries.push([name, module.default]);
+    entries.push([dirname(file).replaceAll("\\", "/"), module.default]);
   }
 
   return Object.fromEntries(entries);
@@ -46,4 +46,13 @@ export function registerDispatch(
     if (found && !latest) throw new Error("Controller action did not send a response.");
     return latest;
   });
+}
+
+export type { DesktopConfig, WindowConfig } from "./config.ts";
+export { createEventChannel, createLogChannel, type EventChannelOptions } from "./events.ts";
+
+/** Resolve the writable settings directory for standalone and managed applications. */
+export async function applicationSettingsDirectory() {
+  const { app } = await import("electron");
+  return app.getPath("userData");
 }

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/rabbitmq",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Publish and consume messages through RabbitMQ.",
   "license": "MIT",
   "repository": {

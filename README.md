@@ -4,6 +4,10 @@ DeskMVC is a minimal MVC framework for desktop applications built with Electron,
 
 Controllers and models run in Electron’s main process. React views run in the renderer and receive controller responses over IPC.
 
+## Release notes
+
+See the [changelog](CHANGELOG.md) for new features and upgrade information.
+
 ## Create an app
 
 Use Node.js 26 and install the public CLI from npm.
@@ -18,6 +22,8 @@ deskmvc new my-project
 In a repository checkout, the picker discovers runnable apps in `examples/` each time it opens. An installed CLI uses the examples bundled with its release. Run `npm install --global @deskmvc/cli@latest` to update the CLI and its bundled examples.
 
 Use `deskmvc new my-project --template greeting` to skip the picker. In a non-interactive terminal, supply a project name. The blank template is used by default. The command stops if the destination already exists. Use `npm run build` to type-check and build the renderer without opening Electron.
+
+Use `deskmvc new my-project --out packages` to create a project in `packages/my-project`. The output directory can be absolute or relative.
 
 ## Publish to npm
 
@@ -53,16 +59,19 @@ The unit tests use jsdom for UI interactions, temporary directories for filesyst
 
 ## Examples
 
-Run `pnpm install` from the repository root, then run `pnpm cli example` and choose an example. You can also run `pnpm dev` inside its folder. For a terminal-only build check, run `pnpm --filter './examples/*' run build`.
+Run `pnpm install` from the repository root, then run `pnpm cli example` and choose an example. The picker remembers your last selection so you can press Enter to reopen it. You can also run `pnpm dev` inside its folder. For a terminal-only build check, run `pnpm --filter './examples/*' run build`.
 
 | Example | What it demonstrates |
 | --- | --- |
 | [Greeting](examples/greeting) | A model returns a greeting, a controller sends it, and a React view renders it. |
 | [Notes Workspace](examples/notes-workspace) | A Markdown editor loads files from `data/notes/` and saves them through a JSON action. |
 | [Todo DB SQLite](examples/todo-db-sqlite) | A controller and model manage tasks in `data/todo-db.sqlite`. |
+| [Codex Kanban](examples/codex-kanban) | Codex develops cards, writes test scripts, and takes chat requests on a Workspace-backed board. |
 | [Blog](examples/blog) | Home, Posts, and Archives use separate controllers and share Markdown files in `workspace/posts/`. |
 | [UI Workbench](examples/ui-workbench) | Live previews of the UI components, design tokens, and five desktop layouts. |
 | [Chart Gallery](examples/chart-gallery) | Line, bar, doughnut, and pie charts with an interactive weekly range. |
+| [Simple Video Editor](examples/simple-video-editor) | Non-destructive video editing, timeline narration, and MP4 export using FFmpeg, Workspace, and OpenAI. |
+| [AI Author](examples/ai-author) | Project-based writing with author settings, AI-generated outlines and drafts, Markdown publishing, and project chat. |
 | [OpenAI Chat](examples/openai-chat) | A chat app that uses the OpenAI plugin and saves threads in SQLite. |
 | [Layouts](examples/layouts) | A full admin shell with a controller-specific Settings layout and workspace-backed preferences. |
 
@@ -102,7 +111,7 @@ const token = await getSecret("api-token");
 
 DeskMVC reads the secret from macOS Keychain, Windows Credential Manager, or a Linux Secret Service keyring. For a missing secret, it opens a masked prompt and resumes the action after saving. Closing or cancelling the prompt rejects with `SecretCancelledError`, which is exported from the same module. Use the value in main-process code and keep it out of view props, JSON responses, and logs.
 
-Development apps use a keychain namespace tied to the checkout path. Packaged apps use their Electron user-data path. Linux requires a running Secret Service provider.
+By default, development apps use a keychain namespace tied to the checkout path and packaged apps use their Electron user-data path. Select **Global (use in all DeskMVC apps)** in the secret prompt to store the value in a shared keychain namespace. A global secret takes precedence over app-specific secrets with the same name, across development and packaged apps under the same OS user account. Linux requires a running Secret Service provider.
 
 ## Package settings
 
@@ -196,7 +205,7 @@ API actions use `res.json(data)` to return a single JSON response. A view can ca
 
 Each view is a default-exported React component in the same folder as its controller. DeskMVC pairs `indexAction` with `index.tsx` and `reportAction` with `report.tsx`. Views receive action data as props. Use local React state for interactions such as editing a form.
 
-The shared renderer discovers views in `app/controllers/<name>/*.tsx`. Call `navigate(path)` to change screens. Navigation is held in memory, and `mountApp` starts at `/`.
+The shared renderer discovers views recursively in `app/controllers/`. Controller folders may be nested, so `app/controllers/screens/settings/settings.controller.ts` and its `index.tsx` resolve to `/screens/settings`. Actions in that controller use paths such as `/screens/settings/save`. An exact controller path takes precedence over a matching parent action. Group JSON-only controllers under `app/controllers/api/` when useful. Call `navigate(path)` to change screens. Navigation is held in memory, and `mountApp` starts at `/`.
 
 To wrap views in a layout, default-export a React component that renders its `children` from a `Layout.tsx` file. For `/posts/edit`, the renderer looks in this order:
 
@@ -204,7 +213,7 @@ To wrap views in a layout, default-export a React component that renders its `ch
 2. `app/controllers/Layout.tsx`
 3. `app/Layout.tsx`
 
-The renderer uses the first match and keeps it mounted while navigating between pages that share it. [Greeting](examples/greeting/app/Layout.tsx) uses an app-level layout to provide a theme and application shell.
+For nested controllers, the renderer checks the controller's own layout and then each ancestor folder up to `app/controllers/`, followed by `app/Layout.tsx`. For example, `/screens/settings` inherits `app/controllers/screens/Layout.tsx` when it has no layout of its own. The renderer uses the first match and keeps it mounted while navigating between pages that share it. [Greeting](examples/greeting/app/Layout.tsx) uses an app-level layout to provide a theme and application shell.
 
 ## Agent skills
 

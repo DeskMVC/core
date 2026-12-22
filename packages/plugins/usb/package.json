@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/usb",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Discover and communicate with USB devices.",
   "license": "MIT",
   "repository": {

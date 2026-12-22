@@ -1,3 +1,10 @@
+import {
+  ChartNoAxesColumn, Check, ChevronLeft, ChevronRight, CircleHelp, Code as CodeIcon, Download,
+  Ellipsis, EllipsisVertical, FileText, Folder, Grid2X2, Info, Menu, MessageCircle,
+  PanelTop, Plus, RefreshCw, Search, Send, Settings, Terminal as TerminalIcon,
+  Trash2, TriangleAlert, Upload, X,
+} from "lucide-react";
+import { DynamicIcon as LucideDynamicIcon, dynamicIconImports, type IconName as LucideIconName } from "lucide-react/dynamic";
 import { lexer, type Tokens } from "marked";
 import type { CSSProperties, ReactNode } from "react";
 import type { Size } from "./layout";
@@ -7,7 +14,7 @@ type Content = { children?: ReactNode };
 
 /** Sets the dark theme and optional accent for an application subtree. */
 export function Theme({ children, accent }: Content & { accent?: string }) {
-  return <div className="ui-theme" style={accent ? { "--ui-accent": accent } as CSSProperties : undefined}>{children}</div>;
+  return <div className="ui-theme" data-custom-accent={accent ? true : undefined} style={accent ? { "--ui-accent": accent } as CSSProperties : undefined}>{children}</div>;
 }
 /** Standard body or supporting text. */
 export function Text({ children, as: Tag = "p", size = "md", tone = "neutral" }:
@@ -55,6 +62,7 @@ function renderMarkdown(tokens: Tokens.Generic[], links: boolean): ReactNode {
         ? <Link key={index} href={token.href}>{children}</Link>
         : <span key={index}>{children}{token.href !== token.text && token.href ? ` (${token.href})` : null}</span>;
       case "blockquote": return <blockquote key={index}>{children}</blockquote>;
+      case "checkbox": return <input key={index} type="checkbox" checked={token.checked} disabled aria-label="Task completion" />;
       case "list": {
         const Tag = token.ordered ? "ol" : "ul";
         return <Tag key={index} start={token.ordered ? token.start : undefined}>
@@ -80,17 +88,37 @@ export function Markdown({ source, links = true }: { source: string; links?: boo
 }
 
 const icons = {
-  add: "+", close: "×", search: "⌕", menu: "☰", more: "⋯", "more-vertical": "⋮", file: "▤", folder: "▸",
-  chevron: "›", back: "‹", check: "✓", settings: "⚙", code: "‹/›", terminal: "›_",
-  chat: "☏", panel: "▣", grid: "▦", info: "ⓘ", warning: "△", trash: "⌫",
-  upload: "↑", download: "↓", refresh: "↻", send: "➤", chart: "▥",
+  add: Plus, close: X, search: Search, menu: Menu, more: Ellipsis, "more-vertical": EllipsisVertical,
+  file: FileText, folder: Folder, chevron: ChevronRight, back: ChevronLeft, check: Check,
+  settings: Settings, code: CodeIcon, terminal: TerminalIcon, chat: MessageCircle, panel: PanelTop,
+  grid: Grid2X2, info: Info, warning: TriangleAlert, trash: Trash2, upload: Upload,
+  download: Download, refresh: RefreshCw, send: Send, chart: ChartNoAxesColumn,
 } as const;
-export type IconName = keyof typeof icons;
+export type IconName = string;
 
-/** Renders a built-in symbol at the requested size. */
-export function Icon({ name, size = "md", label }: { name: IconName; size?: Size; label?: string }) {
+const iconSizes: Record<Size, number> = { sm: 14, md: 16, lg: 20 };
+
+type IconProps = { name: IconName; size?: Size; label?: string };
+
+function IconFrame({ children, size, label }: Content & { size: Size; label?: string }) {
   return <span className="ui-icon" data-size={size} role={label ? "img" : undefined} aria-label={label}
-    aria-hidden={label ? undefined : true}>{icons[name]}</span>;
+    aria-hidden={label ? undefined : true} style={{ minWidth: iconSizes[size], minHeight: iconSizes[size] }}>{children}</span>;
+}
+
+/** Renders any Lucide icon by its kebab-case name, including names supplied at runtime. */
+export function DynamicIcon({ name, size = "md", label }: IconProps) {
+  return <IconFrame size={size} label={label}>
+    {Object.hasOwn(dynamicIconImports, name)
+      ? <LucideDynamicIcon key={name} name={name as LucideIconName} size={iconSizes[size]} aria-hidden="true" />
+      : <CircleHelp size={iconSizes[size]} aria-hidden="true" />}
+  </IconFrame>;
+}
+
+/** Renders a DeskMVC icon alias or any Lucide icon by name. */
+export function Icon({ name, size = "md", label }: IconProps) {
+  if (!Object.hasOwn(icons, name)) return <DynamicIcon name={name} size={size} label={label} />;
+  const Glyph = icons[name as keyof typeof icons];
+  return <IconFrame size={size} label={label}><Glyph size={iconSizes[size]} aria-hidden="true" /></IconFrame>;
 }
 /** A compact status or category marker. */
 export function Badge({ children, tone = "neutral" }: Content & { tone?: Tone }) {

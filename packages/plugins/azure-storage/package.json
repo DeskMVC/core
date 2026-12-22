@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/azure-storage",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Manage Azure Blob Storage and file containers.",
   "license": "MIT",
   "repository": {

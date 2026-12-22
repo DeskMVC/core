@@ -4,7 +4,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import {
-  copyExample, listExamples, projectExamples, readManifest, starter, workspaceExamples, writeManifest,
+  copyExample, copyPluginIndex, listExamples, projectExamples, readManifest, starter, workspaceExamples, workspacePluginIndex, writeManifest,
 } from "../packages/cli/src/templates.js";
 import { temporaryDirectory } from "./fixtures.mjs";
 
@@ -48,6 +48,12 @@ test("bundled templates preserve their manifest and optional ignore rules", asyn
   await writeFile(join(template, "app.ts"), "export default {};");
   await writeFile(join(template, "template.gitignore"), "workspace/\n");
   assert.deepEqual(await copyExample(directory, "sample", destination), { manifest, ignore: "workspace/\n" });
+  const index = JSON.stringify([{ slug: "workspace", status: "public" }]);
+  await writeFile(join(directory, "plugins.json"), index);
+  const skill = join(destination, ".agents", "skills", "deskmvc-mvc");
+  await mkdir(skill, { recursive: true });
+  await copyPluginIndex(directory, destination);
+  assert.equal(await readFile(join(skill, "plugins.json"), "utf8"), index);
 });
 
 test("newProject scaffolds a project and checks inputs before running npm", async (t) => {
@@ -77,6 +83,10 @@ test("newProject scaffolds a project and checks inputs before running npm", asyn
     const project = join(process.cwd(), "valid-name");
     assert.equal((await readManifest(project)).name, "valid-name");
     assert.ok((await stat(join(project, "desktop.mjs"))).isFile());
+    const skills = join(".agents", "skills");
+    const pluginIndex = join(skills, "deskmvc-mvc", "plugins.json");
+    const catalog = await readFile(workspacePluginIndex, "utf8");
+    assert.equal(await readFile(join(project, pluginIndex), "utf8"), catalog);
     assert.match(await readFile(join(project, ".gitignore"), "utf8"), /node_modules\/\ndist\//);
     await assert.rejects(newProject("valid-name", { template: "blank" }), /Destination already exists/);
     assert.deepEqual(spawnSync.mock.calls.map(call => call.arguments.slice(0, 2)), [
@@ -86,11 +96,23 @@ test("newProject scaffolds a project and checks inputs before running npm", asyn
     assert.equal(spawnSync.mock.calls[0].arguments[2].cwd, project);
 
     spawnSync.mock.resetCalls();
+    await newProject("desktop", { template: "blank", out: "nested/packages" });
+    const output = join(process.cwd(), "nested", "packages");
+    const desktop = join(output, "desktop");
+    assert.equal((await readManifest(desktop)).name, "desktop");
+    assert.ok(spawnSync.mock.calls.every(call => call.arguments[2].cwd === desktop));
+    await assert.rejects(newProject("desktop", { template: "blank", out: output }), /Destination already exists/);
+    await newProject("another", { template: "greeting", out: output });
+    assert.equal((await readManifest(join(output, "another"))).name, "another");
+
+    spawnSync.mock.resetCalls();
     outcome = { status: 2 };
     await newProject("failed-install", { template: "greeting" });
     assert.equal(process.exitCode, 2);
     assert.deepEqual(spawnSync.mock.calls.map(call => call.arguments.slice(0, 2)), [["npm", ["install", "--foreground-scripts"]]]);
     assert.equal((await readManifest(join(directory, "failed-install"))).name, "failed-install");
+    assert.equal(await readFile(join(directory, "failed-install", pluginIndex), "utf8"), catalog);
+    assert.ok((await stat(join(directory, "failed-install", skills, "deskmvc-ui", "SKILL.md"))).isFile());
     outcome = { signal: "SIGINT" };
     await newProject("interrupted", { template: "blank" });
     assert.equal(process.exitCode, 130);

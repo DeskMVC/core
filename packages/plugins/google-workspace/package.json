@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/google-workspace",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Integrate Google Drive, Gmail, Calendar, Docs and Sheets.",
   "license": "MIT",
   "repository": {

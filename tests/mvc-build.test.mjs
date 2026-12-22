@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { registerHooks, stripTypeScriptTypes } from "node:module";
 import { join } from "node:path";
@@ -34,14 +35,19 @@ test("renderer entry resolves views and composes the closest layout with each ro
   const AppLayout = () => null;
   const SharedLayout = () => null;
   const PostsLayout = () => null;
+  const ScreensLayout = () => null;
+  const ServerLayout = () => null;
   const Home = () => null;
   const Post = () => null;
+  const Settings = () => null;
+  const Servers = () => null;
   const fixtures = new Map([
     ["@project/app/styles.css", {}],
     ["@project/app/Layout.tsx", { "/app/Layout.tsx": AppLayout }],
-    ["@project/app/controllers/Layout.tsx", { "/app/controllers/Layout.tsx": SharedLayout }],
-    ["@project/app/controllers/*/Layout.tsx", { "/app/controllers/posts/Layout.tsx": PostsLayout }],
-    ["@project/app/controllers/*/*.tsx", { "/app/controllers/index/index.tsx": Home, "/app/controllers/posts/edit.tsx": Post }],
+    ["@project/app/controllers/**/Layout.tsx", { "/app/controllers/Layout.tsx": SharedLayout, "/app/controllers/posts/Layout.tsx": PostsLayout,
+      "/app/controllers/screens/Layout.tsx": ScreensLayout, "/app/controllers/screens/servers/Layout.tsx": ServerLayout }],
+    ["@project/app/controllers/**/*.tsx", { "/app/controllers/index/index.tsx": Home, "/app/controllers/posts/edit.tsx": Post,
+      "/app/controllers/screens/settings/index.tsx": Settings, "/app/controllers/screens/servers/index.tsx": Servers }],
   ]);
   const calls = [];
   globalThis.testRendererGlob = pattern => {
@@ -73,26 +79,32 @@ test("renderer entry resolves views and composes the closest layout with each ro
     delete globalThis.document;
   });
   await import(entry.href);
-  assert.equal(calls.length, 5);
-  assert.deepEqual(calls[4], ["@project/app/controllers/*/*.tsx", "!@project/app/controllers/*/Layout.tsx"]);
+  assert.equal(calls.length, 4);
+  assert.deepEqual(calls[3], ["@project/app/controllers/**/*.tsx", "!@project/app/controllers/**/Layout.tsx"]);
   const [target, options] = mountApp.mock.calls[0].arguments;
   assert.equal(target, container);
   assert.equal(options.resolveView("/"), Home);
   assert.equal(options.resolveView("/posts/edit?a=1"), Post);
+  assert.equal(options.resolveView("/screens/settings"), Settings);
+  assert.equal(options.resolveView("/screens/servers"), Servers);
   const view = { type: Post };
   const post = options.render({ path: "/posts/edit", status: "ready", view });
   assert.equal(post.type, PostsLayout);
   assert.equal(post.props.children, view);
+  assert.equal(options.render({ path: "/screens/settings", status: "ready", view }).type, ScreensLayout);
+  assert.equal(options.render({ path: "/screens/servers", status: "ready", view }).type, ServerLayout);
   const missing = options.render({ path: "/missing", status: "not-found" });
   assert.equal(missing.type, SharedLayout);
   assert.equal(missing.props.children.props.children, "Page unavailable.");
   const error = options.render({ path: "/invalid/route/extra", status: "error" });
   assert.equal(error.type, AppLayout);
   assert.equal(error.props.children.props.role, "alert");
-  fixtures.set("@project/app/controllers/Layout.tsx", {});
+  fixtures.set("@project/app/controllers/**/Layout.tsx", { "/app/controllers/posts/Layout.tsx": PostsLayout,
+    "/app/controllers/screens/Layout.tsx": ScreensLayout });
   await import(`${entry.href}?no-shared-layout`);
   const [, fallback] = mountApp.mock.calls[1].arguments;
   assert.equal(fallback.render({ path: "/", status: "ready", view }).type, AppLayout);
+  assert.equal(fallback.render({ path: "/screens/servers", status: "ready", view }).type, ScreensLayout);
   fixtures.set("@project/app/Layout.tsx", {});
   await import(`${entry.href}?no-layout`);
   const [, bare] = mountApp.mock.calls[2].arguments;
@@ -111,21 +123,12 @@ test("typecheck entry succeeds for valid projects and reports TypeScript diagnos
     await symlink(fileURLToPath(new URL(source, import.meta.url)), join(modules, name),
       process.platform === "win32" ? "junction" : "dir");
   }
-  const cwd = process.cwd();
-  const exitCode = process.exitCode;
-  const diagnostic = t.mock.method(process.stderr, "write", () => true);
-  process.chdir(root);
-  try {
-    await writeFile(join(root, "app.ts"), "export const label: string = 'valid';");
-    await import("../packages/mvc/typecheck.mjs");
-    assert.equal(process.exitCode, exitCode, diagnostic.mock.calls.map(call => call.arguments[0]).join("\n"));
-    assert.equal(diagnostic.mock.callCount(), 0);
-    await writeFile(join(root, "app.ts"), "export const label: string = 42;");
-    await import("../packages/mvc/typecheck.mjs?invalid");
-    assert.equal(process.exitCode, 1);
-    assert.match(diagnostic.mock.calls[0].arguments[0], /TS2322/);
-  } finally {
-    process.chdir(cwd);
-    process.exitCode = exitCode;
-  }
+  const entry = fileURLToPath(new URL("../packages/mvc/typecheck.mjs", import.meta.url));
+  await writeFile(join(root, "app.ts"), "export const label: string = 'valid';");
+  const valid = spawnSync(process.execPath, [entry], { cwd: root, encoding: "utf8" });
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+  await writeFile(join(root, "app.ts"), "export const label: string = 42;");
+  const invalid = spawnSync(process.execPath, [entry], { cwd: root, encoding: "utf8" });
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stdout + invalid.stderr, /TS2322/);
 });

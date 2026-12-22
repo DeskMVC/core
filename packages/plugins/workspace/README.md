@@ -38,3 +38,5 @@ export async function saveWelcomeNote() {
 The example creates `notes/welcome.md` inside the workspace and reads back the string `# Welcome` followed by a newline.
 
 The default root is `:project/workspace`. To change it, set `settings.workspace.rootPath` in `app.ts` and pass `config.settings.workspace` as the second argument to `resolveWorkspaceRoot`. Use workspace-relative paths with forward slashes for file operations.
+
+Managed DeskMVC applications use the trusted host's `DESKMVC_WORKSPACE_ROOT` for the default workspace. Project-relative workspace overrides resolve from the managed data root. Absolute overrides are restricted by the host's OS-level write boundary. The workspace API validates individual paths; arbitrary application code and native subprocesses require the host isolation policy.

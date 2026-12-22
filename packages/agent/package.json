@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/agent",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "DeskMVC engineering team roles, skills, and a provider-independent agent harness.",
   "license": "MIT",
   "repository": {

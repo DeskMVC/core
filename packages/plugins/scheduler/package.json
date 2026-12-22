@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/scheduler",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Schedule recurring and delayed application tasks.",
   "license": "MIT",
   "repository": {

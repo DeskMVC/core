@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-sqlite",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -20,5 +20,11 @@
   },
   "dependencies": {
     "@deskmvc/workspace": "workspace:*"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": false,
+      "filesystem": "workspace"
+    }
   }
 }

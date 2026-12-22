@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/db-pinecone",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Managed vector database connectivity.",
   "license": "MIT",
   "repository": {

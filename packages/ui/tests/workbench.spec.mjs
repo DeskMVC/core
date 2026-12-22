@@ -52,6 +52,37 @@ test("the prompt expands for wrapped and multiline text and keeps its footer usa
   await expect(input).toHaveValue("");
 });
 
+test("Markdown editor formats selections and switches between all three views", async ({ page }) => {
+  await preview(page, "MarkdownEditor");
+  const editor = page.locator(".ui-markdown-editor");
+  const source = editor.getByRole("textbox", { name: "Markdown source" });
+  const rendered = editor.getByRole("region", { name: "Markdown preview" });
+  const formatting = editor.getByRole("toolbar", { name: "Markdown formatting" });
+  const views = editor.getByRole("toolbar", { name: "Markdown view" });
+  await expect(views.getByRole("button", { name: "Split" })).toHaveAttribute("aria-pressed", "true");
+  await source.fill("First\nSecond");
+  await source.evaluate(input => input.setSelectionRange(0, 5));
+  await formatting.getByRole("button", { name: "Bold" }).click();
+  await expect(source).toHaveValue("**First**\nSecond");
+  await expect(rendered.locator("strong")).toHaveText("First");
+  await source.evaluate(input => input.select());
+  await formatting.getByRole("button", { name: "Checklist" }).click();
+  await expect(source).toHaveValue("- [ ] **First**\n- [ ] Second");
+  await expect(rendered.getByRole("checkbox")).toHaveCount(2);
+  await views.getByRole("button", { name: "Code" }).click();
+  await expect(source).toBeVisible();
+  await expect(rendered).toBeHidden();
+  await views.getByRole("button", { name: "Preview" }).click();
+  await expect(source).toBeHidden();
+  await expect(rendered).toBeVisible();
+  await expect(formatting.getByRole("button", { name: "Bold" })).toBeDisabled();
+  await views.getByRole("button", { name: "Split" }).click();
+  await expect(source).toBeVisible();
+  await expect(source).toHaveValue("- [ ] **First**\n- [ ] Second");
+  await editor.evaluate(element => { element.style.width = "260px"; });
+  await expect.poll(() => editor.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
 test("select pickers and dropdown menus open toward the available space", async ({ page }) => {
   for (const name of ["Select", "DropdownMenu"]) {
     await preview(page, name);
@@ -78,6 +109,24 @@ test("select pickers and dropdown menus open toward the available space", async 
       await page.keyboard.press("Escape");
     }
   }
+});
+
+test("icons accept runtime Lucide names and keep legacy aliases", async ({ page }) => {
+  await preview(page, "DynamicIcon");
+  const name = page.getByRole("textbox", { name: "Icon name" });
+  await expect(page.locator("svg.lucide-rocket")).toBeVisible();
+  await name.fill("calendar-days");
+  await expect(page.locator("svg.lucide-calendar-days")).toBeVisible();
+  await name.fill("file");
+  await expect(page.locator("svg.lucide-file")).toBeVisible();
+  await name.fill("not-an-icon");
+  await expect(page.locator("svg.lucide-circle-question-mark")).toBeVisible();
+
+  await preview(page, "Icon");
+  await name.fill("file");
+  await expect(page.locator("svg.lucide-file-text")).toBeVisible();
+  await name.fill("cloud-download");
+  await expect(page.locator("svg.lucide-cloud-download")).toBeVisible();
 });
 
 test("all registered components can open their preview without runtime errors", async ({ page }) => {

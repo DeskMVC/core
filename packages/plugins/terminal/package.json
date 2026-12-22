@@ -1,7 +1,7 @@
 {
   "name": "@deskmvc/terminal",
-  "version": "0.16.0",
-  "description": "In testing. Run a native pseudo-terminal in the main process and display its output in a React renderer.",
+  "version": "0.18.0",
+  "description": "Run a native pseudo-terminal in the main process and display its output in a React renderer.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,7 +17,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./renderer": "./src/renderer.ts"
+    "./renderer": "./src/renderer.ts",
+    "./styles.css": "./src/styles.css"
   },
   "dependencies": {
     "node-pty": "1.1.0",

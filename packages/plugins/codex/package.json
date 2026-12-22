@@ -1,0 +1,29 @@
+{
+  "name": "@deskmvc/codex",
+  "version": "0.18.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deskmvc/dev.git",
+    "directory": "packages/plugins/codex"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "description": "Run structured Codex CLI tasks from DeskMVC main-process models.",
+  "deskmvc": {
+    "capabilities": {
+      "network": true,
+      "executables": [
+        "codex"
+      ]
+    }
+  }
+}

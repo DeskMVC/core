@@ -1,7 +1,7 @@
 {
   "name": "@deskmvc/ffmpeg",
-  "version": "0.16.0",
-  "description": "In testing. Transcode, trim and process audio and video files.",
+  "version": "0.18.0",
+  "description": "Inspect, trim, mix, and encode audio and video with FFmpeg and FFprobe.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -23,5 +23,14 @@
     "ffprobe-static": "3.1.0",
     "execa": "10.2.1",
     "@types/ffprobe-static": "2.0.3"
+  },
+  "deskmvc": {
+    "capabilities": {
+      "network": "optional",
+      "executables": [
+        "ffmpeg-static",
+        "ffprobe-static"
+      ]
+    }
   }
 }

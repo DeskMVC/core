@@ -3,7 +3,8 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import chalk from "chalk";
 import inquirer from "inquirer";
-import { copyExample, listExamples, projectExamples, readManifest, starter, writeManifest } from "../templates.js";
+import { pluginCatalog } from "../catalog.js";
+import { copyExample, copyPluginIndex, listExamples, projectExamples, readManifest, starter, writeManifest } from "../templates.js";
 
 const displayNames = { db: "DB", sqlite: "SQLite", ui: "UI" };
 
@@ -16,7 +17,7 @@ function validateName(name) {
   return true;
 }
 
-export async function newProject(name, { template }) {
+export async function newProject(name, { template, out, install = true, launch = true }) {
   console.log(chalk.bold.cyan("Welcome to DeskMVC!"));
 
   const examples = await projectExamples();
@@ -55,7 +56,9 @@ export async function newProject(name, { template }) {
   const validName = validateName(name);
   if (validName !== true) throw new Error(validName);
 
-  const directory = resolve(name);
+  const parent = resolve(out ?? ".");
+  const directory = resolve(parent, name);
+  if (out !== undefined) await mkdir(parent, { recursive: true });
   try {
     await mkdir(directory);
   } catch (error) {
@@ -72,7 +75,10 @@ export async function newProject(name, { template }) {
     } else {
       ({ manifest, ignore } = await copyExample(examples, template, directory));
       await cp(resolve(starter, "desktop.mjs"), resolve(directory, "desktop.mjs"));
+      await cp(resolve(starter, ".agents"), resolve(directory, ".agents"), { recursive: true });
     }
+    await copyPluginIndex(examples, directory);
+    await writeFile(resolve(directory, ".agents", "skills", "deskmvc-mvc", "plugin-catalog.json"), JSON.stringify(await pluginCatalog(), null, 2) + "\n");
     await writeManifest(directory, { ...manifest, name });
     await writeFile(resolve(directory, ".gitignore"), `node_modules/\ndist/\n${ignore}`);
   } catch (error) {
@@ -80,7 +86,8 @@ export async function newProject(name, { template }) {
     throw error;
   }
 
-  console.log(chalk.green(`Created ${name}.`));
+  console.log(chalk.green(`Created ${directory}.`));
+  if (!install) return;
   // pnpm exports its settings and mangled scope registry keys into script environments.
   // npm reads scoped registries from .npmrc and warns about those inherited keys.
   const pnpmConfig = /^npm_config_(?:verify[-_]deps[-_]before[-_]run|_[\w-]+[-_]registry)$/i;
@@ -91,6 +98,7 @@ export async function newProject(name, { template }) {
     ["Installing dependencies…", ["install", "--foreground-scripts"]],
     ["Starting the app. On first launch, Electron may download its binary from GitHub Releases.", ["run", "dev"]],
   ]) {
+    if (!launch && args[0] === "run") break;
     console.log(chalk.cyan(message));
     const result = spawnSync("npm", args, {
       cwd: directory,

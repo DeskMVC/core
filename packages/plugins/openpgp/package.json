@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/openpgp",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Encrypt, decrypt and sign OpenPGP messages and files.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@deskmvc/react-diff",
-  "version": "0.16.0",
+  "version": "0.18.0",
   "description": "In testing. Display differences between text and source files.",
   "license": "MIT",
   "repository": {

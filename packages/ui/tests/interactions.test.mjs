@@ -377,6 +377,90 @@ test("split panes clamp keyboard and captured pointer resize for either orientat
   assert.equal(percent(), "41");
 });
 
+test("tree labels and chevron handles emit distinct events and both select the node", t => {
+  const events = [];
+  const items = [{ id: "parent", label: "Parent", children: [
+    { id: "branch", label: "Branch", children: [{ id: "leaf", label: "Leaf" }] },
+  ] }];
+  const view = mount(t, h(UI.TreeView, {
+    items, selected: "parent",
+    onSelect: id => events.push(["select", id]),
+    onLabelClick: id => events.push(["label", id]),
+    onHandleClick: id => events.push(["handle", id]),
+  }));
+  const parent = view.one('[aria-current="page"]');
+  const handle = view.one('[aria-label="Expand Parent"]');
+  const children = view.one(".ui-tree .ui-tree");
+  assert.equal(children.hidden, true);
+  click(parent);
+  assert.equal(children.hidden, true);
+  click(handle);
+  assert.equal(handle.getAttribute("aria-expanded"), "true");
+  assert.equal(children.hidden, false);
+  click(view.one('[aria-label="Expand Branch"]'));
+  click(view.all(".ui-nav-item").find(button => button.textContent === "Leaf"));
+  click(handle);
+  assert.equal(children.hidden, true);
+  click(handle);
+  assert.equal(children.hidden, false);
+  assert.equal(view.one('[aria-label="Collapse Branch"]').getAttribute("aria-expanded"), "true");
+  assert.deepEqual(events, [
+    ["label", "parent"], ["select", "parent"],
+    ["handle", "parent"], ["select", "parent"],
+    ["handle", "branch"], ["select", "branch"],
+    ["label", "leaf"], ["select", "leaf"],
+    ["handle", "parent"], ["select", "parent"],
+    ["handle", "parent"], ["select", "parent"],
+  ]);
+});
+
+test("collapsible sections support independent header actions and controlled or local expansion", t => {
+  const changed = t.mock.fn();
+  const added = t.mock.fn();
+  const props = { title: "Sources", actions: h(UI.IconButton, { icon: "add", label: "Add source", onClick: added }),
+    onOpenChange: changed };
+  const content = h(UI.Input, { defaultValue: "Original" });
+  const view = mount(t, h(UI.CollapsibleSection, props, content));
+  const toggle = view.one("button[aria-expanded]");
+  const body = view.one(".ui-collapsible-body");
+  assert.equal(toggle.getAttribute("aria-controls"), body.id);
+  assert.equal(body.hidden, false);
+  enter(view.one("input"), "Edited");
+  click(toggle);
+  assert.equal(body.hidden, true);
+  click(view.one('[aria-label="Add source"]'));
+  assert.equal(body.hidden, true);
+  assert.equal(added.mock.callCount(), 1);
+  click(toggle);
+  assert.equal(body.hidden, false);
+  assert.equal(view.one("input").value, "Edited");
+  assert.deepEqual(changed.mock.calls.map(call => call.arguments), [[false], [true]]);
+
+  view.render(h(UI.CollapsibleSection, { ...props, key: "collapsed", defaultOpen: false }, content));
+  assert.equal(view.one(".ui-collapsible-body").hidden, true);
+  view.render(h(UI.CollapsibleSection, { ...props, open: false }, content));
+  click(view.one("button[aria-expanded]"));
+  assert.equal(view.one(".ui-collapsible-body").hidden, true);
+  assert.deepEqual(changed.mock.calls.at(-1).arguments, [true]);
+  view.render(h(UI.CollapsibleSection, { ...props, open: true }, content));
+  assert.equal(view.one(".ui-collapsible-body").hidden, false);
+});
+
+test("chat appends the latest messages in order and scrolls the transcript to the end", t => {
+  const history = [{ id: "one", role: "assistant", content: "Earlier answer" }];
+  const view = mount(t, h(UI.Chat, { messages: history }));
+  const log = view.one('[role="log"]');
+  Object.defineProperty(log, "scrollHeight", { configurable: true, value: 500 });
+  const withUser = [...history, { id: "two", role: "user", content: "Latest question" }];
+  view.render(h(UI.Chat, { messages: withUser }));
+  assert.deepEqual(view.all(".ui-message").map(message => message.textContent), ["Earlier answer", "Latest question"]);
+  assert.equal(log.scrollTop, 500);
+  Object.defineProperty(log, "scrollHeight", { configurable: true, value: 600 });
+  view.render(h(UI.Chat, { messages: [...withUser, { id: "three", role: "assistant", content: "Latest answer" }] }));
+  assert.deepEqual(view.all(".ui-message").map(message => message.textContent), ["Earlier answer", "Latest question", "Latest answer"]);
+  assert.equal(log.scrollTop, 600);
+});
+
 test("workspace tools edit properties, select files, and accept dropped files", (t) => {
   const changed = t.mock.fn();
   const selected = t.mock.fn();
@@ -518,4 +602,21 @@ test("toolbar arrow navigation skips disabled commands and wraps", (t) => {
   assert.ok(document.activeElement === first);
   key(first, "ArrowLeft");
   assert.ok(document.activeElement === last);
+});
+
+test("controlled shell state and pixel pane sizing are exposed through props", t => {
+  const changes = t.mock.fn();
+  const layout = { primary: true, secondary: false, bottom: false, primarySize: 220, secondarySize: 76, bottomSize: 72 };
+  const props = { primarySidebar: "Projects", children: "Editor", layout, onLayoutChange: changes,
+    paneSizing: { primary: { unit: "px", min: 180, max: 400 } } };
+  const view = mount(t, h(UI.ApplicationShell, props));
+  const sash = view.one('[aria-label="Resize primary sidebar"]');
+  assert.equal(sash.getAttribute("aria-valuenow"), "220");
+  key(sash, "ArrowRight");
+  assert.equal(changes.mock.calls.at(-1).arguments[0].primarySize, 230);
+  click(view.one('[aria-label="Hide primary sidebar"]'));
+  assert.equal(changes.mock.calls.at(-1).arguments[0].primary, false);
+  assert.equal(view.all('aside[aria-label="Primary sidebar"]').length, 1);
+  view.render(h(UI.ApplicationShell, { ...props, layout: { ...layout, primary: false } }));
+  assert.equal(view.all('aside[aria-label="Primary sidebar"]').length, 0);
 });
